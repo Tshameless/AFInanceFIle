@@ -1,0 +1,5319 @@
+{
+  "日期": "2026-11-30",
+  "核验": "2026-11-30T15:21:07+08:00",
+  "sources": {
+    "sina": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData",
+    "tencent": "https://qt.gtimg.cn/q=",
+    "minute": "https://web.ifzq.gtimg.cn/appstock/app/day/query",
+    "broken": "https://push2ex.eastmoney.com/getTopicZBPool",
+    "down": "https://push2ex.eastmoney.com/getTopicDTPool"
+  },
+  "breadth": {
+    "沪深": {
+      "跌": 521,
+      "涨": 4604,
+      "平": 95,
+      "样本": 5220
+    },
+    "沪深北": {
+      "涨": 4958,
+      "跌": 524,
+      "平": 95,
+      "样本": 5577
+    }
+  },
+  "market_pools": {
+    "broken": {
+      "count": 34,
+      "codes": [
+        "600791",
+        "301516",
+        "600582",
+        "002144",
+        "002122",
+        "688165",
+        "002670",
+        "605488",
+        "002623",
+        "603662",
+        "601689",
+        "003043",
+        "603375",
+        "600280",
+        "002076",
+        "600851",
+        "603887",
+        "300703",
+        "600185",
+        "002548",
+        "000759",
+        "001381",
+        "688630",
+        "688048",
+        "603161",
+        "000628",
+        "600176",
+        "002396",
+        "603083",
+        "000636",
+        "300814",
+        "002472",
+        "600303",
+        "603269"
+      ]
+    },
+    "down": {
+      "count": 0,
+      "codes": []
+    }
+  },
+  "watch": {
+    "sh000001": {
+      "name": "上证指数",
+      "date": "20261130152100",
+      "close": 3674.49,
+      "previous": 3606.49,
+      "open": 3600.54,
+      "change": 1.89,
+      "high": 3674.49,
+      "low": 3592.51,
+      "amount_wan": 109482026.0,
+      "limit": -1.0
+    },
+    "sz399106": {
+      "name": "深证综指",
+      "date": "20261130152024",
+      "close": 2099.84,
+      "previous": 2029.86,
+      "open": 2037.05,
+      "change": 3.45,
+      "high": 2103.15,
+      "low": 2016.25,
+      "amount_wan": 122892411.0,
+      "limit": -1.0
+    },
+    "sz399001": {
+      "name": "深证成指",
+      "date": "20261130152003",
+      "close": 11153.74,
+      "previous": 10814.02,
+      "open": 10853.29,
+      "change": 3.14,
+      "high": 11178.3,
+      "low": 10708.01,
+      "amount_wan": 122892411.0,
+      "limit": -1.0
+    },
+    "sz399006": {
+      "name": "创业板指",
+      "date": "20261130152018",
+      "close": 2542.18,
+      "previous": 2443.96,
+      "open": 2442.59,
+      "change": 4.02,
+      "high": 2556.16,
+      "low": 2392.07,
+      "amount_wan": 64882198.0,
+      "limit": -1.0
+    },
+    "sh000300": {
+      "name": "沪深300",
+      "date": "20261130152100",
+      "close": 4114.32,
+      "previous": 4063.06,
+      "open": 4051.88,
+      "change": 1.26,
+      "high": 4119.38,
+      "low": 4026.77,
+      "amount_wan": 70311940.0,
+      "limit": -1.0
+    },
+    "sh000688": {
+      "name": "科创50",
+      "date": "20261130152100",
+      "close": 1422.0,
+      "previous": 1346.25,
+      "open": 1353.14,
+      "change": 5.63,
+      "high": 1429.61,
+      "low": 1332.43,
+      "amount_wan": 16740551.0,
+      "limit": -1.0
+    },
+    "sh603960": {
+      "name": "克来机电",
+      "date": "20261130152053",
+      "close": 23.63,
+      "previous": 22.51,
+      "open": 22.51,
+      "change": 4.98,
+      "high": 24.58,
+      "low": 22.0,
+      "amount_wan": 172657.0,
+      "limit": 24.76
+    },
+    "sz002651": {
+      "name": "利君股份",
+      "date": "20261130152100",
+      "close": 10.14,
+      "previous": 9.56,
+      "open": 9.27,
+      "change": 6.07,
+      "high": 10.48,
+      "low": 9.0,
+      "amount_wan": 122361.0,
+      "limit": 10.52
+    },
+    "sh600839": {
+      "name": "四川长虹",
+      "date": "20261130152104",
+      "close": 7.29,
+      "previous": 6.63,
+      "open": 6.99,
+      "change": 9.95,
+      "high": 7.29,
+      "low": 6.86,
+      "amount_wan": 340313.0,
+      "limit": 7.29
+    },
+    "sh603739": {
+      "name": "蔚蓝生物",
+      "date": "20261130152103",
+      "close": 12.67,
+      "previous": 11.52,
+      "open": 11.84,
+      "change": 9.98,
+      "high": 12.67,
+      "low": 11.68,
+      "amount_wan": 19187.0,
+      "limit": 12.67
+    },
+    "sh600560": {
+      "name": "金自天正",
+      "date": "20261130152059",
+      "close": 10.45,
+      "previous": 9.5,
+      "open": 9.57,
+      "change": 10.0,
+      "high": 10.45,
+      "low": 9.41,
+      "amount_wan": 4669.0,
+      "limit": 10.45
+    },
+    "sz000410": {
+      "name": "沈阳机床",
+      "date": "20261130152100",
+      "close": 6.82,
+      "previous": 6.2,
+      "open": 6.23,
+      "change": 10.0,
+      "high": 6.82,
+      "low": 6.13,
+      "amount_wan": 63648.0,
+      "limit": 6.82
+    },
+    "sh603109": {
+      "name": "神驰机电",
+      "date": "20261130152056",
+      "close": 16.1,
+      "previous": 15.72,
+      "open": 15.55,
+      "change": 2.42,
+      "high": 16.53,
+      "low": 15.06,
+      "amount_wan": 20289.0,
+      "limit": 17.29
+    },
+    "sz002583": {
+      "name": "海能达",
+      "date": "20261130152051",
+      "close": 8.23,
+      "previous": 8.0,
+      "open": 7.99,
+      "change": 2.88,
+      "high": 8.28,
+      "low": 7.9,
+      "amount_wan": 37118.0,
+      "limit": 8.8
+    },
+    "sz002465": {
+      "name": "海格通信",
+      "date": "20261130152033",
+      "close": 9.2,
+      "previous": 8.94,
+      "open": 9.01,
+      "change": 2.91,
+      "high": 9.25,
+      "low": 8.92,
+      "amount_wan": 52365.0,
+      "limit": 9.83
+    },
+    "sz002544": {
+      "name": "普天科技",
+      "date": "20261130152045",
+      "close": 13.99,
+      "previous": 13.34,
+      "open": 13.7,
+      "change": 4.87,
+      "high": 14.18,
+      "low": 13.52,
+      "amount_wan": 25286.0,
+      "limit": 14.67
+    },
+    "sh512480": {
+      "name": "半导体ETF国联安",
+      "date": "20261130152051",
+      "close": 0.843,
+      "previous": 0.766,
+      "open": 0.812,
+      "change": 10.05,
+      "high": 0.843,
+      "low": 0.8,
+      "amount_wan": 228369.0,
+      "limit": 0.843
+    },
+    "sh513310": {
+      "name": "中韩半导体ETF华泰柏瑞",
+      "date": "20261130152103",
+      "close": 3.872,
+      "previous": 3.522,
+      "open": 3.626,
+      "change": 9.94,
+      "high": 3.874,
+      "low": 3.607,
+      "amount_wan": 4330159.0,
+      "limit": 3.874
+    },
+    "sz301391": {
+      "name": "卡莱特",
+      "date": "20261130152015",
+      "close": 82.56,
+      "previous": 68.8,
+      "open": 76.0,
+      "change": 20.0,
+      "high": 82.56,
+      "low": 72.4,
+      "amount_wan": 116187.0,
+      "limit": 82.56
+    },
+    "sz002815": {
+      "name": "崇达技术",
+      "date": "20261130152100",
+      "close": 17.59,
+      "previous": 16.79,
+      "open": 16.79,
+      "change": 4.76,
+      "high": 17.78,
+      "low": 16.59,
+      "amount_wan": 370199.0,
+      "limit": 18.47
+    },
+    "sh603386": {
+      "name": "骏亚科技",
+      "date": "20261130152103",
+      "close": 17.57,
+      "previous": 15.97,
+      "open": 17.53,
+      "change": 10.02,
+      "high": 17.57,
+      "low": 17.26,
+      "amount_wan": 21572.0,
+      "limit": 17.57
+    },
+    "sz002579": {
+      "name": "中京电子",
+      "date": "20261130152100",
+      "close": 21.4,
+      "previous": 21.1,
+      "open": 20.72,
+      "change": 1.42,
+      "high": 21.62,
+      "low": 19.95,
+      "amount_wan": 412767.0,
+      "limit": 23.21
+    },
+    "sh600410": {
+      "name": "华胜天成",
+      "date": "20261130152102",
+      "close": 22.99,
+      "previous": 20.9,
+      "open": 22.99,
+      "change": 10.0,
+      "high": 22.99,
+      "low": 22.99,
+      "amount_wan": 62579.0,
+      "limit": 22.99
+    },
+    "sz002144": {
+      "name": "宏达高科",
+      "date": "20261130152030",
+      "close": 12.09,
+      "previous": 10.99,
+      "open": 11.3,
+      "change": 10.01,
+      "high": 12.09,
+      "low": 10.26,
+      "amount_wan": 57293.0,
+      "limit": 12.09
+    },
+    "sh603007": {
+      "name": "顺景科技",
+      "date": "20261130152054",
+      "close": 3.91,
+      "previous": 3.55,
+      "open": 3.61,
+      "change": 10.14,
+      "high": 3.91,
+      "low": 3.51,
+      "amount_wan": 12325.0,
+      "limit": 3.91
+    },
+    "sz000837": {
+      "name": "秦川机床",
+      "date": "20261130152045",
+      "close": 10.16,
+      "previous": 9.24,
+      "open": 9.37,
+      "change": 9.96,
+      "high": 10.16,
+      "low": 9.3,
+      "amount_wan": 69715.0,
+      "limit": 10.16
+    },
+    "sz002248": {
+      "name": "华东数控",
+      "date": "20261130152100",
+      "close": 9.36,
+      "previous": 8.51,
+      "open": 8.75,
+      "change": 9.99,
+      "high": 9.36,
+      "low": 8.63,
+      "amount_wan": 16845.0,
+      "limit": 9.36
+    },
+    "sh562500": {
+      "name": "机器人ETF华夏",
+      "date": "20261130152102",
+      "close": 0.888,
+      "previous": 0.828,
+      "open": 0.83,
+      "change": 7.25,
+      "high": 0.89,
+      "low": 0.823,
+      "amount_wan": 128782.0,
+      "limit": 0.911
+    },
+    "sz159995": {
+      "name": "芯片ETF华夏",
+      "date": "20261130152100",
+      "close": 0.92,
+      "previous": 0.836,
+      "open": 0.89,
+      "change": 10.05,
+      "high": 0.92,
+      "low": 0.877,
+      "amount_wan": 126501.0,
+      "limit": 0.92
+    },
+    "sz000977": {
+      "name": "浪潮信息",
+      "date": "20261130152100",
+      "close": 49.76,
+      "previous": 46.81,
+      "open": 47.5,
+      "change": 6.3,
+      "high": 50.09,
+      "low": 46.7,
+      "amount_wan": 455730.0,
+      "limit": 51.49
+    },
+    "sz000158": {
+      "name": "常山北明",
+      "date": "20261130152100",
+      "close": 16.8,
+      "previous": 15.27,
+      "open": 16.8,
+      "change": 10.02,
+      "high": 16.8,
+      "low": 16.8,
+      "amount_wan": 13283.0,
+      "limit": 16.8
+    },
+    "sz002792": {
+      "name": "通宇通讯",
+      "date": "20261130152100",
+      "close": 24.81,
+      "previous": 22.55,
+      "open": 22.6,
+      "change": 10.02,
+      "high": 24.81,
+      "low": 22.18,
+      "amount_wan": 79127.0,
+      "limit": 24.81
+    }
+  },
+  "market_minutes": {
+    "sh000001": {
+      "20261130": {
+        "1130": [
+          3655.31,
+          396560218.0,
+          691604107461.9
+        ],
+        "1337": [
+          3644.84,
+          481020520.0,
+          836598749264.6
+        ],
+        "1400": [
+          3646.38,
+          512564841.0,
+          887083332393.9
+        ],
+        "1430": [
+          3659.62,
+          564851625.0,
+          975461873581.7
+        ],
+        "1450": [
+          3666.67,
+          605975409.0,
+          1040820792321.9
+        ],
+        "1500": [
+          3674.49,
+          643970960.0,
+          1094820262234.3
+        ]
+      },
+      "20261127": {
+        "1130": [
+          3486.76,
+          291799280.0,
+          422120079837.7
+        ],
+        "1337": [
+          3589.79,
+          443651769.0,
+          658725729401.4
+        ],
+        "1400": [
+          3599.21,
+          503194755.0,
+          748781135282.8
+        ],
+        "1430": [
+          3599.07,
+          559099523.0,
+          830310784175.4
+        ],
+        "1450": [
+          3608.43,
+          602900164.0,
+          891087151576.1
+        ],
+        "1500": [
+          3606.49,
+          634626966.0,
+          929777242144.2
+        ]
+      }
+    },
+    "sz399106": {
+      "20261130": {
+        "1130": [
+          2085.88,
+          484255549.0,
+          784499335270.94
+        ],
+        "1337": [
+          2073.81,
+          586076764.0,
+          947526226520.05
+        ],
+        "1400": [
+          2083.44,
+          618403347.0,
+          999070348881.25
+        ],
+        "1430": [
+          2097.2,
+          678348316.0,
+          1097338383888.44
+        ],
+        "1450": [
+          2098.89,
+          727256294.0,
+          1169607538832.12
+        ],
+        "1500": [
+          2099.84,
+          768758791.0,
+          1228924113004.1
+        ]
+      },
+      "20261127": {
+        "1130": [
+          1937.83,
+          355566784.0,
+          498399630868.69
+        ],
+        "1337": [
+          2013.19,
+          533658370.0,
+          760257839817.87
+        ],
+        "1400": [
+          2020.35,
+          606023476.0,
+          862152890517.56
+        ],
+        "1430": [
+          2020.96,
+          669852573.0,
+          950592185971.53
+        ],
+        "1450": [
+          2028.7,
+          721327395.0,
+          1021575298581.94
+        ],
+        "1500": [
+          2029.86,
+          761605757.0,
+          1070017207835.01
+        ]
+      }
+    },
+    "sz399006": {
+      "20261130": {
+        "1130": [
+          2511.72,
+          159266986.0,
+          410758156739.72
+        ],
+        "1337": [
+          2490.64,
+          193035702.0,
+          497914813520.84
+        ],
+        "1400": [
+          2507.41,
+          203222324.0,
+          525193448897.03
+        ],
+        "1430": [
+          2542.33,
+          222967081.0,
+          579415825206.9
+        ],
+        "1450": [
+          2544.11,
+          238686585.0,
+          618116902121.99
+        ],
+        "1500": [
+          2542.18,
+          251285653.0,
+          648821979114.75
+        ]
+      },
+      "20261127": {
+        "1130": [
+          2272.72,
+          106064518.0,
+          243091222363.43
+        ],
+        "1337": [
+          2406.83,
+          166222968.0,
+          382315423225.77
+        ],
+        "1400": [
+          2423.31,
+          190068312.0,
+          436425570955.47
+        ],
+        "1430": [
+          2427.41,
+          209661891.0,
+          481723343339.77
+        ],
+        "1450": [
+          2442.36,
+          225514158.0,
+          518654858212.18
+        ],
+        "1500": [
+          2443.96,
+          237230124.0,
+          544049677729.21
+        ]
+      }
+    },
+    "sh000300": {
+      "20261130": {
+        "1130": [
+          4098.18,
+          153802317.0,
+          424063398120.3
+        ],
+        "1337": [
+          4084.01,
+          191671804.0,
+          523197125119.2
+        ],
+        "1400": [
+          4086.62,
+          206772105.0,
+          557580033178.3
+        ],
+        "1430": [
+          4106.53,
+          233418548.0,
+          620470907970.9
+        ],
+        "1450": [
+          4112.96,
+          253536186.0,
+          664410461219.6
+        ],
+        "1500": [
+          4114.32,
+          273424267.0,
+          703119399465.4
+        ]
+      },
+      "20261127": {
+        "1130": [
+          3909.93,
+          97685948.0,
+          249811246632.4
+        ],
+        "1337": [
+          4037.21,
+          166625976.0,
+          417382914912.5
+        ],
+        "1400": [
+          4049.2,
+          194408665.0,
+          483558944255.4
+        ],
+        "1430": [
+          4050.94,
+          220358167.0,
+          541223360012.5
+        ],
+        "1450": [
+          4064.45,
+          241475917.0,
+          586666508420.4
+        ],
+        "1500": [
+          4063.06,
+          256763815.0,
+          614337436130.3
+        ]
+      }
+    },
+    "sh603960": {
+      "20261130": {
+        "1130": [
+          24.14,
+          517672.0,
+          1196453383.52
+        ],
+        "1337": [
+          23.62,
+          567888.0,
+          1316721837.73
+        ],
+        "1400": [
+          23.71,
+          589207.0,
+          1367131048.93
+        ],
+        "1430": [
+          24.19,
+          622238.0,
+          1445789544.06
+        ],
+        "1450": [
+          24.09,
+          670182.0,
+          1561551848.81
+        ],
+        "1500": [
+          23.63,
+          739652.0,
+          1726572893.34
+        ]
+      },
+      "20261127": {
+        "1130": [
+          21.27,
+          513235.0,
+          1082485346.17
+        ],
+        "1337": [
+          22.51,
+          603183.0,
+          1282421840.17
+        ],
+        "1400": [
+          22.51,
+          611964.0,
+          1302187811.02
+        ],
+        "1430": [
+          22.51,
+          618805.0,
+          1317586964.35
+        ],
+        "1450": [
+          22.51,
+          621766.0,
+          1324252075.61
+        ],
+        "1500": [
+          22.51,
+          623503.0,
+          1328162181.22
+        ]
+      }
+    },
+    "sh513310": {
+      "20261130": {
+        "1130": [
+          3.798,
+          70566663.0,
+          26195240759.02
+        ],
+        "1337": [
+          3.79,
+          86489819.0,
+          32255469244.67
+        ],
+        "1400": [
+          3.811,
+          94731819.0,
+          35389935427.23
+        ],
+        "1430": [
+          3.844,
+          108039113.0,
+          40488844318.65
+        ],
+        "1450": [
+          3.871,
+          114025591.0,
+          42800662622.75
+        ],
+        "1500": [
+          3.872,
+          115318855.0,
+          43301588192.03
+        ]
+      },
+      "20261127": {
+        "1130": [
+          3.326,
+          45778673.0,
+          15042748805.72
+        ],
+        "1337": [
+          3.474,
+          76049545.0,
+          25481836617.05
+        ],
+        "1400": [
+          3.501,
+          86554260.0,
+          29149158999.02
+        ],
+        "1430": [
+          3.501,
+          96053846.0,
+          32465273234.84
+        ],
+        "1450": [
+          3.522,
+          101642199.0,
+          34428204998.51
+        ],
+        "1500": [
+          3.522,
+          101924674.0,
+          34527692693.95
+        ]
+      }
+    },
+    "sz002651": {
+      "20261130": {
+        "1130": [
+          9.9,
+          876200.0,
+          844667316.84
+        ],
+        "1337": [
+          10.15,
+          992427.0,
+          959672127.15
+        ],
+        "1400": [
+          9.91,
+          1069245.0,
+          1037860037.68
+        ],
+        "1430": [
+          9.95,
+          1127175.0,
+          1095404259.2
+        ],
+        "1450": [
+          10.0,
+          1195212.0,
+          1163315024.33
+        ],
+        "1500": [
+          10.14,
+          1254868.0,
+          1223613715.25
+        ]
+      },
+      "20261127": {
+        "1130": [
+          9.56,
+          752443.0,
+          716687600.85
+        ],
+        "1337": [
+          9.56,
+          760192.0,
+          724095644.84
+        ],
+        "1400": [
+          9.56,
+          762234.0,
+          726047793.78
+        ],
+        "1430": [
+          9.56,
+          765200.0,
+          728883289.78
+        ],
+        "1450": [
+          9.56,
+          766409.0,
+          730039093.79
+        ],
+        "1500": [
+          9.56,
+          767697.0,
+          731270421.79
+        ]
+      }
+    }
+  },
+  "cohort": [
+    {
+      "code": "603960",
+      "name": "克来机电",
+      "friday_streak": 6,
+      "monday_streak": 0,
+      "previous": 22.51,
+      "open": 22.51,
+      "close": 23.63,
+      "limit": 24.76
+    },
+    {
+      "code": "002651",
+      "name": "利君股份",
+      "friday_streak": 4,
+      "monday_streak": 0,
+      "previous": 9.56,
+      "open": 9.27,
+      "close": 10.14,
+      "limit": 10.52
+    },
+    {
+      "code": "002872",
+      "name": "天圣制药",
+      "friday_streak": 4,
+      "monday_streak": 5,
+      "previous": 8.59,
+      "open": 8.86,
+      "close": 9.45,
+      "limit": 9.45
+    },
+    {
+      "code": "603030",
+      "name": "全筑股份",
+      "friday_streak": 4,
+      "monday_streak": 5,
+      "previous": 3.16,
+      "open": 3.48,
+      "close": 3.48,
+      "limit": 3.48
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "friday_streak": 3,
+      "monday_streak": 4,
+      "previous": 7.76,
+      "open": 8.54,
+      "close": 8.54,
+      "limit": 8.54
+    },
+    {
+      "code": "600280",
+      "name": "中央商场",
+      "friday_streak": 3,
+      "monday_streak": 0,
+      "previous": 3.41,
+      "open": 3.24,
+      "close": 3.48,
+      "limit": 3.75
+    },
+    {
+      "code": "002144",
+      "name": "宏达高科",
+      "friday_streak": 3,
+      "monday_streak": 0,
+      "previous": 10.99,
+      "open": 11.3,
+      "close": 12.09,
+      "limit": 12.09
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 15.27,
+      "open": 16.8,
+      "close": 16.8,
+      "limit": 16.8
+    },
+    {
+      "code": "603051",
+      "name": "鹿山新材",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 23.96,
+      "open": 26.36,
+      "close": 26.36,
+      "limit": 26.36
+    },
+    {
+      "code": "600567",
+      "name": "山鹰国际",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 1.11,
+      "open": 1.08,
+      "close": 1.09,
+      "limit": 1.22
+    },
+    {
+      "code": "603386",
+      "name": "骏亚科技",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 15.97,
+      "open": 17.53,
+      "close": 17.57,
+      "limit": 17.57
+    },
+    {
+      "code": "002199",
+      "name": "东晶电子",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 12.42,
+      "open": 12.02,
+      "close": 12.47,
+      "limit": 13.66
+    },
+    {
+      "code": "000889",
+      "name": "中嘉博创",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 4.3,
+      "open": 4.73,
+      "close": 4.73,
+      "limit": 4.73
+    },
+    {
+      "code": "002298",
+      "name": "中电鑫龙",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 7.76,
+      "open": 8.31,
+      "close": 8.54,
+      "limit": 8.54
+    },
+    {
+      "code": "603373",
+      "name": "安邦护卫",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 36.07,
+      "open": 39.68,
+      "close": 39.68,
+      "limit": 39.68
+    },
+    {
+      "code": "002261",
+      "name": "拓维信息",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 23.06,
+      "open": 25.37,
+      "close": 25.37,
+      "limit": 25.37
+    },
+    {
+      "code": "600520",
+      "name": "三佳科技",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 22.07,
+      "open": 24.28,
+      "close": 24.28,
+      "limit": 24.28
+    },
+    {
+      "code": "003040",
+      "name": "楚天龙",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 12.18,
+      "open": 13.11,
+      "close": 13.0,
+      "limit": 13.4
+    },
+    {
+      "code": "603687",
+      "name": "大胜达",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 13.66,
+      "open": 14.49,
+      "close": 14.07,
+      "limit": 15.03
+    },
+    {
+      "code": "002077",
+      "name": "大港股份",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 14.07,
+      "open": 13.77,
+      "close": 14.37,
+      "limit": 15.48
+    },
+    {
+      "code": "002843",
+      "name": "泰嘉股份",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 15.57,
+      "open": 16.5,
+      "close": 16.44,
+      "limit": 17.13
+    },
+    {
+      "code": "002713",
+      "name": "东易日盛",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 8.36,
+      "open": 8.51,
+      "close": 8.36,
+      "limit": 9.2
+    },
+    {
+      "code": "300324",
+      "name": "旋极信息",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 6.05,
+      "open": 6.2,
+      "close": 6.7,
+      "limit": 7.26
+    },
+    {
+      "code": "002081",
+      "name": "金 螳 螂",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 4.82,
+      "open": 5.0,
+      "close": 5.3,
+      "limit": 5.3
+    },
+    {
+      "code": "603203",
+      "name": "快克智能",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 34.05,
+      "open": 35.66,
+      "close": 36.2,
+      "limit": 37.46
+    },
+    {
+      "code": "002815",
+      "name": "崇达技术",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 16.79,
+      "open": 16.79,
+      "close": 17.59,
+      "limit": 18.47
+    },
+    {
+      "code": "000603",
+      "name": "盛达资源",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 26.25,
+      "open": 26.45,
+      "close": 26.6,
+      "limit": 28.88
+    },
+    {
+      "code": "002565",
+      "name": "顺灏股份",
+      "friday_streak": 2,
+      "monday_streak": 3,
+      "previous": 9.27,
+      "open": 9.51,
+      "close": 10.2,
+      "limit": 10.2
+    },
+    {
+      "code": "002453",
+      "name": "华软科技",
+      "friday_streak": 2,
+      "monday_streak": 0,
+      "previous": 4.91,
+      "open": 4.69,
+      "close": 4.91,
+      "limit": 5.4
+    },
+    {
+      "code": "002344",
+      "name": "海宁皮城",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 3.7,
+      "open": 4.07,
+      "close": 4.07,
+      "limit": 4.07
+    },
+    {
+      "code": "002930",
+      "name": "宏川智慧",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 6.68,
+      "open": 7.35,
+      "close": 7.35,
+      "limit": 7.35
+    },
+    {
+      "code": "600825",
+      "name": "新华传媒",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 12.36,
+      "open": 13.0,
+      "close": 13.6,
+      "limit": 13.6
+    },
+    {
+      "code": "603213",
+      "name": "镇洋发展",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 13.97,
+      "open": 14.37,
+      "close": 14.34,
+      "limit": 15.37
+    },
+    {
+      "code": "603608",
+      "name": "天创股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 14.8,
+      "open": 16.28,
+      "close": 16.28,
+      "limit": 16.28
+    },
+    {
+      "code": "600797",
+      "name": "浙大网新",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 5.9,
+      "open": 6.48,
+      "close": 6.49,
+      "limit": 6.49
+    },
+    {
+      "code": "600589",
+      "name": "大位科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 5.93,
+      "open": 6.52,
+      "close": 6.52,
+      "limit": 6.52
+    },
+    {
+      "code": "688069",
+      "name": "德林海",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.76,
+      "open": 31.95,
+      "close": 34.71,
+      "limit": 36.91
+    },
+    {
+      "code": "600666",
+      "name": "奥瑞德",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 2.88,
+      "open": 2.87,
+      "close": 3.01,
+      "limit": 3.17
+    },
+    {
+      "code": "301259",
+      "name": "艾布鲁",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 14.6,
+      "open": 17.5,
+      "close": 16.25,
+      "limit": 17.52
+    },
+    {
+      "code": "000818",
+      "name": "航锦科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.37,
+      "open": 9.56,
+      "close": 9.68,
+      "limit": 10.31
+    },
+    {
+      "code": "603322",
+      "name": "超讯科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 19.8,
+      "open": 20.19,
+      "close": 20.65,
+      "limit": 21.78
+    },
+    {
+      "code": "300047",
+      "name": "天源迪科",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 8.7,
+      "open": 10.44,
+      "close": 10.44,
+      "limit": 10.44
+    },
+    {
+      "code": "301178",
+      "name": "天亿马",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 34.88,
+      "open": 39.8,
+      "close": 39.89,
+      "limit": 41.86
+    },
+    {
+      "code": "000062",
+      "name": "深圳华强",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 18.4,
+      "open": 20.23,
+      "close": 20.24,
+      "limit": 20.24
+    },
+    {
+      "code": "601789",
+      "name": "宁波建工",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 3.71,
+      "open": 3.67,
+      "close": 3.74,
+      "limit": 4.08
+    },
+    {
+      "code": "605168",
+      "name": "三人行",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 36.41,
+      "open": 38.0,
+      "close": 40.05,
+      "limit": 40.05
+    },
+    {
+      "code": "603220",
+      "name": "中贝通信",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 15.25,
+      "open": 16.78,
+      "close": 16.78,
+      "limit": 16.78
+    },
+    {
+      "code": "000409",
+      "name": "云鼎科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 8.12,
+      "open": 8.93,
+      "close": 8.93,
+      "limit": 8.93
+    },
+    {
+      "code": "000859",
+      "name": "国风新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 7.74,
+      "open": 8.0,
+      "close": 8.16,
+      "limit": 8.51
+    },
+    {
+      "code": "002480",
+      "name": "新筑股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 5.36,
+      "open": 5.35,
+      "close": 5.52,
+      "limit": 5.9
+    },
+    {
+      "code": "002642",
+      "name": "荣联科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 9.16,
+      "open": 10.08,
+      "close": 10.08,
+      "limit": 10.08
+    },
+    {
+      "code": "002403",
+      "name": "爱仕达",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 9.92,
+      "open": 10.1,
+      "close": 10.91,
+      "limit": 10.91
+    },
+    {
+      "code": "002708",
+      "name": "光洋股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 25.59,
+      "open": 26.58,
+      "close": 28.15,
+      "limit": 28.15
+    },
+    {
+      "code": "002190",
+      "name": "成飞集成",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 21.36,
+      "open": 22.3,
+      "close": 22.19,
+      "limit": 23.5
+    },
+    {
+      "code": "002855",
+      "name": "捷荣技术",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.98,
+      "open": 10.4,
+      "close": 10.77,
+      "limit": 10.98
+    },
+    {
+      "code": "000700",
+      "name": "模塑科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 14.84,
+      "open": 15.42,
+      "close": 16.32,
+      "limit": 16.32
+    },
+    {
+      "code": "603421",
+      "name": "鼎信通讯",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 5.02,
+      "open": 5.29,
+      "close": 5.52,
+      "limit": 5.52
+    },
+    {
+      "code": "002122",
+      "name": "汇洲智能",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 4.18,
+      "open": 4.2,
+      "close": 4.35,
+      "limit": 4.6
+    },
+    {
+      "code": "300339",
+      "name": "润和软件",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 34.69,
+      "open": 41.5,
+      "close": 41.63,
+      "limit": 41.63
+    },
+    {
+      "code": "920092",
+      "name": "汉鑫科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 24.59,
+      "open": 31.96,
+      "close": 31.96,
+      "limit": 31.96
+    },
+    {
+      "code": "000034",
+      "name": "神州数码",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 21.35,
+      "open": 23.38,
+      "close": 23.49,
+      "limit": 23.49
+    },
+    {
+      "code": "603496",
+      "name": "恒为科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 18.87,
+      "open": 19.81,
+      "close": 20.76,
+      "limit": 20.76
+    },
+    {
+      "code": "002164",
+      "name": "宁波东力",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 23.17,
+      "open": 23.09,
+      "close": 25.49,
+      "limit": 25.49
+    },
+    {
+      "code": "002406",
+      "name": "远东传动",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 6.0,
+      "open": 6.0,
+      "close": 6.2,
+      "limit": 6.6
+    },
+    {
+      "code": "300939",
+      "name": "秋田微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 58.75,
+      "open": 59.8,
+      "close": 63.69,
+      "limit": 70.5
+    },
+    {
+      "code": "002368",
+      "name": "太极股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 10.97,
+      "open": 11.8,
+      "close": 12.07,
+      "limit": 12.07
+    },
+    {
+      "code": "605178",
+      "name": "时空科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 47.99,
+      "open": 51.53,
+      "close": 52.79,
+      "limit": 52.79
+    },
+    {
+      "code": "300925",
+      "name": "法本信息",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 13.31,
+      "open": 14.85,
+      "close": 15.97,
+      "limit": 15.97
+    },
+    {
+      "code": "002657",
+      "name": "中科金财",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.96,
+      "open": 13.44,
+      "close": 13.82,
+      "limit": 14.26
+    },
+    {
+      "code": "600410",
+      "name": "华胜天成",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 20.9,
+      "open": 22.99,
+      "close": 22.99,
+      "limit": 22.99
+    },
+    {
+      "code": "600619",
+      "name": "海立股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 14.47,
+      "open": 15.45,
+      "close": 15.92,
+      "limit": 15.92
+    },
+    {
+      "code": "603722",
+      "name": "阿科力",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 23.75,
+      "open": 24.0,
+      "close": 23.68,
+      "limit": 26.13
+    },
+    {
+      "code": "603009",
+      "name": "北特科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 45.16,
+      "open": 48.0,
+      "close": 49.68,
+      "limit": 49.68
+    },
+    {
+      "code": "603306",
+      "name": "华懋科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 39.61,
+      "open": 42.55,
+      "close": 43.57,
+      "limit": 43.57
+    },
+    {
+      "code": "002272",
+      "name": "川润股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 10.76,
+      "open": 11.43,
+      "close": 11.84,
+      "limit": 11.84
+    },
+    {
+      "code": "002897",
+      "name": "意华股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 43.66,
+      "open": 47.46,
+      "close": 48.03,
+      "limit": 48.03
+    },
+    {
+      "code": "002785",
+      "name": "万里石",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 27.37,
+      "open": 29.41,
+      "close": 30.11,
+      "limit": 30.11
+    },
+    {
+      "code": "688195",
+      "name": "腾景科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 102.34,
+      "open": 113.0,
+      "close": 122.81,
+      "limit": 122.81
+    },
+    {
+      "code": "603061",
+      "name": "金海通",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 190.67,
+      "open": 209.74,
+      "close": 209.74,
+      "limit": 209.74
+    },
+    {
+      "code": "301316",
+      "name": "慧博云通",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 38.65,
+      "open": 46.0,
+      "close": 46.38,
+      "limit": 46.38
+    },
+    {
+      "code": "600162",
+      "name": "香江控股",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 3.36,
+      "open": 3.5,
+      "close": 3.59,
+      "limit": 3.7
+    },
+    {
+      "code": "688535",
+      "name": "华海诚科",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 78.35,
+      "open": 90.0,
+      "close": 94.02,
+      "limit": 94.02
+    },
+    {
+      "code": "003007",
+      "name": "直真科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 31.91,
+      "open": 33.99,
+      "close": 34.93,
+      "limit": 35.1
+    },
+    {
+      "code": "603912",
+      "name": "佳力图",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 6.18,
+      "open": 6.37,
+      "close": 6.5,
+      "limit": 6.8
+    },
+    {
+      "code": "301107",
+      "name": "瑜欣电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 22.2,
+      "open": 22.56,
+      "close": 23.41,
+      "limit": 26.64
+    },
+    {
+      "code": "688485",
+      "name": "九州一轨",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 70.88,
+      "open": 76.0,
+      "close": 85.06,
+      "limit": 85.06
+    },
+    {
+      "code": "002670",
+      "name": "国盛证券",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.7,
+      "open": 10.17,
+      "close": 10.32,
+      "limit": 10.67
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.88,
+      "open": 13.38,
+      "close": 13.8,
+      "limit": 14.17
+    },
+    {
+      "code": "002119",
+      "name": "康强电子",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 18.12,
+      "open": 19.57,
+      "close": 19.93,
+      "limit": 19.93
+    },
+    {
+      "code": "002436",
+      "name": "兴森科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 26.41,
+      "open": 29.0,
+      "close": 29.05,
+      "limit": 29.05
+    },
+    {
+      "code": "688652",
+      "name": "京仪装备",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 97.44,
+      "open": 105.0,
+      "close": 112.81,
+      "limit": 116.93
+    },
+    {
+      "code": "603680",
+      "name": "今创集团",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 10.42,
+      "open": 10.95,
+      "close": 10.62,
+      "limit": 11.46
+    },
+    {
+      "code": "603090",
+      "name": "宏盛股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 25.08,
+      "open": 26.17,
+      "close": 27.59,
+      "limit": 27.59
+    },
+    {
+      "code": "603080",
+      "name": "新疆火炬",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 16.94,
+      "open": 18.63,
+      "close": 18.63,
+      "limit": 18.63
+    },
+    {
+      "code": "600536",
+      "name": "中国软件",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.05,
+      "open": 28.7,
+      "close": 28.79,
+      "limit": 30.86
+    },
+    {
+      "code": "002757",
+      "name": "南兴股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 14.72,
+      "open": 15.38,
+      "close": 16.01,
+      "limit": 16.19
+    },
+    {
+      "code": "300567",
+      "name": "精测电子",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 100.44,
+      "open": 111.81,
+      "close": 120.53,
+      "limit": 120.53
+    },
+    {
+      "code": "688691",
+      "name": "灿芯股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 59.64,
+      "open": 64.0,
+      "close": 68.29,
+      "limit": 71.57
+    },
+    {
+      "code": "002536",
+      "name": "飞龙股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 24.42,
+      "open": 26.35,
+      "close": 26.86,
+      "limit": 26.86
+    },
+    {
+      "code": "300862",
+      "name": "蓝盾光电",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.22,
+      "open": 29.26,
+      "close": 31.25,
+      "limit": 33.86
+    },
+    {
+      "code": "001388",
+      "name": "信通电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.89,
+      "open": 19.8,
+      "close": 20.0,
+      "limit": 20.78
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 3.77,
+      "open": 3.82,
+      "close": 4.06,
+      "limit": 4.15
+    },
+    {
+      "code": "603636",
+      "name": "南威软件",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 7.19,
+      "open": 7.33,
+      "close": 7.91,
+      "limit": 7.91
+    },
+    {
+      "code": "000628",
+      "name": "高新发展",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 49.13,
+      "open": 52.0,
+      "close": 53.99,
+      "limit": 54.04
+    },
+    {
+      "code": "002916",
+      "name": "深南电路",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 224.92,
+      "open": 238.2,
+      "close": 247.41,
+      "limit": 247.41
+    },
+    {
+      "code": "301391",
+      "name": "卡莱特",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 68.8,
+      "open": 76.0,
+      "close": 82.56,
+      "limit": 82.56
+    },
+    {
+      "code": "688630",
+      "name": "芯碁微装",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 251.16,
+      "open": 268.88,
+      "close": 299.5,
+      "limit": 301.39
+    },
+    {
+      "code": "603305",
+      "name": "旭升集团",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 11.42,
+      "open": 11.76,
+      "close": 12.42,
+      "limit": 12.56
+    },
+    {
+      "code": "600186",
+      "name": "莲花控股",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 9.61,
+      "open": 10.1,
+      "close": 10.57,
+      "limit": 10.57
+    },
+    {
+      "code": "002929",
+      "name": "润建股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 50.33,
+      "open": 52.61,
+      "close": 55.36,
+      "limit": 55.36
+    },
+    {
+      "code": "002025",
+      "name": "航天电器",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 55.26,
+      "open": 56.92,
+      "close": 60.79,
+      "limit": 60.79
+    },
+    {
+      "code": "002990",
+      "name": "盛视科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 31.44,
+      "open": 33.03,
+      "close": 34.58,
+      "limit": 34.58
+    },
+    {
+      "code": "603186",
+      "name": "华正新材",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 125.25,
+      "open": 133.0,
+      "close": 137.78,
+      "limit": 137.78
+    },
+    {
+      "code": "603236",
+      "name": "移远通信",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 85.65,
+      "open": 91.19,
+      "close": 94.22,
+      "limit": 94.22
+    },
+    {
+      "code": "603936",
+      "name": "博敏电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.64,
+      "open": 13.39,
+      "close": 13.55,
+      "limit": 13.9
+    },
+    {
+      "code": "300843",
+      "name": "胜蓝股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 91.56,
+      "open": 96.38,
+      "close": 109.87,
+      "limit": 109.87
+    },
+    {
+      "code": "603119",
+      "name": "浙江荣泰",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 52.99,
+      "open": 55.0,
+      "close": 58.29,
+      "limit": 58.29
+    },
+    {
+      "code": "002123",
+      "name": "梦网科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 6.79,
+      "open": 7.11,
+      "close": 7.21,
+      "limit": 7.47
+    },
+    {
+      "code": "002222",
+      "name": "福晶科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 47.45,
+      "open": 50.0,
+      "close": 52.2,
+      "limit": 52.2
+    },
+    {
+      "code": "000026",
+      "name": "飞亚达",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 21.86,
+      "open": 23.67,
+      "close": 24.05,
+      "limit": 24.05
+    },
+    {
+      "code": "301236",
+      "name": "软通动力",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 35.86,
+      "open": 38.37,
+      "close": 40.48,
+      "limit": 43.03
+    },
+    {
+      "code": "003005",
+      "name": "竞业达",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 11.81,
+      "open": 12.02,
+      "close": 12.32,
+      "limit": 12.99
+    },
+    {
+      "code": "603283",
+      "name": "赛腾股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 38.65,
+      "open": 41.0,
+      "close": 42.52,
+      "limit": 42.52
+    },
+    {
+      "code": "300663",
+      "name": "科蓝软件",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 6.64,
+      "open": 7.29,
+      "close": 7.97,
+      "limit": 7.97
+    },
+    {
+      "code": "605318",
+      "name": "法狮龙",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 81.84,
+      "open": 83.77,
+      "close": 87.0,
+      "limit": 90.02
+    },
+    {
+      "code": "600246",
+      "name": "万通发展",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 9.21,
+      "open": 9.55,
+      "close": 10.13,
+      "limit": 10.13
+    },
+    {
+      "code": "002371",
+      "name": "北方华创",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 527.38,
+      "open": 559.97,
+      "close": 580.12,
+      "limit": 580.12
+    },
+    {
+      "code": "603990",
+      "name": "麦迪科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 18.92,
+      "open": 19.76,
+      "close": 20.81,
+      "limit": 20.81
+    },
+    {
+      "code": "002331",
+      "name": "皖通科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 6.44,
+      "open": 6.5,
+      "close": 6.67,
+      "limit": 7.08
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 35.64,
+      "open": 37.42,
+      "close": 39.2,
+      "limit": 39.2
+    },
+    {
+      "code": "688205",
+      "name": "德科立",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 87.6,
+      "open": 92.2,
+      "close": 102.79,
+      "limit": 105.12
+    },
+    {
+      "code": "603038",
+      "name": "华立股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 10.91,
+      "open": 11.47,
+      "close": 11.7,
+      "limit": 12.0
+    },
+    {
+      "code": "688629",
+      "name": "华丰科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 111.0,
+      "open": 117.6,
+      "close": 133.2,
+      "limit": 133.2
+    },
+    {
+      "code": "002384",
+      "name": "东山精密",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 79.77,
+      "open": 83.61,
+      "close": 87.75,
+      "limit": 87.75
+    },
+    {
+      "code": "002947",
+      "name": "恒铭达",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 42.48,
+      "open": 45.39,
+      "close": 46.73,
+      "limit": 46.73
+    },
+    {
+      "code": "300085",
+      "name": "银之杰",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 29.34,
+      "open": 30.0,
+      "close": 31.41,
+      "limit": 35.21
+    },
+    {
+      "code": "688371",
+      "name": "菲沃泰",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.4,
+      "open": 19.5,
+      "close": 21.75,
+      "limit": 22.08
+    },
+    {
+      "code": "688627",
+      "name": "精智达",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 208.16,
+      "open": 221.01,
+      "close": 249.79,
+      "limit": 249.79
+    },
+    {
+      "code": "600641",
+      "name": "先导基电",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 27.76,
+      "open": 29.41,
+      "close": 30.54,
+      "limit": 30.54
+    },
+    {
+      "code": "003043",
+      "name": "华亚智能",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 40.46,
+      "open": 42.0,
+      "close": 44.2,
+      "limit": 44.51
+    },
+    {
+      "code": "603800",
+      "name": "洪田股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.68,
+      "open": 32.05,
+      "close": 33.4,
+      "limit": 33.75
+    },
+    {
+      "code": "688809",
+      "name": "强一股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 259.14,
+      "open": 275.0,
+      "close": 298.24,
+      "limit": 310.97
+    },
+    {
+      "code": "600446",
+      "name": "金证股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.1,
+      "open": 9.39,
+      "close": 9.45,
+      "limit": 10.01
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 8.8,
+      "open": 9.15,
+      "close": 9.24,
+      "limit": 9.68
+    },
+    {
+      "code": "688361",
+      "name": "中科飞测",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 260.84,
+      "open": 274.64,
+      "close": 288.91,
+      "limit": 313.01
+    },
+    {
+      "code": "002963",
+      "name": "豪尔赛",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 15.43,
+      "open": 15.89,
+      "close": 16.66,
+      "limit": 16.97
+    },
+    {
+      "code": "600683",
+      "name": "京投发展",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 6.69,
+      "open": 7.0,
+      "close": 7.02,
+      "limit": 7.36
+    },
+    {
+      "code": "920799",
+      "name": "艾融软件",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 29.51,
+      "open": 32.55,
+      "close": 34.3,
+      "limit": 38.36
+    },
+    {
+      "code": "600584",
+      "name": "长电科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 52.58,
+      "open": 55.01,
+      "close": 57.84,
+      "limit": 57.84
+    },
+    {
+      "code": "002409",
+      "name": "雅克科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 80.14,
+      "open": 85.1,
+      "close": 88.15,
+      "limit": 88.15
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.16,
+      "open": 12.7,
+      "close": 12.88,
+      "limit": 13.38
+    },
+    {
+      "code": "000766",
+      "name": "通化金马",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 10.51,
+      "open": 10.92,
+      "close": 11.56,
+      "limit": 11.56
+    },
+    {
+      "code": "688343",
+      "name": "云天励飞-U",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 53.16,
+      "open": 54.12,
+      "close": 56.65,
+      "limit": 63.79
+    },
+    {
+      "code": "002281",
+      "name": "光迅科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 87.05,
+      "open": 94.51,
+      "close": 95.76,
+      "limit": 95.76
+    },
+    {
+      "code": "300604",
+      "name": "长川科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 200.62,
+      "open": 214.21,
+      "close": 238.56,
+      "limit": 240.74
+    },
+    {
+      "code": "688147",
+      "name": "微导纳米",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 53.23,
+      "open": 56.72,
+      "close": 62.6,
+      "limit": 63.88
+    },
+    {
+      "code": "601519",
+      "name": "大智慧",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 7.56,
+      "open": 7.21,
+      "close": 7.52,
+      "limit": 8.32
+    },
+    {
+      "code": "002065",
+      "name": "东华软件",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 5.95,
+      "open": 6.14,
+      "close": 6.27,
+      "limit": 6.55
+    },
+    {
+      "code": "603650",
+      "name": "彤程新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 48.51,
+      "open": 50.6,
+      "close": 52.49,
+      "limit": 53.36
+    },
+    {
+      "code": "003026",
+      "name": "中晶科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 24.18,
+      "open": 25.31,
+      "close": 26.3,
+      "limit": 26.6
+    },
+    {
+      "code": "603297",
+      "name": "永新光学",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 96.34,
+      "open": 98.59,
+      "close": 105.97,
+      "limit": 105.97
+    },
+    {
+      "code": "605358",
+      "name": "立昂微",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 27.07,
+      "open": 28.48,
+      "close": 29.78,
+      "limit": 29.78
+    },
+    {
+      "code": "688141",
+      "name": "杰华特",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 66.52,
+      "open": 71.9,
+      "close": 79.22,
+      "limit": 79.82
+    },
+    {
+      "code": "002396",
+      "name": "星网锐捷",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 22.0,
+      "open": 23.1,
+      "close": 24.08,
+      "limit": 24.2
+    },
+    {
+      "code": "002787",
+      "name": "华源控股",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 15.84,
+      "open": 16.23,
+      "close": 16.72,
+      "limit": 17.42
+    },
+    {
+      "code": "603663",
+      "name": "三祥新材",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 26.62,
+      "open": 27.99,
+      "close": 29.28,
+      "limit": 29.28
+    },
+    {
+      "code": "603163",
+      "name": "圣晖集成",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 53.76,
+      "open": 55.37,
+      "close": 59.14,
+      "limit": 59.14
+    },
+    {
+      "code": "002837",
+      "name": "英维克",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 33.64,
+      "open": 35.5,
+      "close": 37.0,
+      "limit": 37.0
+    },
+    {
+      "code": "600571",
+      "name": "信雅达",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 8.67,
+      "open": 9.18,
+      "close": 8.83,
+      "limit": 9.54
+    },
+    {
+      "code": "600095",
+      "name": "湘财股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 7.15,
+      "open": 7.05,
+      "close": 7.08,
+      "limit": 7.87
+    },
+    {
+      "code": "605376",
+      "name": "博迁新材",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 64.68,
+      "open": 68.01,
+      "close": 71.15,
+      "limit": 71.15
+    },
+    {
+      "code": "688409",
+      "name": "富创精密",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 114.4,
+      "open": 122.85,
+      "close": 133.0,
+      "limit": 137.28
+    },
+    {
+      "code": "002655",
+      "name": "共达电声",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.29,
+      "open": 27.77,
+      "close": 29.33,
+      "limit": 30.02
+    },
+    {
+      "code": "002338",
+      "name": "奥普光电",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 35.82,
+      "open": 37.61,
+      "close": 39.4,
+      "limit": 39.4
+    },
+    {
+      "code": "001339",
+      "name": "智微智能",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 54.52,
+      "open": 57.32,
+      "close": 59.97,
+      "limit": 59.97
+    },
+    {
+      "code": "603950",
+      "name": "长源东谷",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 27.62,
+      "open": 29.22,
+      "close": 30.38,
+      "limit": 30.38
+    },
+    {
+      "code": "002484",
+      "name": "江海股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 31.2,
+      "open": 32.71,
+      "close": 34.32,
+      "limit": 34.32
+    },
+    {
+      "code": "000948",
+      "name": "南天信息",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.94,
+      "open": 13.0,
+      "close": 13.27,
+      "limit": 14.23
+    },
+    {
+      "code": "603303",
+      "name": "得邦照明",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 21.84,
+      "open": 22.05,
+      "close": 24.02,
+      "limit": 24.02
+    },
+    {
+      "code": "300377",
+      "name": "赢时胜",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 13.49,
+      "open": 13.49,
+      "close": 14.03,
+      "limit": 16.19
+    },
+    {
+      "code": "002649",
+      "name": "博彦科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 8.55,
+      "open": 8.72,
+      "close": 8.82,
+      "limit": 9.41
+    },
+    {
+      "code": "002957",
+      "name": "科瑞技术",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 23.38,
+      "open": 24.17,
+      "close": 25.72,
+      "limit": 25.72
+    },
+    {
+      "code": "000988",
+      "name": "华工科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 64.52,
+      "open": 67.89,
+      "close": 70.97,
+      "limit": 70.97
+    },
+    {
+      "code": "603083",
+      "name": "剑桥科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 105.63,
+      "open": 109.5,
+      "close": 115.01,
+      "limit": 116.19
+    },
+    {
+      "code": "003033",
+      "name": "征和工业",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 69.94,
+      "open": 73.01,
+      "close": 76.93,
+      "limit": 76.93
+    },
+    {
+      "code": "605588",
+      "name": "冠石科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 34.93,
+      "open": 35.8,
+      "close": 37.05,
+      "limit": 38.42
+    },
+    {
+      "code": "002290",
+      "name": "禾盛新材",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 34.85,
+      "open": 36.23,
+      "close": 38.34,
+      "limit": 38.34
+    },
+    {
+      "code": "002943",
+      "name": "宇晶股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 22.78,
+      "open": 23.48,
+      "close": 24.5,
+      "limit": 25.06
+    },
+    {
+      "code": "603955",
+      "name": "灵动股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 28.18,
+      "open": 30.0,
+      "close": 31.0,
+      "limit": 31.0
+    },
+    {
+      "code": "002152",
+      "name": "广电运通",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 8.49,
+      "open": 8.49,
+      "close": 8.77,
+      "limit": 9.34
+    },
+    {
+      "code": "688172",
+      "name": "燕东微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 37.78,
+      "open": 40.58,
+      "close": 44.77,
+      "limit": 45.34
+    },
+    {
+      "code": "603927",
+      "name": "中科软",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.91,
+      "open": 13.1,
+      "close": 13.13,
+      "limit": 14.2
+    },
+    {
+      "code": "603626",
+      "name": "科森科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 25.88,
+      "open": 26.22,
+      "close": 28.47,
+      "limit": 28.47
+    },
+    {
+      "code": "301392",
+      "name": "汇成真空",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 121.58,
+      "open": 126.44,
+      "close": 136.15,
+      "limit": 145.9
+    },
+    {
+      "code": "300508",
+      "name": "维宏股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 45.77,
+      "open": 46.0,
+      "close": 49.26,
+      "limit": 54.92
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 13.05,
+      "open": 12.99,
+      "close": 13.55,
+      "limit": 14.36
+    },
+    {
+      "code": "002723",
+      "name": "小崧股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 5.58,
+      "open": 5.88,
+      "close": 6.14,
+      "limit": 6.14
+    },
+    {
+      "code": "600839",
+      "name": "四川长虹",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 6.63,
+      "open": 6.99,
+      "close": 7.29,
+      "limit": 7.29
+    },
+    {
+      "code": "301717",
+      "name": "超纯应材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 259.42,
+      "open": 263.98,
+      "close": 288.0,
+      "limit": 311.3
+    },
+    {
+      "code": "603956",
+      "name": "威派格",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 6.45,
+      "open": 6.63,
+      "close": 7.1,
+      "limit": 7.1
+    },
+    {
+      "code": "603400",
+      "name": "华之杰",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.36,
+      "open": 31.66,
+      "close": 32.43,
+      "limit": 33.4
+    },
+    {
+      "code": "603739",
+      "name": "蔚蓝生物",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 11.52,
+      "open": 11.84,
+      "close": 12.67,
+      "limit": 12.67
+    },
+    {
+      "code": "002825",
+      "name": "纳尔股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.02,
+      "open": 9.15,
+      "close": 9.15,
+      "limit": 9.92
+    },
+    {
+      "code": "300820",
+      "name": "英杰电气",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 48.4,
+      "open": 51.0,
+      "close": 53.03,
+      "limit": 58.08
+    },
+    {
+      "code": "688785",
+      "name": "恒运昌",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 219.96,
+      "open": 230.0,
+      "close": 235.59,
+      "limit": 263.95
+    },
+    {
+      "code": "688797",
+      "name": "臻宝科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 172.45,
+      "open": 177.45,
+      "close": 187.63,
+      "limit": 206.94
+    },
+    {
+      "code": "603655",
+      "name": "朗博科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 20.87,
+      "open": 21.29,
+      "close": 21.88,
+      "limit": 22.96
+    },
+    {
+      "code": "688143",
+      "name": "长盈通",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 108.94,
+      "open": 111.86,
+      "close": 119.78,
+      "limit": 130.73
+    },
+    {
+      "code": "688347",
+      "name": "华虹宏力",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 212.4,
+      "open": 217.0,
+      "close": 227.05,
+      "limit": 254.88
+    },
+    {
+      "code": "300473",
+      "name": "德尔股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 52.8,
+      "open": 53.81,
+      "close": 55.62,
+      "limit": 63.36
+    },
+    {
+      "code": "603005",
+      "name": "晶方科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 20.76,
+      "open": 21.49,
+      "close": 22.65,
+      "limit": 22.84
+    },
+    {
+      "code": "001326",
+      "name": "联域股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 56.55,
+      "open": 59.46,
+      "close": 61.65,
+      "limit": 62.21
+    },
+    {
+      "code": "600353",
+      "name": "旭光电子",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 16.38,
+      "open": 17.18,
+      "close": 18.02,
+      "limit": 18.02
+    },
+    {
+      "code": "688552",
+      "name": "航天南湖",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.81,
+      "open": 28.23,
+      "close": 30.83,
+      "limit": 34.57
+    },
+    {
+      "code": "301209",
+      "name": "联合化学",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 49.42,
+      "open": 51.3,
+      "close": 54.13,
+      "limit": 59.3
+    },
+    {
+      "code": "301172",
+      "name": "君逸数码",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 14.36,
+      "open": 14.5,
+      "close": 15.29,
+      "limit": 17.23
+    },
+    {
+      "code": "688702",
+      "name": "盛科通信-U",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 196.32,
+      "open": 210.57,
+      "close": 228.87,
+      "limit": 235.58
+    },
+    {
+      "code": "001306",
+      "name": "夏厦精密",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 50.49,
+      "open": 51.68,
+      "close": 55.54,
+      "limit": 55.54
+    },
+    {
+      "code": "603171",
+      "name": "税友股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 37.13,
+      "open": 38.0,
+      "close": 39.55,
+      "limit": 40.84
+    },
+    {
+      "code": "688596",
+      "name": "正帆科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 55.44,
+      "open": 57.01,
+      "close": 60.91,
+      "limit": 66.53
+    },
+    {
+      "code": "603316",
+      "name": "诚邦股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.35,
+      "open": 9.58,
+      "close": 10.03,
+      "limit": 10.29
+    },
+    {
+      "code": "300666",
+      "name": "江丰电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 209.03,
+      "open": 218.31,
+      "close": 236.34,
+      "limit": 250.84
+    },
+    {
+      "code": "002008",
+      "name": "大族激光",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 47.62,
+      "open": 50.0,
+      "close": 52.38,
+      "limit": 52.38
+    },
+    {
+      "code": "603175",
+      "name": "超颖电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 105.6,
+      "open": 105.6,
+      "close": 109.98,
+      "limit": 116.16
+    },
+    {
+      "code": "601133",
+      "name": "柏诚股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 16.69,
+      "open": 17.29,
+      "close": 18.06,
+      "limit": 18.36
+    },
+    {
+      "code": "002253",
+      "name": "川大智胜",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 7.02,
+      "open": 7.24,
+      "close": 7.23,
+      "limit": 7.72
+    },
+    {
+      "code": "688372",
+      "name": "伟测科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 101.48,
+      "open": 105.0,
+      "close": 111.47,
+      "limit": 121.78
+    },
+    {
+      "code": "603407",
+      "name": "长裕集团",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 36.91,
+      "open": 38.0,
+      "close": 39.06,
+      "limit": 40.6
+    },
+    {
+      "code": "603690",
+      "name": "至纯科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 17.82,
+      "open": 18.36,
+      "close": 19.31,
+      "limit": 19.6
+    },
+    {
+      "code": "002492",
+      "name": "恒基达鑫",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 4.5,
+      "open": 4.68,
+      "close": 4.62,
+      "limit": 4.95
+    },
+    {
+      "code": "600330",
+      "name": "天通股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 14.48,
+      "open": 15.02,
+      "close": 15.93,
+      "limit": 15.93
+    },
+    {
+      "code": "000029",
+      "name": "深深房Ａ",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 16.24,
+      "open": 16.7,
+      "close": 16.23,
+      "limit": 17.86
+    },
+    {
+      "code": "002913",
+      "name": "奥士康",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 69.27,
+      "open": 69.25,
+      "close": 74.49,
+      "limit": 76.2
+    },
+    {
+      "code": "603375",
+      "name": "盛景微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 39.19,
+      "open": 39.98,
+      "close": 42.85,
+      "limit": 43.11
+    },
+    {
+      "code": "002819",
+      "name": "东方中科",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 17.38,
+      "open": 17.5,
+      "close": 17.84,
+      "limit": 19.12
+    },
+    {
+      "code": "605111",
+      "name": "新洁能",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 34.9,
+      "open": 36.01,
+      "close": 38.08,
+      "limit": 38.39
+    },
+    {
+      "code": "002979",
+      "name": "雷赛智能",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 46.53,
+      "open": 47.36,
+      "close": 51.18,
+      "limit": 51.18
+    },
+    {
+      "code": "603773",
+      "name": "沃格光电",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 49.83,
+      "open": 51.34,
+      "close": 54.81,
+      "limit": 54.81
+    },
+    {
+      "code": "603679",
+      "name": "华体科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 15.94,
+      "open": 16.1,
+      "close": 16.3,
+      "limit": 17.53
+    },
+    {
+      "code": "688498",
+      "name": "源杰科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 704.4,
+      "open": 740.0,
+      "close": 816.0,
+      "limit": 845.28
+    },
+    {
+      "code": "002046",
+      "name": "国机精工",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 30.13,
+      "open": 31.99,
+      "close": 33.14,
+      "limit": 33.14
+    },
+    {
+      "code": "603124",
+      "name": "江南新材",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 68.02,
+      "open": 71.42,
+      "close": 74.82,
+      "limit": 74.82
+    },
+    {
+      "code": "603127",
+      "name": "昭衍新药",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 36.99,
+      "open": 38.2,
+      "close": 39.64,
+      "limit": 40.69
+    },
+    {
+      "code": "300598",
+      "name": "诚迈科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.38,
+      "open": 29.03,
+      "close": 30.21,
+      "limit": 34.06
+    },
+    {
+      "code": "300192",
+      "name": "科德教育",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.47,
+      "open": 18.69,
+      "close": 19.23,
+      "limit": 22.16
+    },
+    {
+      "code": "002903",
+      "name": "宇环数控",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 20.11,
+      "open": 20.51,
+      "close": 21.68,
+      "limit": 22.12
+    },
+    {
+      "code": "603285",
+      "name": "键邦股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 24.74,
+      "open": 25.0,
+      "close": 26.65,
+      "limit": 27.21
+    },
+    {
+      "code": "603917",
+      "name": "合力科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 10.43,
+      "open": 10.82,
+      "close": 10.93,
+      "limit": 11.47
+    },
+    {
+      "code": "001389",
+      "name": "广合科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 90.61,
+      "open": 93.66,
+      "close": 97.85,
+      "limit": 99.67
+    },
+    {
+      "code": "001225",
+      "name": "和泰机电",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.23,
+      "open": 27.3,
+      "close": 28.25,
+      "limit": 29.95
+    },
+    {
+      "code": "000510",
+      "name": "新金路",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 7.81,
+      "open": 8.12,
+      "close": 8.59,
+      "limit": 8.59
+    },
+    {
+      "code": "601208",
+      "name": "东材科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 28.33,
+      "open": 29.5,
+      "close": 31.16,
+      "limit": 31.16
+    },
+    {
+      "code": "003021",
+      "name": "兆威机电",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 83.29,
+      "open": 86.3,
+      "close": 91.62,
+      "limit": 91.62
+    },
+    {
+      "code": "603629",
+      "name": "利通电子",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 62.35,
+      "open": 64.94,
+      "close": 68.59,
+      "limit": 68.59
+    },
+    {
+      "code": "003036",
+      "name": "泰坦股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.19,
+      "open": 27.81,
+      "close": 29.45,
+      "limit": 29.91
+    },
+    {
+      "code": "920298",
+      "name": "腾信精密",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 93.08,
+      "open": 95.0,
+      "close": 97.66,
+      "limit": 121.0
+    },
+    {
+      "code": "003031",
+      "name": "中瓷电子",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 77.51,
+      "open": 81.17,
+      "close": 85.26,
+      "limit": 85.26
+    },
+    {
+      "code": "688827",
+      "name": "钶锐锶",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 86.84,
+      "open": 94.0,
+      "close": 104.21,
+      "limit": 104.21
+    },
+    {
+      "code": "600895",
+      "name": "张江高科",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 24.97,
+      "open": 25.38,
+      "close": 26.66,
+      "limit": 27.47
+    },
+    {
+      "code": "605398",
+      "name": "新炬网络",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 23.09,
+      "open": 23.15,
+      "close": 23.92,
+      "limit": 25.4
+    },
+    {
+      "code": "002156",
+      "name": "通富微电",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 40.13,
+      "open": 41.8,
+      "close": 44.14,
+      "limit": 44.14
+    },
+    {
+      "code": "688120",
+      "name": "华海清科",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 217.85,
+      "open": 224.02,
+      "close": 242.5,
+      "limit": 261.42
+    },
+    {
+      "code": "002768",
+      "name": "国恩股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 50.36,
+      "open": 52.0,
+      "close": 54.02,
+      "limit": 55.4
+    },
+    {
+      "code": "000571",
+      "name": "新大洲A",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 3.99,
+      "open": 4.14,
+      "close": 4.07,
+      "limit": 4.39
+    },
+    {
+      "code": "002527",
+      "name": "新时达",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.69,
+      "open": 9.74,
+      "close": 10.39,
+      "limit": 10.66
+    },
+    {
+      "code": "605255",
+      "name": "天普股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 65.48,
+      "open": 65.44,
+      "close": 68.08,
+      "limit": 72.03
+    },
+    {
+      "code": "002972",
+      "name": "科安达",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.76,
+      "open": 9.95,
+      "close": 10.54,
+      "limit": 10.74
+    },
+    {
+      "code": "603683",
+      "name": "晶华新材",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 13.29,
+      "open": 13.5,
+      "close": 14.62,
+      "limit": 14.62
+    },
+    {
+      "code": "001373",
+      "name": "翔腾新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 21.59,
+      "open": 21.79,
+      "close": 22.32,
+      "limit": 23.75
+    },
+    {
+      "code": "000938",
+      "name": "紫光股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 23.57,
+      "open": 24.33,
+      "close": 25.63,
+      "limit": 25.93
+    },
+    {
+      "code": "001267",
+      "name": "汇绿生态",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 19.99,
+      "open": 20.5,
+      "close": 21.73,
+      "limit": 21.99
+    },
+    {
+      "code": "603068",
+      "name": "博通集成",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.69,
+      "open": 31.3,
+      "close": 32.49,
+      "limit": 33.76
+    },
+    {
+      "code": "000636",
+      "name": "风华高科",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 29.57,
+      "open": 30.43,
+      "close": 32.31,
+      "limit": 32.53
+    },
+    {
+      "code": "603052",
+      "name": "可川科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 32.26,
+      "open": 32.99,
+      "close": 35.49,
+      "limit": 35.49
+    },
+    {
+      "code": "603037",
+      "name": "凯众股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 10.38,
+      "open": 10.5,
+      "close": 10.97,
+      "limit": 11.42
+    },
+    {
+      "code": "603893",
+      "name": "瑞芯微",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 211.72,
+      "open": 216.0,
+      "close": 232.89,
+      "limit": 232.89
+    },
+    {
+      "code": "688200",
+      "name": "华峰测控",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 223.55,
+      "open": 238.0,
+      "close": 253.6,
+      "limit": 268.26
+    },
+    {
+      "code": "603256",
+      "name": "宏和科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 70.47,
+      "open": 74.26,
+      "close": 77.52,
+      "limit": 77.52
+    },
+    {
+      "code": "000962",
+      "name": "东方钽业",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 31.43,
+      "open": 32.3,
+      "close": 34.57,
+      "limit": 34.57
+    },
+    {
+      "code": "688048",
+      "name": "长光华芯",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 125.64,
+      "open": 132.22,
+      "close": 150.76,
+      "limit": 150.77
+    },
+    {
+      "code": "603929",
+      "name": "亚翔集成",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 82.52,
+      "open": 86.57,
+      "close": 90.77,
+      "limit": 90.77
+    },
+    {
+      "code": "002353",
+      "name": "杰瑞股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 71.38,
+      "open": 73.01,
+      "close": 77.13,
+      "limit": 78.52
+    },
+    {
+      "code": "601869",
+      "name": "长飞光纤",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 221.44,
+      "open": 230.0,
+      "close": 243.58,
+      "limit": 243.58
+    },
+    {
+      "code": "002859",
+      "name": "洁美科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 36.0,
+      "open": 36.76,
+      "close": 39.34,
+      "limit": 39.6
+    },
+    {
+      "code": "002730",
+      "name": "电光科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 14.21,
+      "open": 14.65,
+      "close": 15.22,
+      "limit": 15.63
+    },
+    {
+      "code": "688636",
+      "name": "智明达",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 18.06,
+      "open": 18.7,
+      "close": 21.67,
+      "limit": 21.67
+    },
+    {
+      "code": "688788",
+      "name": "科思科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 21.52,
+      "open": 22.47,
+      "close": 24.4,
+      "limit": 25.82
+    },
+    {
+      "code": "603978",
+      "name": "深圳新星",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 17.52,
+      "open": 18.02,
+      "close": 18.86,
+      "limit": 19.27
+    },
+    {
+      "code": "002674",
+      "name": "兴业科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 16.15,
+      "open": 16.18,
+      "close": 16.68,
+      "limit": 17.77
+    },
+    {
+      "code": "605289",
+      "name": "罗曼股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 50.71,
+      "open": 53.18,
+      "close": 54.97,
+      "limit": 55.78
+    },
+    {
+      "code": "600206",
+      "name": "有研新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 40.58,
+      "open": 41.2,
+      "close": 43.89,
+      "limit": 44.64
+    },
+    {
+      "code": "688521",
+      "name": "芯原股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 89.81,
+      "open": 94.3,
+      "close": 100.44,
+      "limit": 107.77
+    },
+    {
+      "code": "002463",
+      "name": "沪电股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 89.2,
+      "open": 90.02,
+      "close": 95.9,
+      "limit": 98.12
+    },
+    {
+      "code": "002687",
+      "name": "乔治白",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 6.16,
+      "open": 6.52,
+      "close": 6.59,
+      "limit": 6.78
+    },
+    {
+      "code": "603172",
+      "name": "万丰股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 15.31,
+      "open": 15.33,
+      "close": 15.55,
+      "limit": 16.84
+    },
+    {
+      "code": "002975",
+      "name": "博杰股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 69.14,
+      "open": 71.0,
+      "close": 76.05,
+      "limit": 76.05
+    },
+    {
+      "code": "688072",
+      "name": "拓荆科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 547.37,
+      "open": 563.17,
+      "close": 606.0,
+      "limit": 656.84
+    },
+    {
+      "code": "688019",
+      "name": "安集科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 228.85,
+      "open": 233.0,
+      "close": 246.01,
+      "limit": 274.62
+    },
+    {
+      "code": "603015",
+      "name": "弘讯科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 8.65,
+      "open": 8.96,
+      "close": 9.05,
+      "limit": 9.52
+    },
+    {
+      "code": "002871",
+      "name": "伟隆股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.38,
+      "open": 12.66,
+      "close": 13.13,
+      "limit": 13.62
+    },
+    {
+      "code": "605118",
+      "name": "力鼎光电",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 23.25,
+      "open": 23.48,
+      "close": 25.58,
+      "limit": 25.58
+    },
+    {
+      "code": "603757",
+      "name": "大元泵业",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 33.5,
+      "open": 34.01,
+      "close": 36.85,
+      "limit": 36.85
+    },
+    {
+      "code": "002636",
+      "name": "金安国纪",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 51.46,
+      "open": 52.48,
+      "close": 56.15,
+      "limit": 56.61
+    },
+    {
+      "code": "000935",
+      "name": "四川双马",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 15.52,
+      "open": 15.53,
+      "close": 16.19,
+      "limit": 17.07
+    },
+    {
+      "code": "002988",
+      "name": "豪美新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.64,
+      "open": 28.86,
+      "close": 29.12,
+      "limit": 31.5
+    },
+    {
+      "code": "688502",
+      "name": "茂莱光学",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 427.2,
+      "open": 429.0,
+      "close": 496.77,
+      "limit": 512.64
+    },
+    {
+      "code": "000811",
+      "name": "冰轮环境",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 21.18,
+      "open": 21.6,
+      "close": 23.17,
+      "limit": 23.3
+    },
+    {
+      "code": "603459",
+      "name": "红板科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 55.14,
+      "open": 55.97,
+      "close": 59.52,
+      "limit": 60.65
+    },
+    {
+      "code": "002870",
+      "name": "香山股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 31.97,
+      "open": 32.42,
+      "close": 33.49,
+      "limit": 35.17
+    },
+    {
+      "code": "688037",
+      "name": "芯源微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 275.4,
+      "open": 276.0,
+      "close": 314.56,
+      "limit": 330.48
+    },
+    {
+      "code": "301396",
+      "name": "宏景科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 115.45,
+      "open": 118.87,
+      "close": 128.31,
+      "limit": 138.54
+    },
+    {
+      "code": "300672",
+      "name": "国科微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 117.88,
+      "open": 122.96,
+      "close": 138.96,
+      "limit": 141.46
+    },
+    {
+      "code": "001309",
+      "name": "德明利",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 173.43,
+      "open": 181.0,
+      "close": 190.77,
+      "limit": 190.77
+    },
+    {
+      "code": "001393",
+      "name": "维通利",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 35.27,
+      "open": 35.27,
+      "close": 38.8,
+      "limit": 38.8
+    },
+    {
+      "code": "688807",
+      "name": "优迅股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 166.08,
+      "open": 169.28,
+      "close": 179.21,
+      "limit": 199.3
+    },
+    {
+      "code": "688605",
+      "name": "先锋精科",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 63.78,
+      "open": 63.78,
+      "close": 67.55,
+      "limit": 76.54
+    },
+    {
+      "code": "688362",
+      "name": "甬矽电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 39.16,
+      "open": 40.5,
+      "close": 44.67,
+      "limit": 46.99
+    },
+    {
+      "code": "002631",
+      "name": "德尔未来",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 7.9,
+      "open": 8.13,
+      "close": 8.69,
+      "limit": 8.69
+    },
+    {
+      "code": "301421",
+      "name": "波长光电",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 75.78,
+      "open": 76.92,
+      "close": 89.8,
+      "limit": 90.94
+    },
+    {
+      "code": "603228",
+      "name": "景旺电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 64.53,
+      "open": 66.99,
+      "close": 68.76,
+      "limit": 70.98
+    },
+    {
+      "code": "300943",
+      "name": "春晖智控",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 24.02,
+      "open": 25.7,
+      "close": 27.43,
+      "limit": 28.82
+    },
+    {
+      "code": "688530",
+      "name": "欧莱新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 43.45,
+      "open": 44.76,
+      "close": 47.35,
+      "limit": 52.14
+    },
+    {
+      "code": "600114",
+      "name": "东睦股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 17.27,
+      "open": 18.02,
+      "close": 19.0,
+      "limit": 19.0
+    },
+    {
+      "code": "000021",
+      "name": "深科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 25.43,
+      "open": 26.18,
+      "close": 27.79,
+      "limit": 27.97
+    },
+    {
+      "code": "301086",
+      "name": "鸿富瀚",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 96.48,
+      "open": 98.77,
+      "close": 114.32,
+      "limit": 115.78
+    },
+    {
+      "code": "300480",
+      "name": "光力科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 25.64,
+      "open": 25.77,
+      "close": 27.71,
+      "limit": 30.77
+    },
+    {
+      "code": "605208",
+      "name": "永茂泰",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 9.44,
+      "open": 9.45,
+      "close": 9.97,
+      "limit": 10.38
+    },
+    {
+      "code": "688432",
+      "name": "有研硅",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 31.62,
+      "open": 33.36,
+      "close": 36.0,
+      "limit": 37.94
+    },
+    {
+      "code": "002779",
+      "name": "中坚科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 72.03,
+      "open": 73.1,
+      "close": 79.23,
+      "limit": 79.23
+    },
+    {
+      "code": "688585",
+      "name": "上纬新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 190.32,
+      "open": 186.01,
+      "close": 213.8,
+      "limit": 228.38
+    },
+    {
+      "code": "603667",
+      "name": "五洲新春",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 48.82,
+      "open": 49.01,
+      "close": 53.7,
+      "limit": 53.7
+    },
+    {
+      "code": "600487",
+      "name": "亨通光电",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 38.13,
+      "open": 38.98,
+      "close": 41.94,
+      "limit": 41.94
+    },
+    {
+      "code": "600183",
+      "name": "生益科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 68.04,
+      "open": 70.0,
+      "close": 74.84,
+      "limit": 74.84
+    },
+    {
+      "code": "600667",
+      "name": "太极实业",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 11.97,
+      "open": 12.32,
+      "close": 13.04,
+      "limit": 13.17
+    },
+    {
+      "code": "603002",
+      "name": "宏昌电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.28,
+      "open": 12.65,
+      "close": 13.12,
+      "limit": 13.51
+    },
+    {
+      "code": "603661",
+      "name": "恒林股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 24.31,
+      "open": 24.8,
+      "close": 26.22,
+      "limit": 26.74
+    },
+    {
+      "code": "688757",
+      "name": "胜科纳米",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 34.7,
+      "open": 34.9,
+      "close": 36.14,
+      "limit": 41.64
+    },
+    {
+      "code": "603986",
+      "name": "兆易创新",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 217.34,
+      "open": 224.0,
+      "close": 239.07,
+      "limit": 239.07
+    },
+    {
+      "code": "688820",
+      "name": "盛合晶微",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 121.32,
+      "open": 125.0,
+      "close": 145.58,
+      "limit": 145.58
+    },
+    {
+      "code": "002980",
+      "name": "华盛昌",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 68.73,
+      "open": 69.0,
+      "close": 73.0,
+      "limit": 75.6
+    },
+    {
+      "code": "688082",
+      "name": "盛美上海",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 244.8,
+      "open": 250.04,
+      "close": 277.89,
+      "limit": 293.76
+    },
+    {
+      "code": "688515",
+      "name": "裕太微-U",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 100.45,
+      "open": 102.49,
+      "close": 109.28,
+      "limit": 120.54
+    },
+    {
+      "code": "002921",
+      "name": "联诚精密",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 13.62,
+      "open": 13.93,
+      "close": 14.48,
+      "limit": 14.98
+    },
+    {
+      "code": "600460",
+      "name": "士兰微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 22.29,
+      "open": 22.7,
+      "close": 24.0,
+      "limit": 24.52
+    },
+    {
+      "code": "600071",
+      "name": "凤凰光学",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 13.61,
+      "open": 13.71,
+      "close": 14.25,
+      "limit": 14.97
+    },
+    {
+      "code": "603337",
+      "name": "杰克科技",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 37.73,
+      "open": 38.42,
+      "close": 41.5,
+      "limit": 41.5
+    },
+    {
+      "code": "300363",
+      "name": "博腾股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.6,
+      "open": 27.6,
+      "close": 27.73,
+      "limit": 33.12
+    },
+    {
+      "code": "000426",
+      "name": "兴业银锡",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 20.47,
+      "open": 20.86,
+      "close": 21.62,
+      "limit": 22.52
+    },
+    {
+      "code": "603031",
+      "name": "安孚科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 25.36,
+      "open": 25.7,
+      "close": 27.13,
+      "limit": 27.9
+    },
+    {
+      "code": "002851",
+      "name": "麦格米特",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 66.14,
+      "open": 68.12,
+      "close": 72.72,
+      "limit": 72.75
+    },
+    {
+      "code": "002213",
+      "name": "大为股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 19.24,
+      "open": 19.62,
+      "close": 20.38,
+      "limit": 21.16
+    },
+    {
+      "code": "688729",
+      "name": "屹唐股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 22.52,
+      "open": 23.1,
+      "close": 24.23,
+      "limit": 27.02
+    },
+    {
+      "code": "603269",
+      "name": "海鸥股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.23,
+      "open": 12.31,
+      "close": 13.29,
+      "limit": 13.45
+    },
+    {
+      "code": "600498",
+      "name": "烽火通信",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 27.27,
+      "open": 28.4,
+      "close": 30.0,
+      "limit": 30.0
+    },
+    {
+      "code": "002364",
+      "name": "中恒电气",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 21.43,
+      "open": 22.15,
+      "close": 23.12,
+      "limit": 23.57
+    },
+    {
+      "code": "000657",
+      "name": "中钨高新",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 36.38,
+      "open": 36.74,
+      "close": 39.04,
+      "limit": 40.02
+    },
+    {
+      "code": "002885",
+      "name": "京泉华",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.34,
+      "open": 18.67,
+      "close": 19.29,
+      "limit": 20.17
+    },
+    {
+      "code": "603358",
+      "name": "华达科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.98,
+      "open": 19.64,
+      "close": 20.38,
+      "limit": 20.88
+    },
+    {
+      "code": "002048",
+      "name": "宁波华翔",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 17.64,
+      "open": 17.55,
+      "close": 19.4,
+      "limit": 19.4
+    },
+    {
+      "code": "603078",
+      "name": "江化微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.85,
+      "open": 29.0,
+      "close": 30.36,
+      "limit": 31.74
+    },
+    {
+      "code": "603688",
+      "name": "石英股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.78,
+      "open": 31.89,
+      "close": 33.33,
+      "limit": 33.86
+    },
+    {
+      "code": "003018",
+      "name": "金富科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.86,
+      "open": 28.24,
+      "close": 29.56,
+      "limit": 30.65
+    },
+    {
+      "code": "688313",
+      "name": "仕佳光子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 87.22,
+      "open": 91.01,
+      "close": 98.98,
+      "limit": 104.66
+    },
+    {
+      "code": "000032",
+      "name": "深桑达Ａ",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 10.64,
+      "open": 10.85,
+      "close": 11.22,
+      "limit": 11.7
+    },
+    {
+      "code": "605389",
+      "name": "长龄液压",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 59.29,
+      "open": 60.49,
+      "close": 61.96,
+      "limit": 65.22
+    },
+    {
+      "code": "603901",
+      "name": "永创智能",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 10.02,
+      "open": 10.04,
+      "close": 10.78,
+      "limit": 11.02
+    },
+    {
+      "code": "603319",
+      "name": "美湖股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.46,
+      "open": 18.93,
+      "close": 19.99,
+      "limit": 20.31
+    },
+    {
+      "code": "300461",
+      "name": "田中精机",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 36.84,
+      "open": 37.01,
+      "close": 44.21,
+      "limit": 44.21
+    },
+    {
+      "code": "688545",
+      "name": "兴福电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 56.42,
+      "open": 57.77,
+      "close": 60.62,
+      "limit": 67.7
+    },
+    {
+      "code": "600378",
+      "name": "昊华科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.02,
+      "open": 30.27,
+      "close": 32.2,
+      "limit": 33.02
+    },
+    {
+      "code": "600552",
+      "name": "凯盛科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 11.22,
+      "open": 11.56,
+      "close": 12.02,
+      "limit": 12.34
+    },
+    {
+      "code": "603045",
+      "name": "福达合金",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.27,
+      "open": 28.83,
+      "close": 30.39,
+      "limit": 31.1
+    },
+    {
+      "code": "300870",
+      "name": "欧陆通",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 93.22,
+      "open": 95.28,
+      "close": 100.45,
+      "limit": 111.86
+    },
+    {
+      "code": "300684",
+      "name": "中石科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 58.42,
+      "open": 58.4,
+      "close": 62.8,
+      "limit": 70.1
+    },
+    {
+      "code": "603931",
+      "name": "格林达",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.46,
+      "open": 30.5,
+      "close": 32.58,
+      "limit": 33.51
+    },
+    {
+      "code": "002938",
+      "name": "鹏鼎控股",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 50.38,
+      "open": 51.31,
+      "close": 52.5,
+      "limit": 55.42
+    },
+    {
+      "code": "301611",
+      "name": "珂玛科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 64.74,
+      "open": 65.96,
+      "close": 69.81,
+      "limit": 77.69
+    },
+    {
+      "code": "603063",
+      "name": "禾望电气",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.47,
+      "open": 18.83,
+      "close": 19.5,
+      "limit": 20.32
+    },
+    {
+      "code": "002971",
+      "name": "和远气体",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 31.24,
+      "open": 31.83,
+      "close": 34.36,
+      "limit": 34.36
+    },
+    {
+      "code": "603033",
+      "name": "三维股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 5.7,
+      "open": 5.83,
+      "close": 5.96,
+      "limit": 6.27
+    },
+    {
+      "code": "603738",
+      "name": "泰晶科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 21.43,
+      "open": 21.9,
+      "close": 23.32,
+      "limit": 23.57
+    },
+    {
+      "code": "002850",
+      "name": "科达利",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 152.33,
+      "open": 152.73,
+      "close": 161.49,
+      "limit": 167.56
+    },
+    {
+      "code": "600105",
+      "name": "永鼎股份",
+      "friday_streak": 1,
+      "monday_streak": 2,
+      "previous": 20.98,
+      "open": 21.39,
+      "close": 23.08,
+      "limit": 23.08
+    },
+    {
+      "code": "603296",
+      "name": "华勤技术",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 67.65,
+      "open": 68.0,
+      "close": 71.19,
+      "limit": 74.42
+    },
+    {
+      "code": "002185",
+      "name": "华天科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 13.89,
+      "open": 14.0,
+      "close": 14.91,
+      "limit": 15.28
+    },
+    {
+      "code": "001212",
+      "name": "中旗新材",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 23.23,
+      "open": 23.8,
+      "close": 24.44,
+      "limit": 25.55
+    },
+    {
+      "code": "603678",
+      "name": "火炬电子",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.96,
+      "open": 28.03,
+      "close": 29.88,
+      "limit": 30.76
+    },
+    {
+      "code": "000066",
+      "name": "中国长城",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 11.66,
+      "open": 11.73,
+      "close": 12.39,
+      "limit": 12.83
+    },
+    {
+      "code": "688012",
+      "name": "中微公司",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 269.1,
+      "open": 270.0,
+      "close": 286.02,
+      "limit": 322.92
+    },
+    {
+      "code": "600176",
+      "name": "中国巨石",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 28.42,
+      "open": 29.1,
+      "close": 31.25,
+      "limit": 31.26
+    },
+    {
+      "code": "002428",
+      "name": "云南锗业",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 68.32,
+      "open": 69.01,
+      "close": 75.14,
+      "limit": 75.15
+    },
+    {
+      "code": "603895",
+      "name": "天永智能",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 24.64,
+      "open": 24.65,
+      "close": 25.6,
+      "limit": 27.1
+    },
+    {
+      "code": "603938",
+      "name": "三孚股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.53,
+      "open": 28.0,
+      "close": 29.49,
+      "limit": 30.28
+    },
+    {
+      "code": "688419",
+      "name": "耐科装备",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 37.56,
+      "open": 38.1,
+      "close": 39.64,
+      "limit": 45.07
+    },
+    {
+      "code": "603859",
+      "name": "能科科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 33.11,
+      "open": 33.14,
+      "close": 35.74,
+      "limit": 36.42
+    },
+    {
+      "code": "002335",
+      "name": "科华数据",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 23.07,
+      "open": 23.53,
+      "close": 24.39,
+      "limit": 25.38
+    },
+    {
+      "code": "300502",
+      "name": "新易盛",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 226.84,
+      "open": 225.0,
+      "close": 240.4,
+      "limit": 272.21
+    },
+    {
+      "code": "000977",
+      "name": "浪潮信息",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 46.81,
+      "open": 47.5,
+      "close": 49.76,
+      "limit": 51.49
+    },
+    {
+      "code": "600345",
+      "name": "长江通信",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 34.05,
+      "open": 35.0,
+      "close": 37.0,
+      "limit": 37.46
+    },
+    {
+      "code": "603380",
+      "name": "易德龙",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 23.71,
+      "open": 24.08,
+      "close": 24.37,
+      "limit": 26.08
+    },
+    {
+      "code": "003019",
+      "name": "宸展光电",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 22.02,
+      "open": 22.6,
+      "close": 23.58,
+      "limit": 24.22
+    },
+    {
+      "code": "603918",
+      "name": "金桥信息",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 8.83,
+      "open": 8.95,
+      "close": 9.02,
+      "limit": 9.71
+    },
+    {
+      "code": "688610",
+      "name": "埃科光电",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 69.9,
+      "open": 70.56,
+      "close": 74.3,
+      "limit": 83.88
+    },
+    {
+      "code": "600651",
+      "name": "飞乐音响",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 4.36,
+      "open": 4.39,
+      "close": 4.41,
+      "limit": 4.8
+    },
+    {
+      "code": "002552",
+      "name": "宝鼎科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 30.03,
+      "open": 30.26,
+      "close": 32.01,
+      "limit": 33.03
+    },
+    {
+      "code": "603989",
+      "name": "艾华集团",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 20.58,
+      "open": 20.66,
+      "close": 22.02,
+      "limit": 22.64
+    },
+    {
+      "code": "600602",
+      "name": "云赛智联",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 14.27,
+      "open": 14.57,
+      "close": 14.78,
+      "limit": 15.7
+    },
+    {
+      "code": "920592",
+      "name": "华信永道",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 27.5,
+      "open": 26.1,
+      "close": 27.79,
+      "limit": 35.75
+    },
+    {
+      "code": "688668",
+      "name": "鼎通科技",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 95.58,
+      "open": 99.2,
+      "close": 105.29,
+      "limit": 114.7
+    },
+    {
+      "code": "688593",
+      "name": "新相微",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 20.94,
+      "open": 21.23,
+      "close": 21.85,
+      "limit": 25.13
+    },
+    {
+      "code": "301660",
+      "name": "粤芯半导-U",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 32.26,
+      "open": 32.08,
+      "close": 34.0,
+      "limit": 38.71
+    },
+    {
+      "code": "603067",
+      "name": "振华股份",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 18.82,
+      "open": 19.2,
+      "close": 20.05,
+      "limit": 20.7
+    },
+    {
+      "code": "603019",
+      "name": "中科曙光",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 76.05,
+      "open": 76.5,
+      "close": 79.73,
+      "limit": 83.66
+    },
+    {
+      "code": "002575",
+      "name": "群兴玩具",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 4.26,
+      "open": 4.3,
+      "close": 4.47,
+      "limit": 4.69
+    },
+    {
+      "code": "002491",
+      "name": "通鼎互联",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 12.66,
+      "open": 12.97,
+      "close": 13.66,
+      "limit": 13.93
+    },
+    {
+      "code": "000070",
+      "name": "特发信息",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 11.78,
+      "open": 11.91,
+      "close": 12.45,
+      "limit": 12.96
+    },
+    {
+      "code": "002647",
+      "name": "仁东控股",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 6.44,
+      "open": 6.5,
+      "close": 6.76,
+      "limit": 7.08
+    },
+    {
+      "code": "688693",
+      "name": "锴威特",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 50.24,
+      "open": 51.0,
+      "close": 53.91,
+      "limit": 60.29
+    },
+    {
+      "code": "600561",
+      "name": "江西长运",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 4.61,
+      "open": 4.47,
+      "close": 4.55,
+      "limit": 5.07
+    },
+    {
+      "code": "603011",
+      "name": "合锻智能",
+      "friday_streak": 1,
+      "monday_streak": 0,
+      "previous": 14.98,
+      "open": 15.3,
+      "close": 15.95,
+      "limit": 16.48
+    }
+  ],
+  "promotions": {
+    "1": [
+      "002344",
+      "002930",
+      "600825",
+      "603608",
+      "600797",
+      "600589",
+      "300047",
+      "000062",
+      "605168",
+      "603220",
+      "000409",
+      "002642",
+      "002403",
+      "002708",
+      "000700",
+      "603421",
+      "300339",
+      "920092",
+      "000034",
+      "603496",
+      "002164",
+      "002368",
+      "605178",
+      "300925",
+      "600410",
+      "600619",
+      "603009",
+      "603306",
+      "002272",
+      "002897",
+      "002785",
+      "688195",
+      "603061",
+      "301316",
+      "688535",
+      "688485",
+      "002119",
+      "002436",
+      "603090",
+      "603080",
+      "300567",
+      "002536",
+      "603636",
+      "002916",
+      "301391",
+      "600186",
+      "002929",
+      "002025",
+      "002990",
+      "603186",
+      "603236",
+      "300843",
+      "603119",
+      "002222",
+      "000026",
+      "603283",
+      "300663",
+      "600246",
+      "002371",
+      "603990",
+      "603040",
+      "688629",
+      "002384",
+      "002947",
+      "688627",
+      "600641",
+      "600584",
+      "002409",
+      "000766",
+      "002281",
+      "603297",
+      "605358",
+      "603663",
+      "603163",
+      "002837",
+      "605376",
+      "002338",
+      "001339",
+      "603950",
+      "002484",
+      "603303",
+      "002957",
+      "000988",
+      "003033",
+      "002290",
+      "603955",
+      "603626",
+      "002723",
+      "600839",
+      "603956",
+      "603739",
+      "600353",
+      "001306",
+      "002008",
+      "600330",
+      "002979",
+      "603773",
+      "002046",
+      "603124",
+      "000510",
+      "601208",
+      "003021",
+      "603629",
+      "003031",
+      "688827",
+      "002156",
+      "603683",
+      "603052",
+      "603893",
+      "603256",
+      "000962",
+      "603929",
+      "601869",
+      "688636",
+      "002975",
+      "605118",
+      "603757",
+      "001309",
+      "001393",
+      "002631",
+      "600114",
+      "002779",
+      "603667",
+      "600487",
+      "600183",
+      "603986",
+      "688820",
+      "603337",
+      "600498",
+      "002048",
+      "300461",
+      "002971",
+      "600105"
+    ],
+    "2": [
+      "000158",
+      "603051",
+      "603386",
+      "000889",
+      "002298",
+      "603373",
+      "002261",
+      "600520",
+      "002081",
+      "002565"
+    ],
+    "3": [
+      "002197"
+    ],
+    "4": [
+      "002872",
+      "603030"
+    ],
+    "6": []
+  },
+  "cohort_stats_all": {
+    "样本": 420,
+    "previous": {
+      "above": 412,
+      "flat": 2,
+      "below": 6,
+      "median": 9.06
+    },
+    "open": {
+      "above": 385,
+      "flat": 21,
+      "below": 14,
+      "median": 4.7
+    }
+  },
+  "cohort_stats_firsts": {
+    "样本": 391,
+    "previous": {
+      "above": 386,
+      "flat": 0,
+      "below": 5,
+      "median": 9.02
+    },
+    "open": {
+      "above": 368,
+      "flat": 13,
+      "below": 10,
+      "median": 4.76
+    }
+  },
+  "pool_quote_discrepancies": [
+    [
+      "002144",
+      "宏达高科",
+      3,
+      0,
+      12.09,
+      12.09
+    ]
+  ]
+}
