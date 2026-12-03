@@ -1,0 +1,57 @@
+{
+  "captured": "2026-12-03T14:25:04+08:00",
+  "quote_source": "https://qt.gtimg.cn/q=sz002709,sz002407,sz002915,sh600410,sz002497",
+  "bars_source": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData",
+  "symbol": "sz002709",
+  "bar": {
+    "day": "2026-12-03 14:25:00",
+    "open": "25.700",
+    "high": "25.810",
+    "low": "25.690",
+    "close": "25.790",
+    "volume": "861541",
+    "amount": "22196783.9327"
+  },
+  "quotes": {
+    "002709": {
+      "name": "天赐材料",
+      "time": "20261203142503",
+      "price": "25.79",
+      "ask": "25.80",
+      "ask_lots": "5",
+      "upper": "27.59"
+    },
+    "002407": {
+      "name": "多氟多",
+      "time": "20261203142503",
+      "price": "23.74",
+      "ask": "0.00",
+      "ask_lots": "0",
+      "upper": "23.74"
+    },
+    "002915": {
+      "name": "中欣氟材",
+      "time": "20261203142500",
+      "price": "14.92",
+      "ask": "0.00",
+      "ask_lots": "0",
+      "upper": "14.92"
+    },
+    "600410": {
+      "name": "华胜天成",
+      "time": "20261203142502",
+      "price": "25.76",
+      "ask": "25.76",
+      "ask_lots": "237",
+      "upper": "28.80"
+    },
+    "002497": {
+      "name": "雅化集团",
+      "time": "20261203142503",
+      "price": "12.75",
+      "ask": "12.76",
+      "ask_lots": "305",
+      "upper": "12.98"
+    }
+  }
+}
