@@ -5,6 +5,22 @@ import hot_review as hot
 
 
 class HotReviewTests(unittest.TestCase):
+    def test_matching_snapshots_and_outside_lower_bound(self):
+        ranks = [(i, f"SZ{i:06}") for i in range(1, 101)]
+        snapshot = {"top": ranks, "captured": "2026-12-04T15:32:30+08:00"}
+        previous = "2026-12-04"
+        positions = hot.comparable_ranks(snapshot, previous)
+        def unavailable(*args):
+            raise OSError("历史日榜断档")
+        same = hot.rank_change(2, "SZ000052", previous, positions, unavailable)
+        self.assertTrue(same["focus"])
+        self.assertEqual(same["rank_basis"], "同期快照")
+        entrant = hot.rank_change(51, "SH600001", previous, positions, unavailable)
+        self.assertTrue(entrant["new"] and entrant["focus"])
+        self.assertEqual(entrant["min_climb"], 50)
+        self.assertNotIn("prior", entrant)
+        self.assertIsNone(hot.comparable_ranks({**snapshot, "captured": "2026-12-04T16:30:00+08:00"}, previous))
+        self.assertIsNone(hot.comparable_ranks({**snapshot, "top": ranks[1:]}, previous))
     def test_filter_entire_cohort_before_prioritizing_and_skip_late_notices(self):
         day = date(2026, 12, 7)
         symbols = [(1, "SH688001"), (2, "SZ300001"), (3, "BJ920001"), (4, "SZ000004"),

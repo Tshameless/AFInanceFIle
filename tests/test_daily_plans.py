@@ -146,6 +146,54 @@ class DailyPlanTests(unittest.TestCase):
             self.assertEqual(archive["items"][0]["expectation"], "旧案记录")
             self.assertEqual(archive["review"]["holdings"]["status"], "证据不足")
 
+    def test_capacity_without_rank_and_separate_premium_study(self):
+        quote = {"return_20": 1, "close": 29.99, "ma5": 29, "ma10": 28, "ma20": 27, "confirmed": False,
+                 "volume_lots": [100, 70, 110], "amount_floor": 4e8, "amount": 5.2e8, "stop": 25}
+        quotes = {c: dict(quote) for c in swing.NAMES}
+        quotes["516020"]["return_20"] = 8
+        quotes["002407"] = {**quote, "confirmed": True}
+        record = {"name": "多氟多", "code": "002407", "capacity_sector": "516020", "capacity_reason": "氟化工",
+                  "rank": None, "close": 29.99}
+        market = {"quotes": quotes, "hot_review": {"rows": [], "capacity_rows": [record], "pending": []}}
+        entry, = [i for i in swing.plan_items(market) if i.get("code")]
+        study, = swing.plan_items(market, comparisons=True)
+        self.assertEqual((entry["cap"], study["cap"], entry["stop"], study["stop"]), (29.99, 30, 25, 25))
+        self.assertTrue(entry["wide_stop"])
+        self.assertIn("5.200 亿元", entry["expectation"])
+        self.assertIn("仅进入上浮组", swing.review_item(study, {"quotes": {"002407":
+                      {"open": 30, "low": 30, "high": 31, "close": 30.1}}})["actual"])
+        quotes["516020"]["return_20"] = 1
+        self.assertFalse(swing.plan_items(market, comparisons=True))
+
+    def test_reclaim_and_etf_require_a_fresh_pullback(self):
+        d = Decimal
+        bars = [(d(i), d(i), d(i+1), d(i-1), d(10)) for i in range(9, 31)]
+        bars[-2] = (d(29), d(28), d(30), d(25), d(8))
+        bars[-1] = (d(27), d(30), d(31), d(24), d(10))
+        q = swing.metrics(bars)
+        self.assertTrue(q["reclaimed"])
+        self.assertFalse(q["confirmed"])
+        item = swing.entry_item("600001", q, None, {"name": "样本", "rank": 9}, "reclaim")
+        self.assertEqual(item["stop"], 24)
+        bars[-1] = (d(27), d(30), d(40), d(24), d(10))
+        self.assertFalse(swing.metrics(bars)["reclaimed"])
+        bars[-2] = (d(28), d(29), d(30), d(28), d(8))
+        self.assertTrue(swing.etf_pullback(bars))
+        bars[-2] = (d(28), d(29), d(30), d(24), d(8))
+        self.assertFalse(swing.etf_pullback(bars))
+
+    def test_amount_requires_same_session_volume_and_yuan(self):
+        d = Decimal
+        bar = tuple(map(d, (9, 10, 11, 9, 12)))
+        quote = [""] * 36
+        quote[2], quote[30], quote[35] = "600001", "20261204150000", "10/12/12000"
+        raw = {"qt": {"sh600001": quote}}
+        day = date(2026, 12, 4)
+        self.assertEqual(swing.actual_amount(day, "600001", raw, bar), 12000)
+        for value in ("10/12/1.2", "10/10/12000", "10/12/NaN"):
+            quote[35] = value
+            self.assertIsNone(swing.actual_amount(day, "600001", raw, bar))
+
     def test_reject_stale_unordered_or_ex_rights_bars(self):
         day = date(2026, 12, 3)
         rows = [[str(day - timedelta(days=i)), 10, 10, 11, 9, 50] for i in reversed(range(21))]

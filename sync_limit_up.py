@@ -260,40 +260,75 @@ def archive_once(path, record):
 
 def hot_market(written, directory, stocks):
     now = datetime.now(CHINA)
-    if written != now.date() or (now.hour, now.minute) < (15, 15):
-        raise ValueError("热榜复盘需在当日北京时间 15:15 后采集")
+    if written != now.date() or (now.hour, now.minute) < (15, 30):
+        raise ValueError("热榜复盘需在当日北京时间 15:30 起采集")
     path = directory / "热榜" / f"{written}.json"
+    plan_path = directory / "预案" / f"{written}.json"
+    def write_report(market):
+        saved = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else None
+        atomic_write(path.with_suffix(".md"), hot_review.markdown(market["hot_review"], market, saved))
     if not path.exists():
         daily_fetch = lru_cache(maxsize=160)(fetch_json)
         # 宽基交易日期同时防止周末、休市和过期行情生成盘后报告。
         _, dates, _ = swing_plan.read_bars(written, swing_plan.BENCHMARK[0], daily_fetch)
         previous = dates[-2]
         rank_path = path.with_suffix(".ranks.json")
-        if not rank_path.exists():
-            top, stamp = hot_review.top_list(fetch_json, written)
-            archive_once(rank_path, {"top": top, "rank_time": stamp, "captured": now.isoformat(timespec="seconds")})
-        rank_snapshot = json.loads(rank_path.read_text(encoding="utf-8"))
+        rank_snapshot = {"top": [], "rank_time": "待核实", "captured": now.isoformat(timespec="seconds")}
+        rank_error = ""
+        try:
+            if not rank_path.exists():
+                captured = datetime.now(CHINA).isoformat(timespec="seconds")
+                top, stamp = hot_review.top_list(fetch_json, written)
+                archive_once(rank_path, {"top": top, "rank_time": stamp, "captured": captured})
+            rank_snapshot = json.loads(rank_path.read_text(encoding="utf-8"))
+        except hot_review.ERRORS as exc:
+            rank_error = f"东财前百待核实（{exc}）"
+        prior_ranks = None
+        prior_path = path.with_name(previous + ".ranks.json")
+        if hot_review.comparable_ranks(rank_snapshot, written) and prior_path.exists():
+            try:
+                prior_ranks = hot_review.comparable_ranks(json.loads(prior_path.read_text(encoding="utf-8")), previous)
+            except (OSError, ValueError):
+                pass
+        fund_market = swing_plan.collect_market(written, daily_fetch)
+        etfs = fund_market["quotes"]
+        ranking = swing_plan.sector_ranking(etfs, swing_plan.SECTORS, swing_plan.BENCHMARK[0])
+        leaders = swing_plan.strong_sectors(etfs, ranking, len(swing_plan.SECTORS))
+        capacity = {c: info for c, info in swing_plan.CAPACITY.items() if info[0] in leaders and info[1] <= str(written)}
         report = hot_review.collect(written, rank_snapshot["top"], rank_snapshot["rank_time"],
-                                    fetch_json, daily_fetch, previous, stocks, now.isoformat(timespec="seconds"))
+                                    fetch_json, daily_fetch, previous, stocks, datetime.now(CHINA).isoformat(timespec="seconds"),
+                                    prior_ranks, capacity)
+        report["rank_count"] = len(rank_snapshot["top"])
+        if rank_error:
+            report["warnings"].append(rank_error)
         report["rank_captured"] = rank_snapshot["captured"]
-        codes = [r["code"] for r in report["rows"]]
+        codes = [r["code"] for r in report["rows"] + report["capacity_rows"] if not (r.get("excluded") or r.get("pending"))]
         prior_plan = directory / "预案" / f"{previous}.json"
+        prior = {}
         if prior_plan.exists():
             prior = json.loads(prior_plan.read_text(encoding="utf-8"))
             if prior["target_date"] == str(written):
-                codes.extend(i["code"] for i in prior["items"] if i.get("code"))
-        market = swing_plan.collect_market(written, daily_fetch, codes)
+                codes.extend(i["code"] for i in prior["items"] + prior.get("comparisons", []) if i.get("code"))
+        market = swing_plan.collect_market(written, daily_fetch, codes, fund_market)
         market["hot_review"] = report
+        market["screening_incomplete"] = bool(
+            report["rank_count"] != 100 or len(ranking) != len(swing_plan.SECTORS) or report["pending"]
+            or any(r.get("pending") for r in report["capacity_rows"]))
+        if prior.get("target_date") == str(written):
+            market["comparison_review"] = [
+                {"id": i["id"], "title": i["title"], **swing_plan.review_item(i, market)}
+                for i in prior.get("comparisons", [])]
         # 缺少资格数据时保留本次报告，当天重跑可补核。
-        if report["pending"] or report["warnings"] or any(r["issues"] for r in report["rows"]):
+        if (market["screening_incomplete"] or report["warnings"] or any(r.get("pending") or r.get("issues")
+                for r in report["rows"] + report["capacity_rows"])):
             if not path.exists():
                 atomic_write(path.with_suffix(".partial.json"), json.dumps(market, ensure_ascii=False, indent=2))
-                atomic_write(path.with_suffix(".md"), hot_review.markdown(report, market))
+                write_report(market)
                 return market
         else:
             archive_once(path, market)
     market = json.loads(path.read_text(encoding="utf-8"))
-    atomic_write(path.with_suffix(".md"), hot_review.markdown(market["hot_review"], market))
+    write_report(market)
     path.with_suffix(".partial.json").unlink(missing_ok=True)
     return market
 
@@ -313,9 +348,12 @@ def save_daily_plan(snapshot, root=BASE_DIR):
     covered = len(market["quotes"])
     plan = {"strategy": "swing_v1", "target_date": next_trading_day(written).isoformat(),
             "source": f"{written} 盘后腾讯未复权日线，沪深300ETF 为基准。"
-                      f"人气前百筛得 {len(market['hot_review']['rows'])} 只，"
-                      f"日线覆盖 {covered}/{covered + len(market['missing'])}。",
-            "heat_report": True, "market": snapshot["swing_market"], "items": items}
+                      f"人气池 {len(market['hot_review']['rows'])} 只，容量池补入 "
+                      f"{sum(not (r.get('excluded') or r.get('pending')) for r in market['hot_review'].get('capacity_rows', []))} 只，"
+                      f"日线覆盖 {covered}/{covered + len(market['missing'])}。"
+                      + ("选股范围待补齐，本次预案仅覆盖已核实标的。" if market.get("screening_incomplete") else ""),
+            "heat_report": True, "market": snapshot["swing_market"], "items": items,
+            "comparisons": swing_plan.plan_items(market, comparisons=True)}
     archive_once(path, plan)
 
 
@@ -362,7 +400,7 @@ def load_plans(directory: Path, days: dict) -> dict:
         plan = json.loads(path.read_text(encoding="utf-8"))
         written = date.fromisoformat(path.stem)
         target = date.fromisoformat(plan["target_date"])
-        items = plan["items"]
+        items = plan["items"] + plan.get("comparisons", [])
         ids = {item["id"] for item in items}
         if written >= target or not items or len(ids) != len(items):
             raise ValueError(f"预案日期或条目标识无效: {path}")
@@ -479,7 +517,7 @@ def main(argv=None):
             if trading == "0":
                 print(f"{day} 休市。")
                 return 0
-            if trading != "1" or (now.hour, now.minute) < (15, 15):
+            if trading != "1" or (now.hour, now.minute) < (15, 30):
                 raise ValueError("尚未到交易日盘后复盘时间")
             stocks = []
             try:

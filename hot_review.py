@@ -1,10 +1,10 @@
 """收盘时采集东方财富全 A 人气前百，并对符合条件的股票逐只复盘。"""
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import math
 import re
 
-from swing_plan import bars_url
+from swing_plan import SECTORS, amount_text, bars_url, plan_items
 
 
 RANK = "https://emappdata.eastmoney.com/stockrank/"
@@ -53,7 +53,52 @@ def extract_stock(day, quote_data, symbol):
     return name, close, "超过30元" if close > 30 else ""
 
 
-def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, captured):
+def comparable_ranks(snapshot, day):
+    """只比较 15:30 起五分钟内实际采集的完整前百。"""
+    if not snapshot:
+        return None
+    try:
+        captured = datetime.fromisoformat(snapshot["captured"])
+        if captured.tzinfo is None:
+            return None
+        captured = captured.astimezone(timezone(timedelta(hours=8)))
+        rows = snapshot["top"]
+        if (str(captured.date()) != str(day) or captured.hour != 15 or not 30 <= captured.minute < 35
+                or sorted(rank for rank, _ in rows) != list(range(1, 101))):
+            return None
+        ranks = {symbol: rank for rank, symbol in rows}
+        if len(ranks) == 100 and all(re.fullmatch(r"(?:SH|SZ|BJ)\d{6}", s) for s in ranks):
+            return ranks
+    except (ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
+def rank_change(rank, symbol, previous, prior_ranks, fetch):
+    if prior_ranks is not None and symbol in prior_ranks:
+        prior = prior_ranks[symbol]
+        return dict(prior=prior, climb=prior-rank, focus=prior-rank >= SURGE, new=False, rank_basis="同期快照")
+    # 完整快照能证明新进及最小升幅；日榜偶尔与 15:30 快照相反。
+    result = {}
+    if prior_ranks is not None:
+        result.update(new=True, min_climb=101-rank, focus=101-rank >= SURGE, rank_basis="同期快照前百之外")
+    try:
+        history = rank_data(fetch, "getHisList", srcSecurityCode=symbol)
+        prior = next((int(r["rank"]) for r in history if r["calcTime"] == previous), 0)
+        if prior > 0:
+            if prior_ranks is None or prior > 100:
+                result.update(prior=prior, climb=prior-rank, focus=prior-rank >= SURGE,
+                              new=prior > 100, rank_basis="上一交易日历史日榜补值")
+            else:
+                result["daily_prior"] = prior
+    except ERRORS:
+        pass
+    return result
+
+
+def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, captured,
+            prior_ranks=None, capacity=None):
+    capacity = capacity or {}
     market_context, warnings = {}, []
     for kind, url, group, key in [
         ("个股", STOCK_HEAT, "stock_list", "code"),
@@ -74,6 +119,9 @@ def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, capture
         rank, symbol = pair
         code = symbol[2:]
         row = {"rank": rank, "code": code, "symbol": symbol}
+        if code in capacity:
+            sector, since, reason = capacity[code]
+            row.update(capacity_sector=sector, registered=since, capacity_reason=reason)
         if not symbol.startswith(("SH60", "SZ00")):
             return {**row, "excluded": "非沪深主板"}
         try:
@@ -86,15 +134,10 @@ def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, capture
         row["sources"] = {"腾讯日线": bars_url(day, code),
                           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=" + symbol}
         issues = row["issues"] = []
-        try:
-            history = rank_data(fetch, "getHisList", srcSecurityCode=symbol)
-            positions = {r["calcTime"]: int(r["rank"]) for r in history}
-            prior = positions[previous]
-            if prior < 1:
-                raise ValueError("无有效前排名")
-            row.update(prior=prior, climb=prior-rank, new=prior > 100, focus=prior-rank >= SURGE)
-        except ERRORS:
-            issues.append("前一交易日人气日榜待核实")
+        if rank is not None:
+            row.update(rank_change(rank, symbol, previous, prior_ranks, fetch))
+            if "rank_basis" not in row:
+                issues.append("前一交易日人气待核实")
         related = market_context["个股"].get(code, {})
         tags = set((related.get("tag") or {}).get("concept_tag") or [])
         row["tags"] = sorted(tags)
@@ -141,22 +184,28 @@ def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, capture
             issues.append("近期公告待核实")
         return row
 
+    ranked = {symbol[2:] for _, symbol in top}
+    extra = [(None, ("SH" if c.startswith("60") else "SZ") + c) for c in capacity if c not in ranked]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        records = list(pool.map(inspect, top))
+        records = list(pool.map(inspect, [*top, *extra]))
+    capacity_rows = records[len(top):]
+    records = records[:len(top)]
     rows = [r for r in records if "excluded" not in r and "pending" not in r]
-    rows.sort(key=lambda r: (not r.get("focus", False), -r.get("climb", 0) if r.get("focus") else 0, r["rank"]))
+    rows.sort(key=lambda r: (not r.get("focus", False), -r.get("climb", r.get("min_climb", 0)) if r.get("focus") else 0, r["rank"]))
     return {"date": str(day), "captured": captured, "rank_time": stamp, "previous": previous, "rows": rows,
             "excluded": [r for r in records if "excluded" in r], "pending": [r for r in records if "pending" in r],
-            "warnings": warnings}
+            "capacity_rows": capacity_rows, "warnings": warnings}
 
 
-def markdown(report, market):
+def markdown(report, market, saved_plan=None):
     rows = report["rows"]
+    extras = report.get("capacity_rows", [])
+    eligible_extras = [r for r in extras if not (r.get("excluded") or r.get("pending"))]
     lines = [f"# {report['date']} 收盘人气榜复盘", "",
              f"前百名单采集于 {report.get('rank_captured', report['captured'])}。人气源更新时间抽查为 "
              f"{report['rank_time']}，逐股核对起始于 {report['captured']}（北京时间）。",
-             f"全市场前 100 中，符合条件 {len(rows)} 只，剔除 {len(report['excluded'])} 只，"
-             f"资格待核 {len(report['pending'])} 只。排名较 {report['previous'] or '上一交易日'} 日榜"
+             f"全市场前百取得 {report.get('rank_count', 100)} 个名次，符合条件 {len(rows)} 只，剔除 {len(report['excluded'])} 只，"
+             f"资格待核 {len(report['pending'])} 只。容量池另入围 {len(eligible_extras)} 只。排名较 {report['previous'] or '上一交易日'}"
              f"上升至少 {SURGE} 位的有 {sum(bool(r.get('focus')) for r in rows)} 只。", "",
              *report["warnings"]]
     focus = [r for r in rows if r.get("focus")]
@@ -167,14 +216,20 @@ def markdown(report, market):
             q = market["quotes"].get(r["code"])
             change = f"{q['change_1']:+.2f}%" if q else "待核实"
             heat = "、".join(f"{b['name']}（第 {b['rank']}）" for b in r["heat"][:3]) or "暂无同名匹配"
-            summary.append(f"| {r['name']} | {r['prior']} → {r['rank']} | {r['close']:.2f} | {change} | {heat} |")
+            summary.append(f"| {r['name']} | {r.get('prior', '百名外')} → {r['rank']}（{r.get('rank_basis', '历史日榜')}） | {r['close']:.2f} | {change} | {heat} |")
         lines.append("\n".join(summary))
-    for r in rows:
+    for r in rows + eligible_extras:
         code = r["code"]
         climb = f"{r['prior']} → {r['rank']}（{r['climb']:+d} 位）" if "prior" in r else f"当日第 {r['rank']}，前值待核"
+        if "min_climb" in r and "prior" not in r:
+            climb = f"百名外 → {r['rank']}（至少上升 {r['min_climb']} 位）"
         prefix = "重点 · " if r.get("focus") else ""
         lines.extend(["", f"## {prefix}{r['name']}（{code}）", "",
-                      f"收盘 {r['close']:.2f} 元。人气 {climb}{'，新进前百' if r.get('new') else ''}。"])
+                      f"收盘 {r['close']:.2f} 元。"])
+        if r["rank"] is not None:
+            lines.append(f"人气 {climb}{'，新进前百' if r.get('new') else ''}。依据为{r.get('rank_basis', '历史日榜或待核')}。")
+        if r.get("capacity_sector"):
+            lines.append(f"{SECTORS[r['capacity_sector']]}容量观察池。登记于 {r['registered']}，{r['capacity_reason']}。")
         if r["analysis"]:
             lines.append("同花顺热榜解读节选：" + r["analysis"])
         if r.get("limit_reason"):
@@ -196,6 +251,7 @@ def markdown(report, market):
         q = market["quotes"].get(code)
         if q:
             volume = q["volume_lots"]
+            lines.append(amount_text(q))
             lines.append(f"当日涨跌 {q['change_1']:+.2f}%，20 个交易日涨跌 {q['return_20']:+.2f}%，"
                          f"较近 20 日最高价 {q['from_high_20']:+.2f}%。MA5 / MA10 / MA20 为 "
                          f"{q['ma5']:.2f} / {q['ma10']:.2f} / {q['ma20']:.2f} 元，今日量为昨日的 "
@@ -213,4 +269,24 @@ def markdown(report, market):
         lines.append(" · ".join(f"[{label}]({url})" for label, url in r["sources"].items()))
     if report["pending"]:
         lines.extend(["", "## 资格待核", ""] + [f"- 第 {r['rank']} 名 {r['symbol']}：{r['pending']}" for r in report["pending"]])
+    for r in extras:
+        if r.get("excluded") or r.get("pending"):
+            lines.append(f"容量池 {r['symbol']}：{r.get('excluded') or r['pending']}。")
+    if "capacity_rows" in report and "hot_review" in market:
+        for study, title in [(False, "次日正式预案"), (True, "次日研究对照")]:
+            items = (saved_plan.get("comparisons" if study else "items", []) if saved_plan is not None
+                     else plan_items(market, comparisons=study))
+            entries = [i for i in items if i.get("code") and "risk_pct" in i]
+            qualifier = "（范围待补齐）" if saved_plan is None and market.get("screening_incomplete") else ""
+            lines.append("## " + title + qualifier)
+            for wide in (False, True):
+                group = [i for i in entries if i["wide_stop"] == wide]
+                if wide and group:
+                    lines.append("### 止损距离超过 8%")
+                lines.extend(f"- {i['title']}，上限 {i['cap']:g}，失效价 {i['stop']:g}，"
+                             f"止损距离 {i['risk_pct']:.2f}%。" for i in group)
+            if not entries:
+                lines.append("已核实范围内暂无信号。")
+        if market.get("comparison_review"):
+            lines.extend(["## 上一交易日研究对照回顾", *[f"- {i['title']}。{i['actual']}" for i in market["comparison_review"]]])
     return "\n\n".join(line for line in lines if line) + "\n"
