@@ -93,6 +93,26 @@ class LimitUpTests(unittest.TestCase):
             saved = json.loads((root / "data/limit-up/2026-10-27.json").read_text(encoding="utf-8"))
             self.assertEqual(saved, first)
 
+    def test_page_heat_prefers_complete_archive_and_keeps_single_day_move(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "limit-up.template.html").write_text("__LIMIT_UP_DATA__", encoding="utf-8")
+            folder = root / "复盘笔记" / "热榜"
+            folder.mkdir(parents=True)
+            day = "2026-12-04"
+            snapshot = {"date": day, "stocks": []}
+            report = {"date": day, "rank_count": 100, "rank_captured": day+"T15:31:00+08:00",
+                      "pending": [], "rows": [{"rank": 1, "code": "000815", "change_1": 0.33}]}
+            market = {"date": day, "hot_review": report, "industry_pool": {"summary": "待补核"},
+                      "quotes": {}, "missing": {"000815": "窗口含除权记录"}}
+            (folder / f"{day}.partial.json").write_text(json.dumps(market), encoding="utf-8")
+            heat = app.publish(snapshot, root)["heat"][day]
+            self.assertEqual(heat["rows"][0]["change_1"], 0.33)
+            self.assertEqual(heat["rows"][0]["trend_issue"], "窗口含除权记录")
+            market["industry_pool"]["summary"] = "已补核"
+            (folder / f"{day}.json").write_text(json.dumps(market), encoding="utf-8")
+            self.assertEqual(app.publish(None, root)["heat"][day]["industry"], "已补核")
+
 
 if __name__ == "__main__":
     unittest.main()

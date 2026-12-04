@@ -570,6 +570,25 @@ def publish(snapshot=None, root=BASE_DIR):
     review_dir = root / "复盘笔记"
     payload["review_dates"] = sorted(path.stem for path in review_dir.glob("*.html") if path.stem in days)
     payload["plans"] = load_plans(review_dir, days)
+    payload["heat"] = {}
+    heat_dir = review_dir / "热榜"
+    for path in sorted(heat_dir.glob("????-??-??*.json")):
+        day = path.name[:10]
+        if day not in days or day in payload["heat"] or path.name not in (day + ".json", day + ".partial.json"):
+            continue
+        market = json.loads(path.read_text(encoding="utf-8"))
+        report = market["hot_review"]
+        if market["date"] != day or report["date"] != day:
+            raise ValueError(f"热榜归档日期不符: {path.name}")
+        quotes = market["quotes"]
+        payload["heat"][day] = {
+            "rank_count": report["rank_count"], "rank_captured": report["rank_captured"],
+            "pending": len(report["pending"]), "industry": market["industry_pool"]["summary"],
+            "rows": [{**{k: r[k] for k in ("rank", "code", "name", "close", "focus", "climb", "min_climb",
+                                             "prior", "rank_basis", "heat", "analysis", "limit_reason", "notices", "issues") if k in r},
+                      "change_1": r.get("change_1", quotes.get(r["code"], {}).get("change_1")),
+                      "trend_issue": market["missing"].get(r["code"])}
+                     for r in report["rows"]]}
     # 补抓报告的逐日条目来自指数交易日历，含抓取失败的日期，不能用相邻快照代替。
     next_sessions = {}
     for report_path in sorted((root / "data" / "backfill").glob("report_*.json")):
