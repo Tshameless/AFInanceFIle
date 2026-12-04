@@ -1055,6 +1055,22 @@ code {
   min-height: 0;
 }
 
+#reason-dialog {
+  width: min(560px,calc(100% - 28px));
+}
+
+#reason-content {
+  display: grid;
+  gap: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#reason-content h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
 .history-episode,.first-case,.first-summary {
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
@@ -1290,21 +1306,27 @@ code {
     padding: 4px 0;
     font-size: 11px;
   }
-  .table-wrap {
+  #boards .stock {
+    min-width: 7.5rem;
+  }
+  #boards th {
+    white-space: nowrap;
+  }
+  :where(.md-body) .table-wrap {
     overflow: visible;
   }
-  .table-wrap table,.table-wrap tbody {
+  :where(.md-body) .table-wrap :is(table,tbody) {
     display: block;
     min-width: 0;
   }
-  .table-wrap thead {
+  :where(.md-body) .table-wrap thead {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .table-wrap tr {
+  :where(.md-body) .table-wrap tr {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     border: 1px solid var(--line);
@@ -1313,61 +1335,39 @@ code {
     padding: 11px;
     gap: 6px 4px;
   }
-  .table-wrap td {
+  :where(.md-body) .table-wrap td {
     display: block;
     border: 0;
     padding: 0;
     min-width: 0;
   }
-  .stock {
-    grid-column: 1/3;
-    grid-row: 1;
-  }
-  .stock strong,.stock .code,.stock .secondary {
-    display: inline;
-    margin: 0 5px 0 0;
-  }
-  .stock .history-trigger {
-    margin-top: 3px;
-  }
-  .table-wrap td:nth-child(2) {
+  :where(.md-body) .table-wrap td:nth-child(2) {
     grid-row: 2;
     grid-column: 1/-1;
   }
-  .table-wrap td:nth-child(2) .secondary {
-    display: inline;
-    margin-left: 6px;
-  }
-  .table-wrap td:nth-child(3) {
+  :where(.md-body) .table-wrap td:nth-child(3) {
     grid-row: 1;
     grid-column: 3;
     text-align: right;
     font-size: 16px;
   }
-  .table-wrap .reason {
-    grid-column: 1/-1;
-    width: 100%;
-    grid-row: 3;
-    min-width: 0;
-    padding: 5px 0;
-  }
-  .table-wrap td:nth-child(n+5) {
+  :where(.md-body) .table-wrap td:nth-child(n+5) {
     border-top: 1px solid var(--line);
     padding-top: 6px;
     font-size: 12px;
   }
-  .table-wrap td:nth-child(n+5)::before {
+  :where(.md-body) .table-wrap td:nth-child(n+5)::before {
     display: block;
     font-size: 11px;
     color: var(--muted);
   }
-  .table-wrap td:nth-child(5)::before {
+  :where(.md-body) .table-wrap td:nth-child(5)::before {
     content: "首次封板";
   }
-  .table-wrap td:nth-child(6)::before {
+  :where(.md-body) .table-wrap td:nth-child(6)::before {
     content: "封板资金";
   }
-  .table-wrap td:nth-child(7)::before {
+  :where(.md-body) .table-wrap td:nth-child(7)::before {
     content: "换手率";
   }
   .section-heading>span {
@@ -1478,10 +1478,6 @@ html {
   }
   .toolbar .result-count {
     padding: 0;
-  }
-  .stock .secondary {
-    display: block;
-    margin: 0;
   }
 }
 .archive-lookup {margin:12px 0; padding:10px 0; border-block:1px solid var(--line)}
@@ -1636,12 +1632,7 @@ th {
   font-size: 11px;
 }
 
-/* === 表格增强：吸顶表头、标星、梯队徽章、微进度条 === */
-.table-wrap thead th {
-  position: sticky;
-  top: 70px;
-  z-index: 1;
-}
+/* === 表格增强：标星、梯队徽章、微进度条 === */
 .stock-title-row {
   display: flex;
   align-items: center;
@@ -1910,9 +1901,6 @@ th {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
-  .table-wrap thead th {
-    position: static;
-  }
   .kbd-hint {
     display: none;
   }
@@ -2009,6 +1997,13 @@ th {
 <div class="history-switch" role="group" aria-label="历史对照类型"><button type="button" data-history-view="first" aria-controls="history-content">首板历史对照</button><button type="button" data-history-view="streak" aria-controls="history-content">三板及以上</button></div>
 <div class="history-legend" id="streak-legend"><span><span class="relation relation-first">先手</span> 更早启动</span><span><span class="relation relation-same">同日启动</span> 相同起点</span><span><span class="relation relation-follow">补涨跟随</span> 更晚启动、较低高度</span><span>关系为日期与高度的规则归类，不代表因果。</span></div></div><button type="button" class="history-close" id="history-close" aria-label="关闭历史同批">关闭</button></header>
 <div id="history-content" class="history-content"></div>
+</dialog>
+<dialog id="reason-dialog" class="history-dialog" aria-labelledby="reason-title" aria-describedby="reason-subtitle">
+  <header class="history-header">
+    <div class="history-heading"><h2 id="reason-title"></h2><p id="reason-subtitle" class="history-description"></p></div>
+    <form method="dialog"><button type="submit" class="history-close" aria-label="关闭涨停说明">关闭</button></form>
+  </header>
+  <div id="reason-content" class="history-content"></div>
 </dialog>
 <dialog id="md-dialog" class="history-dialog" aria-labelledby="md-title">
 <header class="history-header"><div class="history-heading"><h2 id="md-title">复盘笔记</h2><p class="history-description" id="md-subtitle"></p></div><a id="md-raw-link" target="_blank" rel="noopener noreferrer" style="font-size:13px;white-space:nowrap">原文件 ↗</a><button type="button" class="history-close" id="md-close" aria-label="关闭复盘阅读器">关闭</button></header>
@@ -2145,7 +2140,7 @@ function stockRow(s,maxSeal,maxTurn){
   return `<tr><td class="stock"><div class="stock-title-row"><strong>${esc(s.name)}</strong><button type="button" class="star-btn" data-star="${esc(s.code)}" aria-pressed="${isStar}" title="${isStar?'取消标星':'标星关注'}">${isStar?'★':'☆'}</button></div><span class="code">${esc(s.code)}</span><span class="secondary">${esc(s.industry)}</span><button class="history-trigger" type="button" data-history-code="${esc(s.code)}" aria-haspopup="dialog" aria-label="查看${esc(s.name)}的${historyLabel}">${historyLabel} ↗</button></td>
     <td><span class="badge ${tierClass(s)} ${s.streak>=3?'high':''}">${esc(boardName(s))}</span>${s.source_pattern?`<span class="secondary">来源形态：${esc(s.source_pattern)}</span>`:''}</td>
     <td class="num">${fmt(s.price)}<span class="secondary ${s.change_pct>0?'up':s.change_pct<0?'down':''}">${s.change_pct==null?'—':`${s.change_pct>=0?'+':''}${fmt(s.change_pct)}%`}</span></td>
-    <td class="reason">${reasonHtml}<span class="source">${s.reason_status==='available'?safeLink(s.reason_url,s.reason_source):'原因待补充 · 不以行业推断'}</span></td>
+    <td class="reason">${reasonHtml}<span class="source">${s.reason_status==='available'?`<button type="button" class="history-trigger" data-reason-code="${esc(s.code)}" aria-haspopup="dialog" aria-label="查看${esc(s.name)}的涨停说明">查看涨停说明</button>`:'原因待补充 · 不以行业推断'}</span></td>
     <td class="num">${esc(s.first_limit_time||'—')}<span class="secondary">末次 ${esc(s.last_limit_time||'—')}</span></td>
     <td class="num">${money(s.seal_amount)}<span class="secondary">开板 ${fmt(s.open_count,0)} 次</span>${sealPct?`<div class="spark"><div class="spark-fill" style="width:${sealPct}%"></div></div>`:''}</td>
     <td class="num">${fmt(s.turnover_pct)}%<span class="secondary">成交 ${money(s.amount)}</span>${turnPct?`<div class="spark"><div class="spark-fill hot" style="width:${turnPct}%"></div></div>`:''}</td></tr>`;
@@ -2799,7 +2794,42 @@ $('topic-bar')?.addEventListener('click',event=>{
   const btn=event.target.closest('[data-topic]');
   if(btn)toggleTopicFilter(btn.dataset.topic);
 });
+const topicDefinitions=new Map([
+  ['光通信','用光信号传输数据，光纤和光模块都用于这类通信。'],
+  ['重大资产重组','指涉及大规模资产的购买、出售或置换，可能改变公司的主营业务。'],
+  ['亏损业务出表','指出售或剥离亏损业务后，该业务的收入和亏损不再计入集团合并报表。'],
+  ['回购','公司买回自己已经发行的股份。'],
+  ['算力租赁','把服务器等计算资源按时间或用量租给客户。'],
+  ['CPO','即光电共封装，把光通信器件与处理芯片封装在一起，以缩短数据传输距离。'],
+]);
+function openReason(code){
+  const day=snapshot();
+  const stock=day?.stocks.find(row=>row.code===code);
+  if(stock?.reason_status!=='available')return;
+  const topics=reasonTopics(stock);
+  const labels=topics.length?topics.join('、'):stock.reason;
+  const source=stock.reason_source||'当日涨停池';
+  const definitions=topics.filter(label=>topicDefinitions.has(label))
+    .map(label=>`<p><strong>${esc(label)}</strong>　${esc(topicDefinitions.get(label))}</p>`).join('');
+  const analysis=DATA.heat?.[day.date]?.rows?.find(row=>row.code===code)?.analysis;
+  $('reason-title').textContent=`${stock.name}的涨停说明`;
+  $('reason-subtitle').textContent=`${day.date} · ${stock.code} · ${source}`;
+  $('reason-content').innerHTML=`
+    <p>这份记录将${esc(stock.name)}当天的涨停与<strong>${esc(labels)}</strong>相关联。</p>
+    ${definitions?`<section><h3>标签是什么意思</h3>${definitions}</section>`:''}
+    ${analysis?`<section><h3>同花顺当日热榜解读</h3><p>${esc(analysis)}</p></section>`:'<p class="history-description">当日归档仅提供题材标签，未收录这只股票的具体事件说明。</p>'}
+    ${stock.reason_url?`<p class="source">${safeLink(stock.reason_url,'查看原始数据（JSON）')}</p>`:''}`;
+  $('reason-dialog').showModal();
+  $('reason-content').scrollTop=0;
+}
+$('reason-dialog').addEventListener('click',event=>{
+  if(event.target!==event.currentTarget)return;
+  const rect=event.currentTarget.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)event.currentTarget.close();
+});
 $('boards').addEventListener('click',event=>{
+  const reasonButton=event.target.closest('[data-reason-code]');
+  if(reasonButton){openReason(reasonButton.dataset.reasonCode);return;}
   const topicBtn=event.target.closest('[data-topic]');
   if(topicBtn){toggleTopicFilter(topicBtn.dataset.topic);return;}
   const starBtn=event.target.closest('[data-star]');
@@ -2812,7 +2842,7 @@ $('boards').addEventListener('click',event=>{
   }
 });
 document.addEventListener('keydown',event=>{
-  if(event.metaKey||event.ctrlKey||event.altKey||$('history-dialog').open||$('md-dialog').open)return;
+  if(event.metaKey||event.ctrlKey||event.altKey||document.querySelector('dialog[open]'))return;
   const tag=document.activeElement?.tagName;
   if(['INPUT','TEXTAREA','SELECT'].includes(tag))return;
   if(event.key==='/'){
