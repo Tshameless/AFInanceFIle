@@ -237,32 +237,6 @@ def next_trading_day(written: date) -> date:
     raise ValueError("交易日历未返回下一交易日")
 
 
-def read_swing_holdings(note):
-    """只读取日报里显式核对的持仓区块。普通笔记或成交片段不能代表完整账户。"""
-    if not note.is_file():
-        return None
-    block = re.search(r"^```swing-holdings[ \t]*\n(.*?)^```[ \t]*$",
-                      note.read_text(encoding="utf-8"), re.MULTILINE | re.DOTALL)
-    if not block:
-        return None
-    try:
-        positions = json.loads(block[1])
-        if not isinstance(positions, dict):
-            raise ValueError("需要代码到持仓参数的对象")
-        for code, position in positions.items():
-            if not re.fullmatch(r"(?:00|60|51|56|58|15)\d{4}", code) or not isinstance(position, dict):
-                raise ValueError("代码或持仓参数无效")
-            stop = position.get("initial_stop")
-            if stop is not None and (type(stop) not in (int, float) or not math.isfinite(stop) or stop <= 0):
-                raise ValueError("初始失效价无效")
-            if position.get("reduced") is not None and type(position["reduced"]) is not bool:
-                raise ValueError("reduced 仅接受 true、false 或 null")
-        return positions
-    except ValueError as error:
-        print(f"{note.name} 持仓区块待核实: {error}", file=sys.stderr)
-        return None
-
-
 def save_daily_plan(snapshot, root=BASE_DIR):
     written = date.fromisoformat(snapshot["date"])
     directory = root / "复盘笔记"
@@ -270,17 +244,15 @@ def save_daily_plan(snapshot, root=BASE_DIR):
     if snapshot["session"] != "盘后抓取快照" or written != datetime.now(CHINA).date():
         return
     # 当天行情也用于验收昨日原案，即使今日原案已存在也允许补齐缺失的目标日行情。
-    note = directory / f"{written}.md"
-    holdings = read_swing_holdings(note)
-    market = swing_plan.collect_market(written, fetch_json, holdings or ())
+    market = swing_plan.collect_market(written, fetch_json)
     snapshot["swing_market"] = market
     if path.exists():
         return
-    items = swing_plan.plan_items(market, holdings, note.is_file())
+    items = swing_plan.plan_items(market)
     covered = len(market["quotes"])
     plan = {"strategy": "swing_v1", "target_date": next_trading_day(written).isoformat(),
             "source": f"{written} 盘后腾讯未复权日线，沪深300ETF 为基准。"
-                      f"含持仓的观察范围日线覆盖 {covered}/{covered + len(market['missing'])}。",
+                      f"固定选股池日线覆盖 {covered}/{covered + len(market['missing'])}。",
             "market": market, "items": items}
     path.parent.mkdir(parents=True, exist_ok=True)
     # 完整写入后以不覆盖方式发布；重试或并行抓取均保留最先归档的原案。

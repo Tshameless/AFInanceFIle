@@ -354,7 +354,9 @@ function planSection(written,plan,asReview){
   const swing=plan.strategy==='swing_v1';
   const rows=plan.items.map(item=>{
     const outcome=asReview && plan.closed ? plan.review[item.id] : null;
-    const fields=[['原判断',item.expectation],['验证条件',item.check]];
+    const fields=item.sizing && item.exit
+      ? [['选股依据',item.expectation],['买入条件',item.check],['买入数量',item.sizing],['成交后止盈止损',item.exit]]
+      : [['原判断',item.expectation],['验证条件',item.check]];
     if(asReview && plan.closed){
       const facts=plan.evidence[item.id]||[];
       if(facts.length) fields.push(['收盘涨停池',facts.join('；')]);

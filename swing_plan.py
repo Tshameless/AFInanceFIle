@@ -65,7 +65,7 @@ def metrics(bars):
     }
 
 
-def collect_market(day, fetch, holdings=()):
+def collect_market(day, fetch):
     def read(code):
         try:
             return code, read_bars(day, code, fetch), None
@@ -73,7 +73,7 @@ def collect_market(day, fetch, holdings=()):
             return code, None, str(error)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(read, dict.fromkeys([*NAMES, *holdings])))
+        results = list(pool.map(read, NAMES))
     reference = next((data[1] for code, data, _ in results if code == BENCHMARK[0] and data), None)
     quotes, missing = {}, {}
     for code, data, error in results:
@@ -100,41 +100,36 @@ def strong_sectors(quotes, ranking, expected):
     return [code for code, excess in ranking[:2] if excess > 0 and quotes[code]["close"] > quotes[code]["ma20"]]
 
 
-def holdings_item(quotes, holdings, note_exists):
-    facts = []
-    if holdings is None:
-        facts.append("当日复盘笔记中的持仓及交易须逐笔核对。" if note_exists else "当日持仓待核实。")
-    elif not holdings:
-        facts.append("按当日已核对的持仓记录为空仓。")
-    else:
-        for code, position in holdings.items():
-            q = quotes.get(code)
-            stop, reduced = position.get("initial_stop"), position.get("reduced")
-            if not q:
-                facts.append(f"{code} 缺少同口径日线。")
-                continue
-            if q["close"] < q["ma20"] or (stop is not None and q["close"] <= stop):
-                action = "触发清仓"
-            elif stop is None:
-                action = "初始失效价缺档，待核对"
-            elif q["close"] < q["ma10"]:
-                action = {True: "本笔已减仓", False: "触发一次减半"}.get(reduced, "减仓记录待核对")
-            else:
-                action = "持有观察"
-            facts.append(f"{code} 收 {q['close']:g}，MA10 {q['ma10']:.3f}，MA20 {q['ma20']:.3f}，"
-                         f"初始失效价 {stop if stop is not None else '待核实'}，{action}。")
-    return {"id": "holdings", "title": "先核对持仓退出条件", "expectation": " ".join(facts),
-            "check": "收盘≤初始失效价或收盘<MA20 优先清仓。否则首次收盘<MA10 减半一次。"
-                     "下一可卖时点核对可卖数量、委托和成交，账户回报补录实际执行。"}
+def entry_item(code, q, sector):
+    cap, stop = q["close"], q["stop"]
+    risk = Decimal(str(cap)) - Decimal(str(stop))
+    origin = f"入选行业为{NAMES[sector]}。" if sector else "宽基 ETF 独立筛选。"
+    if sector and code != sector:
+        floor = q["amount_floor"] / 100_000_000
+        origin += (f"当日成交额下界 {floor:.3f} 亿元。" +
+                   ("已确认达到 5 亿元。" if q["amount_floor"] >= 500_000_000 else "是否达到 5 亿元待核实。"))
+    prior, pullback, confirm = q["volume_lots"]
+    return {
+        "id": "entry_" + code, "code": code, "title": f"{NAMES[code]}（{code}）回踩确认",
+        "cap": cap, "stop": stop,
+        "expectation": origin + f"回踩日量为前一日的 {pullback/prior:.2%}，确认日量为回踩日的 {confirm/pullback:.2%}。"
+                       f"收 {cap:g}，MA5 / MA10 / MA20 分别为 {q['ma5']:.3f} / {q['ma10']:.3f} / {q['ma20']:.3f}。",
+        "check": f"仅下一交易日。最新成交价与有量卖一均须高于 {stop:g} 元且不超过 {cap:g} 元，"
+                 f"核对可成交数量后限价买入。首次触及 {stop:g} 元即取消未成交部分，收盘余单到期。",
+        "sizing": f"按最高接受价计算，每股或每份计划价差 {risk:f} 元。数量上限取单笔风险预算除以该价差、"
+                  f"可用买入金额除以 {cap:g} 的较小值。预留费用和滑点，按交易单位向下取整。预算未定或不足一个交易单位时跳过。",
+        "exit": f"从买入当日收盘起，收盘 ≤ {stop:g} 元或收盘 < 当日 MA20，下一可卖时点清仓。"
+                "其余情形首次收盘 < 当日 MA10 减半，同一笔只减一次。清仓优先，部分成交仅续办剩余目标。",
+    }
 
 
-def plan_items(market, holdings=None, note_exists=False):
+def plan_items(market):
     quotes = market["quotes"]
     ranking = sector_ranking(quotes, SECTORS, BENCHMARK[0])
     strong = strong_sectors(quotes, ranking, len(SECTORS))
     ranks = "，".join(f"{NAMES[c]} {excess:+.2f}" for c, excess in ranking)
     coverage = f"行业覆盖 {len(ranking)}/{len(SECTORS)}。"
-    items = [holdings_item(quotes, holdings, note_exists), {
+    items = [{
         "id": "sectors", "title": "行业 ETF 相对沪深300ETF 的强弱",
         "expectation": coverage + (f"20 日超额收益（百分点，强到弱）为 {ranks}。" if ranks else "排名待核实。")
                        + "符合主线条件：" + ("、".join(NAMES[c] for c in strong) or "暂无可确认行业") + "。",
@@ -142,29 +137,22 @@ def plan_items(market, holdings=None, note_exists=False):
         "leaders": strong, "complete": len(ranking) == len(SECTORS),
         "sectors": {code: NAMES[code] for code in SECTORS}, "benchmark": BENCHMARK[0],
     }]
-    universe = [BENCHMARK[0]]
-    for code in strong:
-        universe.extend([code, *SECTORS[code][1]])
-    for code in universe:
+    universe = {}
+    for sector in strong:
+        universe[sector] = sector
+        members = SECTORS[sector][1]
+        # 优先列出成交额下界已达容量线的主板候选，同档按代码排列。
+        for code in sorted(members, key=lambda c: (quotes.get(c, {}).get("amount_floor", 0) < 500_000_000, c)):
+            universe[code] = sector
+    universe[BENCHMARK[0]] = None
+    for code, sector in universe.items():
         q = quotes.get(code)
         if not q or not q["confirmed"]:
             continue
-        liquidity = ""
-        if code not in SECTORS and code != BENCHMARK[0]:
-            if not code.startswith(("60", "00")) or q["close"] > 30:
-                continue
-            liquidity = (" 成交额下界已达容量优先线 5 亿元。" if q["amount_floor"] >= 500_000_000
-                         else " 成交额下界不足以确认 5 亿元容量优先线，待核实实际成交额。")
-        items.append({
-            "id": "entry_" + code, "code": code, "title": f"{NAMES[code]}（{code}）回踩确认",
-            "cap": q["close"], "stop": q["stop"],
-            "expectation": f"已收盘确认。收 {q['close']:g}，MA5 / MA10 / MA20 分别为 "
-                           f"{q['ma5']:.3f} / {q['ma10']:.3f} / {q['ma20']:.3f}。"
-                           f"次日最高接受价 {q['close']:g}，初始失效价 {q['stop']:g}。" + liquidity,
-            "check": "仅下一交易日有效。先核对风险预算。首次触及失效价即取消余单，"
-                     "触及前仅在最新成交与有量卖一均高于失效价且不超过最高接受价时评估，按券商回报记成交。",
-        })
-    if len(items) == 2:
+        if sector and code != sector and (not code.startswith(("60", "00")) or q["close"] > 30):
+            continue
+        items.append(entry_item(code, q, sector))
+    if len(items) == 1:
         complete = len(ranking) == len(SECTORS) and all(c in quotes for c in universe)
         items.append({
             "id": "entry", "title": "次日新开仓观察", "complete": complete,
