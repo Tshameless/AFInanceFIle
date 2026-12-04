@@ -1,11 +1,13 @@
 import json
-from datetime import date
+from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import sync_limit_up as app
+import swing_plan as swing
 
 
 class DailyPlanTests(unittest.TestCase):
@@ -34,22 +36,50 @@ class DailyPlanTests(unittest.TestCase):
             a = {"code": "000001", "name": "甲", "streak": 3, "first_limit_time": "09:33:00"}
             b = {"code": "000002", "name": "乙", "streak": 1, "first_limit_time": "09:35:00"}
             snapshot = {"date": before, "pool_source": source, "session": "盘中快照", "stocks": [a, b]}
-            with patch.object(app, "datetime") as clock, patch.object(app, "next_trading_day", return_value=date.fromisoformat(after)):
+            market = {"date": before, "quotes": {}, "missing": {"510300": "日线缺失"}}
+            with patch.object(app, "datetime") as clock, patch.object(app, "next_trading_day", return_value=date.fromisoformat(after)), \
+                    patch.object(swing, "collect_market", return_value=market) as collect:
                 clock.now.return_value.date.return_value = date.fromisoformat(before)
                 app.save_daily_plan(snapshot, root)
                 self.assertFalse(notes.exists())
+                collect.assert_not_called()
                 snapshot["session"] = "盘后抓取快照"
                 app.save_daily_plan(snapshot, root)
                 original = notes / "预案" / f"{before}.json"
                 saved = original.read_bytes()
+                plan = json.loads(saved)
+                self.assertEqual([i["id"] for i in plan["items"]], ["holdings", "sectors", "entry"])
                 app.save_daily_plan({**snapshot, "stocks": [b]}, root)
                 self.assertEqual(original.read_bytes(), saved)
+                clock.now.return_value.date.return_value = date.fromisoformat(after)
+                app.save_daily_plan({**snapshot, "date": "2026-11-24"}, root)
+                self.assertFalse((original.parent / "2026-11-24.json").exists())
             following = {"date": after, "pool_source": source, "session": "盘中快照", "stocks": [{**a, "streak": 4}]}
             def read():
                 return app.load_plans(notes, {before: snapshot, after: following})[before]
             self.assertFalse(read()["closed"])
             self.assertEqual(read()["review"], {})
             following["session"] = "盘后抓取快照"
+            self.assertEqual(read()["review"]["entry"]["status"], "证据不足")
+            self.assertFalse(read()["evidence"])
+            self.assertEqual(original.read_bytes(), saved)
+
+    def test_legacy_review_keeps_its_original_criteria(self):
+        with tempfile.TemporaryDirectory() as temp:
+            notes = Path(temp)
+            before, after = "2026-11-25", "2026-11-26"
+            source = "https://example.org/pool"
+            snapshot = {"pool_source": source}
+            following = {"pool_source": source, "session": "盘后抓取快照",
+                         "stocks": [{"code": "000001", "name": "甲", "streak": 4}]}
+            original = notes / "预案" / f"{before}.json"
+            original.parent.mkdir()
+            original.write_text(json.dumps({"target_date": after, "items": [
+                {"id": "leaders", "required_streak": 4, "watch": {"000001": "甲"}},
+                {"id": "firsts", "required_streak": 2, "watch": {"000002": "乙"}}]}), encoding="utf-8")
+            saved = original.read_bytes()
+            def read():
+                return app.load_plans(notes, {before: snapshot, after: following})[before]
             self.assertEqual(read()["review"]["leaders"]["status"], "兑现")
             self.assertEqual(read()["review"]["firsts"]["status"], "未兑现")
             following["pool_source"] = "https://example.org/other"
@@ -60,3 +90,66 @@ class DailyPlanTests(unittest.TestCase):
             (folder / f"{after}.json").write_text(json.dumps({"plan_date": before, "items": findings}), encoding="utf-8")
             self.assertEqual(read()["review"]["leaders"], findings["leaders"])
             self.assertEqual(original.read_bytes(), saved)
+
+    def test_pullback_needs_prior_touch_and_next_close_and_volume(self):
+        d = Decimal
+        bars = [(d(i), d(i), d(i + 1), d(i - 1), d(10)) for i in range(10, 31)]
+        bars[-2] = (d(29), d(28), d(30), d(25), d(8))
+        bars[-1] = (d(29), d(30), d(31), d(29), d(10))
+        q = swing.metrics(bars)
+        self.assertTrue(q["confirmed"])
+        self.assertEqual(q["stop"], 25)
+        bars[-1] = (*bars[-1][:4], d(8))
+        self.assertFalse(swing.metrics(bars)["confirmed"])
+
+    def test_universe_price_cap_etf_exemption_and_evidence(self):
+        quotes = {c: {"return_20": 1, "close": 31, "ma5": 29, "ma10": 28, "ma20": 27, "confirmed": True,
+                      "amount_floor": 0, "stop": 25} for c in swing.NAMES}
+        quotes["516020"]["return_20"] = 8
+        quotes["002407"]["close"] = 30
+        market = {"quotes": quotes}
+        items = swing.plan_items(market)
+        self.assertEqual({i["code"] for i in items if "code" in i}, {"510300", "516020", "002407"})
+        self.assertEqual(swing.review_item(items[1], market)["status"], "兑现")
+        del quotes["512720"]
+        self.assertEqual(swing.review_item(items[1], market)["status"], "证据不足")
+        self.assertEqual([i["code"] for i in swing.plan_items(market) if "code" in i], ["510300"])
+        entry = items[-1]
+        q = quotes["002407"]
+        q.update(open=31, low=30.5, high=32)
+        self.assertEqual(swing.review_item(entry, market)["status"], "未触发")
+        q["low"] = 27
+        self.assertEqual(swing.review_item(entry, market)["status"], "证据不足")
+        q.update(open=25, low=25)
+        self.assertEqual(swing.review_item(entry, market)["status"], "未触发")
+
+    def test_holdings_exit_precedence_and_reduce_once(self):
+        q = {"close": 10, "ma10": 11, "ma20": 9}
+        with tempfile.TemporaryDirectory() as temp:
+            note = Path(temp) / "2026-12-03.md"
+            note.write_text('```swing-holdings\n{"600001":{"initial_stop":8,"reduced":false}}\n```', encoding="utf-8")
+            positions = app.read_swing_holdings(note)
+            def expectation():
+                return swing.holdings_item({"600001": q}, positions, True)["expectation"]
+            self.assertIn("触发一次减半", expectation())
+            positions["600001"]["reduced"] = True
+            self.assertIn("本笔已减仓", expectation())
+            q["close"] = 8
+            self.assertIn("触发清仓", expectation())
+            q.update(close=10, ma20=9)
+            positions["600001"]["initial_stop"] = 10
+            self.assertIn("触发清仓", expectation())
+
+    def test_reject_stale_unordered_or_ex_rights_bars(self):
+        day = date(2026, 12, 3)
+        rows = [[str(day - timedelta(days=i)), 10, 10, 11, 9, 50] for i in reversed(range(21))]
+        def read():
+            return swing.read_bars(day, "510300", lambda _: {"code": 0, "data": {"sh510300": {"day": rows}}})
+        self.assertEqual(len(read()[2]), 21)
+        rows[0].append({"cqr": rows[0][0]})
+        with self.assertRaises(ValueError):
+            read()
+        rows[0].pop()
+        rows[-1][0] = rows[-2][0]
+        with self.assertRaises(ValueError):
+            read()

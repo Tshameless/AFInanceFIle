@@ -16,6 +16,23 @@ function context(rows){
 }
 const run=(ctx,expression)=>vm.runInContext(expression,ctx);
 
+test('波段原案与回顾分别展示当时的证据，目标市场数据缺失时提示待核实',()=>{
+ const planLogic=template.slice(template.indexOf('function planSection('),template.indexOf('function renderPlans('));
+ const day={session:'盘后抓取快照',pool_source:'https://example.org/pool'};
+ const plan={strategy:'swing_v1',target_date:'2026-12-03',closed:true,source:'原案日线',
+  market:{quotes:{510300:{source:'https://example.org/daily'}},missing:{}},
+  items:[{id:'entry',title:'次日新开仓观察',expectation:'没有确认候选',check:'下一收盘重新筛选'}],
+  evidence:{},review:{entry:{status:'未触发',actual:'原案缺少买点',problem:'未触发',next_time:'到期重新筛选'}}};
+ const ctx=vm.createContext({DATA:{days:{'2026-12-03':day}},plan,esc:String,safeLink:(_,label)=>label});
+ vm.runInContext(planLogic,ctx);
+ const original=run(ctx,"planSection('2026-12-02',plan,false)");
+ assert.match(original,/没有确认候选/);assert.match(original,/510300/);assert.doesNotMatch(original,/原案缺少买点/);
+ const review=run(ctx,"planSection('2026-12-02',plan,true)");
+ assert.match(review,/目标日日线待核实/);assert.match(review,/原案缺少买点/);assert.doesNotMatch(review,/涨停池|510300/);
+ plan.closed=false;
+ assert.match(run(ctx,"planSection('2026-12-02',plan,true)"),/待收盘核对/);
+});
+
 test('仅使用截至所选日的记录，同股不同轮行情分开',()=>{
  const ctx=context([
   ['2026-10-19',[stock('A',1)]],['2026-10-20',[stock('A',2)]],

@@ -15,6 +15,8 @@ import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import swing_plan
+
 BASE_DIR = Path(__file__).resolve().parent
 CHINA = timezone(timedelta(hours=8))
 POOL_API = "https://push2ex.eastmoney.com/getTopicZTPool"
@@ -235,34 +237,51 @@ def next_trading_day(written: date) -> date:
     raise ValueError("交易日历未返回下一交易日")
 
 
+def read_swing_holdings(note):
+    """只读取日报里显式核对的持仓区块。普通笔记或成交片段不能代表完整账户。"""
+    if not note.is_file():
+        return None
+    block = re.search(r"^```swing-holdings[ \t]*\n(.*?)^```[ \t]*$",
+                      note.read_text(encoding="utf-8"), re.MULTILINE | re.DOTALL)
+    if not block:
+        return None
+    try:
+        positions = json.loads(block[1])
+        if not isinstance(positions, dict):
+            raise ValueError("需要代码到持仓参数的对象")
+        for code, position in positions.items():
+            if not re.fullmatch(r"(?:00|60|51|56|58|15)\d{4}", code) or not isinstance(position, dict):
+                raise ValueError("代码或持仓参数无效")
+            stop = position.get("initial_stop")
+            if stop is not None and (type(stop) not in (int, float) or not math.isfinite(stop) or stop <= 0):
+                raise ValueError("初始失效价无效")
+            if position.get("reduced") is not None and type(position["reduced"]) is not bool:
+                raise ValueError("reduced 仅接受 true、false 或 null")
+        return positions
+    except ValueError as error:
+        print(f"{note.name} 持仓区块待核实: {error}", file=sys.stderr)
+        return None
+
+
 def save_daily_plan(snapshot, root=BASE_DIR):
     written = date.fromisoformat(snapshot["date"])
-    path = root / "复盘笔记" / "预案" / f"{written}.json"
-    if path.exists() or snapshot["session"] != "盘后抓取快照" or written != datetime.now(CHINA).date():
+    directory = root / "复盘笔记"
+    path = directory / "预案" / f"{written}.json"
+    if snapshot["session"] != "盘后抓取快照" or written != datetime.now(CHINA).date():
         return
-    rows = [s for s in snapshot["stocks"] if s["streak"]]
-    if not rows:
+    # 当天行情也用于验收昨日原案，即使今日原案已存在也允许补齐缺失的目标日行情。
+    note = directory / f"{written}.md"
+    holdings = read_swing_holdings(note)
+    market = swing_plan.collect_market(written, fetch_json, holdings or ())
+    snapshot["swing_market"] = market
+    if path.exists():
         return
-    height = max(s["streak"] for s in rows)
-    cohorts = []
-    if height > 1:
-        cohorts.append(("leaders", f"{height}板股能否继续晋级", height, [s for s in rows if s["streak"] == height]))
-    firsts = sorted((s for s in rows if s["streak"] == 1 and s.get("first_limit_time")),
-                    key=lambda s: (s["first_limit_time"], s["code"]))[:3]
-    if firsts:
-        cohorts.append(("firsts", "最早首封的一组能否走出二板", 1, firsts))
-    if not cohorts:
-        return
-    items = []
-    for key, title, streak, stocks in cohorts:
-        items.append({
-            "id": key, "title": title,
-            "expectation": f"检验本组至少一只股票能否在下一交易日收盘达到 {streak + 1} 板。",
-            "check": f"逐只比对目标日同口径涨停池。记录达到 {streak + 1} 板的家数，并区分盘中触板和收盘封住。",
-            "watch": {s["code"]: s["name"] for s in stocks}, "required_streak": streak + 1,
-        })
-    plan = {"target_date": next_trading_day(written).isoformat(),
-            "source": "收盘同步按当日涨停池生成。首板按首封时间、同秒按代码排序，最多取三只。", "items": items}
+    items = swing_plan.plan_items(market, holdings, note.is_file())
+    covered = len(market["quotes"])
+    plan = {"strategy": "swing_v1", "target_date": next_trading_day(written).isoformat(),
+            "source": f"{written} 盘后腾讯未复权日线，沪深300ETF 为基准。"
+                      f"含持仓的观察范围日线覆盖 {covered}/{covered + len(market['missing'])}。",
+            "market": market, "items": items}
     path.parent.mkdir(parents=True, exist_ok=True)
     # 完整写入后以不覆盖方式发布；重试或并行抓取均保留最先归档的原案。
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
@@ -335,6 +354,12 @@ def load_plans(directory: Path, days: dict) -> dict:
             origin = days.get(path.stem, {}).get("pool_source", "").split("?")[0]
             same_pool = bool(origin) and origin == snapshot.get("pool_source", "").split("?")[0]
             for item in items:
+                if plan.get("strategy") == "swing_v1":
+                    market = snapshot.get("swing_market") or {}
+                    if market.get("date") != plan["target_date"]:
+                        market = {}
+                    review[item["id"]] = swing_plan.review_item(item, market)
+                    continue
                 facts = []
                 for code, name in item["watch"].items():
                     stock = stocks.get(code)
@@ -376,6 +401,16 @@ def publish(snapshot=None, root=BASE_DIR):
             raise ValueError(f"历史快照格式异常: {path.name}")
         days[path.stem] = saved
     if snapshot:
+        # 历史回退或日线源临时断档时，保留此前同日盘后已验证的波段证据。
+        previous = days.get(snapshot["date"], {}).get("swing_market", {})
+        if previous.get("date") == snapshot["date"] and snapshot["session"] == "盘后抓取快照":
+            current = snapshot.get("swing_market")
+            if not current:
+                snapshot["swing_market"] = previous
+            else:
+                current["quotes"] = {**previous["quotes"], **current["quotes"]}
+                current["missing"] = {c: reason for c, reason in current["missing"].items()
+                                      if c not in current["quotes"]}
         days[snapshot["date"]] = snapshot
     payload = {"latest_date": max(days) if days else None, "days": days}
     review_dir = root / "复盘笔记"

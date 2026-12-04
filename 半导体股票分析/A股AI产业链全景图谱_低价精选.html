@@ -351,6 +351,7 @@ if(location.hash==='#plans'){
 function planSection(written,plan,asReview){
   const target=plan.target_date;
   const snapshot=DATA.days[target];
+  const swing=plan.strategy==='swing_v1';
   const rows=plan.items.map(item=>{
     const outcome=asReview && plan.closed ? plan.review[item.id] : null;
     const fields=[['原判断',item.expectation],['验证条件',item.check]];
@@ -363,9 +364,19 @@ function planSection(written,plan,asReview){
     return `<details class="plan-item"><summary>${esc(item.title)}<span>${esc(status)}</span></summary><dl>${fields.map(([label,text])=>`<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`).join('')}</dl></details>`;
   }).join('');
   const heading=asReview ? `收盘回顾 · ${written} 的预案` : `次日预案 · ${target}`;
-  let note=asReview && plan.closed
+  let note=asReview && plan.closed && !swing
     ? `收盘证据取自 ${target} 涨停池。盘中承接与未涨停股票的涨跌须结合分时核对。 ${safeLink(snapshot.pool_source,'涨停池来源')}`
     : esc(plan.source);
+  if(swing){
+    const market=asReview ? snapshot?.swing_market : plan.market;
+    if(asReview && plan.closed) note=market ? `${esc(target)} 收盘日线核对。实际成交以账户回报为准。` : '目标日日线待核实。';
+    if(market){
+      const sources=Object.entries(market.quotes).map(([code,q])=>safeLink(q.source,code)).join(' · ');
+      const missing=Object.entries(market.missing).map(([code,why])=>esc(`${code}（${why}）`)).join('、');
+      if(sources) note+=`<br>日线来源 ${sources}`;
+      if(missing) note+=`<br>待核实 ${missing}`;
+    }
+  }
   if(asReview && !plan.closed) note+=' 等待目标交易日的盘后快照。';
   if(!asReview && plan.closed) note+=` <button type="button" data-plan-review="${esc(target)}">查看 ${esc(target)} 收盘回顾</button>`;
   if(!asReview && !plan.closed) note+=` 待 ${esc(target)} 收盘核对。`;

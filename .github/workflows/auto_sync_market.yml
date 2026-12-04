@@ -11,6 +11,7 @@ on:
     paths:
       - '一键同步最新真实行情.py'
       - 'sync_limit_up.py'
+      - 'swing_plan.py'
       - 'limit-up.template.html'
       - '复盘笔记/预案/**'
       - '复盘笔记/预案回顾/**'
