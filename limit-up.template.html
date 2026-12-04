@@ -948,15 +948,10 @@ code {
   overflow-wrap: anywhere;
 }
 
-.plan-day+.plan-day {
-  border-top: 2px solid var(--line);
-  margin-top: 24px;
-  padding-top: 18px;
-}
-
 .plan-day h4 {
-  margin: 14px 0 3px;
-  color: var(--green);
+  margin: 24px 0 8px;
+  color: var(--ink);
+  font-size: 15px;
 }
 
 .plan-note,.plan-sources {
@@ -972,12 +967,6 @@ code {
 
 .plan-sources div {
   padding: 8px 0;
-}
-
-.plan-item summary span {
-  margin-left: 12px;
-  color: var(--green);
-  font-size: 12px;
 }
 
 .plan-item dl {
@@ -1794,14 +1783,95 @@ th {
   background: var(--paper);
 }
 .plan-item > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-weight: 600;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto .6rem;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
 }
+.plan-item > summary::-webkit-details-marker {
+  display: none;
+}
+.plan-item > summary::after {
+  content: "";
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  margin-top: .45em;
+  width: .4em;
+  height: .4em;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.plan-item[open] > summary::after {
+  transform: rotate(225deg);
+}
+.plan-preview {
+  grid-column: 1/-1;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  max-width: 76ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.plan-item[open] .plan-preview { display: none; }
 .plan-item dl {
   background: var(--paper-alt);
+  line-height: 1.8;
+}
+.plan-item dd {
+  max-width: 76ch;
+}
+#plan-content,#plan-controls {
+  max-width: 960px;
+  margin-inline: auto;
+}
+#plan-controls {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+#plan-controls button {
+  color: var(--muted);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 2px 8px;
+}
+#plan-controls button[aria-pressed=true] {
+  color: var(--green);
+  border-color: currentColor;
+  font-weight: 700;
+}
+.plan-lead {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 8px 8px 0;
+  background: var(--soft);
+  line-height: 1.7;
+}
+.plan-lead strong {
+  display: block;
+  font-size: 17px;
+}
+.plan-lead p { margin-top: 4px; }
+.plan-day > .plan-item:first-of-type { margin-top: 10px; }
+.plan-archive-info { margin-top: 18px; }
+.plan-archive-info > summary { color: var(--muted); }
+.plan-archive-info .plan-note { max-width: 80ch; }
+#plans .plan-item summary { cursor: pointer; }
+@media(max-width:700px) {
+  .plan-item dt { font-weight: 600; }
+  .plan-item dd + dt { margin-top: 12px; }
 }
 .status-pill {
   display: inline-block;
@@ -1987,7 +2057,13 @@ th {
     <p id="heat-meta" class="meta"></p><div id="heat-tools" class="toolbar"><label class="field search"><span>查找热榜个股</span><input id="heat-search" type="search" placeholder="股票名称或代码"></label><label class="field"><span>显示范围</span><select id="heat-filter"><option value="all">全部入围</option><option value="focus">排名跃升至少 50 位</option></select></label><span id="heat-count" role="status" class="result-count"></span></div>
     <div id="heat-content"></div>
   </section>
-  <section id="plans" class="content-panel" aria-label="交易预案" hidden><div id="plan-content"></div></section>
+  <section id="plans" class="content-panel" aria-label="交易预案" hidden>
+    <div id="plan-controls" role="group" aria-label="选择预案内容" hidden>
+      <button type="button" data-plan-view="original" aria-controls="plan-original">次日预案</button>
+      <button type="button" data-plan-view="review" aria-controls="plan-review">收盘回顾</button>
+    </div>
+    <div id="plan-content"></div>
+  </section>
 <footer class="foot" id="methodology"><h2>数据口径与更新方式</h2><p>首板、二板、三板分别表示连续 1、2、3 个交易日涨停。每日同步取东方财富连续涨停字段。同花顺历史补抓按交易日核对名单及来源形态。选股宝历史池使用连续涨停天数，并逐股校验封板时间所属的交易日。无法确认的板数单列。</p>
 <p>各来源涨停池的收录范围可能不同。题材标签取同日同股的来源记录，时间均为北京时间。来源缺失的封板时间、成交额等字段留空。盘中快照可能变化。</p><p id="sources"></p>
 <details><summary>如何抓取和历史复盘</summary><p>Windows 双击“一键刷新行情.bat”或运行 <code>python sync_limit_up.py</code>。补抓区间可运行 <code>python backfill_limit_up.py --start 2025-10-28 --end 2026-10-27</code>。日期选择器只包含成功保存的快照。“重新读取快照”重载已生成的页面。</p></details></footer>
@@ -2524,28 +2600,50 @@ function planSection(written,plan,asReview){
   const snapshot=DATA.days[target];
   const swing=plan.strategy==='swing_v1';
   const renderItem=(item,comparison=false)=>{
-    const outcome=asReview && plan.closed ? plan.review[item.id] : null;
+    const outcome=asReview && plan.closed ? plan.review?.[item.id] : null;
     const fields=item.sizing && item.exit
       ? [['选股依据',item.expectation],[comparison?'观察条件':'买入条件',item.check],[comparison?'模拟仓位口径':'买入数量',item.sizing],['退出条件',item.exit]]
       : [['原判断',item.expectation],['验证条件',item.check]];
     if(asReview && plan.closed){
-      const facts=plan.evidence[item.id]||[];
+      const facts=plan.evidence?.[item.id]||[];
       if(facts.length) fields.push(['收盘涨停池',facts.join('；')]);
-      if(outcome) fields.push(['实际表现',outcome.actual],['预案的问题',outcome.problem],['下次怎么改',outcome.next_time]);
+      if(outcome){
+        fields.unshift(['实际表现',outcome.actual]);
+        fields.push(['预案的问题',outcome.problem],['下次怎么改',outcome.next_time]);
+      }
     }
     const status=asReview ? (plan.closed ? outcome?.status||'待分析' : '待收盘核对') : item.variant==='wide_stop'?'仅观察':comparison?'仅对照':'次日验证';
     const pillClass=status==='兑现'?'ok':status==='部分兑现'?'partial':(status==='未兑现'||status==='未触发')?'miss':(status==='仅观察'||status==='仅对照')?'watch':'';
-    return `<details class="plan-item"><summary><span>${esc(item.title)}</span><span class="status-pill ${pillClass}">${esc(status)}</span></summary><dl>${fields.map(([label,text])=>`<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`).join('')}</dl></details>`;
+    let preview=asReview?outcome?.actual:item.expectation;
+    if(!asReview && item.code){
+      const terms=[];
+      if(item.variant!=='wide_stop'&&Number.isFinite(item.cap))terms.push(`价格上限 ${item.cap.toFixed(2)} 元`);
+      if(Number.isFinite(item.risk_pct))terms.push(`止损距离 ${item.risk_pct.toFixed(2)}%`);
+      if(Number.isFinite(item.planned_quantity))terms.push(`计划数量 ${item.planned_quantity} 股`);
+      if(terms.length)preview=terms.join(' · ');
+    }
+    const badge=status==='次日验证'||(!asReview&&status==='仅观察')?'':`<span class="status-pill ${pillClass}">${esc(status)}</span>`;
+    return `<details class="plan-item"><summary><span>${esc(item.title)}</span>${badge}${preview?`<span class="plan-preview">${esc(preview)}</span>`:''}</summary><dl>${fields.filter(([,text])=>text).map(([label,text])=>`<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`).join('')}</dl></details>`;
   };
-  let rows=plan.items.map(item=>renderItem(item)).join('');
   const observations=(plan.comparisons||[]).filter(item=>item.variant==='wide_stop');
   const studies=(plan.comparisons||[]).filter(item=>item.variant!=='wide_stop');
+  let lead='',rows='',contextRows='';
+  if(swing&&!asReview){
+    const candidates=plan.items.filter(item=>item.code);
+    const entry=plan.items.find(item=>item.id==='entry');
+    const context=plan.items.filter(item=>!item.code && item!==entry);
+    lead=`<div class="plan-lead"><strong>开仓候选 ${candidates.length} 只 · 仅观察 ${observations.length} 只</strong>${[entry?.expectation,entry?.check].filter(Boolean).map(text=>`<p>${esc(text)}</p>`).join('')}</div>`;
+    if(candidates.length)rows='<h4>开仓候选</h4>'+candidates.map(item=>renderItem(item)).join('');
+    if(context.length)contextRows='<h4>市场与行业</h4>'+context.map(item=>renderItem(item)).join('');
+  }else{
+    rows=plan.items.map(item=>renderItem(item)).join('');
+  }
   if(observations.length) rows+='<h4>仅观察 · 止损距离超过 8%</h4>'+observations.map(item=>renderItem(item,true)).join('');
   if(studies.length) rows+='<h4>研究对照</h4>'+studies.map(item=>renderItem(item,true)).join('');
-  const heading=asReview ? `收盘回顾 · ${written} 的预案` : `次日预案 · ${target}`;
+  const heading=asReview ? `${target} 收盘回顾` : `${target} 次日预案`;
   let sourcesPanel='';
   let note=asReview && plan.closed && !swing
-    ? `收盘证据取自 ${target} 涨停池。盘中承接与未涨停股票的涨跌须结合分时核对。 ${safeLink(snapshot.pool_source,'涨停池来源')}`
+    ? `收盘证据取自 ${target} 涨停池。盘中承接与未涨停股票的涨跌须结合分时核对。 ${safeLink(snapshot?.pool_source,'涨停池来源')}`
     : esc(plan.source);
   if(swing){
     if(plan.heat_report) note+=` · <a href="${esc($('review-entry').dataset.base)}/热榜/${esc(written)}.md">人气与行业容量股复盘</a>`;
@@ -2557,10 +2655,10 @@ function planSection(written,plan,asReview){
       if(sources||missing) sourcesPanel=`<details class="plan-sources"><summary>日线来源与缺失记录</summary><div>${sources}${missing?`<p>待核实 ${missing}</p>`:''}</div></details>`;
     }
   }
-  if(asReview && !plan.closed) note+=' 等待目标交易日的盘后快照。';
-  if(!asReview && plan.closed) note+=` <button type="button" data-plan-review="${esc(target)}">查看 ${esc(target)} 收盘回顾</button>`;
-  if(!asReview && !plan.closed) note+=` 待 ${esc(target)} 收盘核对。`;
-  return `<section class="plan-day"><h3>${esc(heading)}</h3><p class="plan-note">${note}</p>${rows}${sourcesPanel}</section>`;
+  const goReview=!asReview&&plan.closed?` <button type="button" data-plan-review="${esc(target)}">查看收盘回顾</button>`:'';
+  const state=plan.closed?'':` · 待 ${esc(target)} 收盘核对`;
+  const archive=note||sourcesPanel?`<details class="plan-archive-info"><summary>数据来源与核验记录</summary><p class="plan-note">${note}</p>${sourcesPanel}</details>`:'';
+  return `<section class="plan-day" id="plan-${asReview?'review':'original'}"><h3>${esc(heading)}</h3><p class="plan-note">原案日期 ${esc(written)}${state}${goReview}</p>${lead}${rows}${contextRows}${archive}</section>`;
 }
 function renderPlans(){
   const date=$('date').value;
@@ -2570,12 +2668,30 @@ function renderPlans(){
   if(plans[date]) sections.push(planSection(date,plans[date],false));
   if(prior) sections.push(planSection(prior[0],prior[1],true));
   $('plan-content').innerHTML=sections.join('')||'<p class="plan-day plan-note">此交易日尚无已归档的预案或回顾。</p>';
+  $('plan-controls').hidden=sections.length!==2;
+  showPlanView(plans[date]?'original':'review');
 }
+function showPlanView(view){
+  for(const button of $('plan-controls').querySelectorAll('[data-plan-view]')){
+    const active=button.dataset.planView===view;
+    button.setAttribute('aria-pressed',String(active));
+    const section=$(button.getAttribute('aria-controls'));
+    if(section)section.hidden=!active;
+  }
+}
+$('plan-controls').addEventListener('click',event=>{
+  const button=event.target.closest('[data-plan-view]');
+  if(button)showPlanView(button.dataset.planView);
+});
+$('overview').querySelector('a[href="#plans"]').addEventListener('click',()=>{
+  if($('plan-original'))showPlanView('original');
+});
 $('plans').addEventListener('click',async event=>{
   const button=event.target.closest('[data-plan-review]');
   if(!button) return;
   if(!await selectDate(button.dataset.planReview))return;
-  const review=$('plans').querySelector('.plan-day:last-child h3');
+  showPlanView('review');
+  const review=$('plan-review')?.querySelector('h3');
   if(review){review.tabIndex=-1;review.focus();}
 });
 function renderStats(){
