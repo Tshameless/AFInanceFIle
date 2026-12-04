@@ -1393,6 +1393,16 @@ html {
     margin: 0;
   }
 }
+.archive-lookup {margin:12px 0; padding:10px 0; border-block:1px solid var(--line)}
+.archive-lookup > summary {cursor:pointer; font-weight:600}
+.archive-lookup .field {margin:12px 0; max-width:28rem}
+.archive-lookup .field input {width:100%}
+.archive-lookup details {padding:6px 0}
+.archive-dates {display:flex; flex-wrap:wrap; gap:6px; margin:8px 0}
+.archive-dates button {font-variant-numeric:tabular-nums}
+@media(max-width:700px) {
+  .bars {gap:2px}
+}
 </style>
 </head>
 <body>
@@ -1425,6 +1435,7 @@ html {
     </div>
   </div>
   <div id="notice" class="notice" hidden></div>
+  <div id="archive-state" class="notice" role="status" hidden><span></span> <button type="button" hidden>重新读取</button></div>
   <section id="missing-snapshot" class="content-panel" aria-labelledby="missing-title" hidden>
     <h2 id="missing-title"></h2>
     <div class="recovery-actions">
@@ -1443,6 +1454,10 @@ html {
     </div>
     <section class="stock-panel" aria-labelledby="stock-heading">
       <div class="panel-heading"><h2 id="stock-heading">涨停明细</h2><button class="export" type="button" id="export">导出 CSV <span aria-hidden="true">↓</span></button></div>
+      <details class="archive-lookup"><summary>跨日期查个股</summary>
+        <label class="field"><span>查询全部已归档交易日</span><input type="search" id="archive-search" placeholder="输入股票名称或代码" autocomplete="off"></label>
+        <div id="archive-count" class="meta" role="status"></div><div id="archive-results"></div>
+      </details>
       <div id="stats" class="filters" aria-label="按连板数筛选"></div>
       <div class="toolbar"><label class="field search"><span>搜索个股</span><input type="search" id="search" placeholder="股票名称、代码、行业或涨停原因" autocomplete="off"></label>
         <label class="field"><span>原因状态</span><select id="reason-filter"><option value="all">全部原因</option><option value="available">已有原因</option><option value="missing">原因待核实</option></select></label>
@@ -1468,12 +1483,44 @@ html {
 <div class="history-legend" id="streak-legend"><span><span class="relation relation-first">先手</span> 更早启动</span><span><span class="relation relation-same">同日启动</span> 相同起点</span><span><span class="relation relation-follow">补涨跟随</span> 更晚启动、较低高度</span><span>关系为日期与高度的规则归类，不代表因果。</span></div></div><button type="button" class="history-close" id="history-close" aria-label="关闭历史同批">关闭</button></header>
 <div id="history-content" class="history-content"></div>
 </dialog>
-<script id="limit-up-data" type="application/json">__LIMIT_UP_DATA__</script>
+<script id="market-catalog" src="__CATALOG__"></script>
 <script>
 'use strict';
-const DATA=JSON.parse(document.getElementById('limit-up-data').textContent);
+const DATA={counts:{},versions:{},...window.marketCatalog,days:{},plans:{},heat:{}};
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const assetLoads=new Map();
+const loadedAssets=new Set();
+let stockIndex={};
+window.receiveMarketAsset=(key,version,data)=>{
+  if(DATA.versions[key]!==version)return;
+  if(key==='stocks')stockIndex=data;
+  else {
+    Object.assign(DATA.days,data.days);
+    Object.assign(DATA.plans,data.plans);
+    Object.assign(DATA.heat,data.heat);
+    historyIndexCache=null;
+  }
+  loadedAssets.add(key);
+};
+function loadAsset(key){
+  if(loadedAssets.has(key))return Promise.resolve();
+  if(assetLoads.has(key))return assetLoads.get(key);
+  const promise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=new URL(`${key}.${DATA.versions[key]}.js`,$('market-catalog').src).href;
+    function finish(){
+      script.remove();
+      if(loadedAssets.has(key))resolve();
+      else reject(new Error(`未能读取${key==='stocks'?'个股索引':key+' 月行情'}。请确认 data/workbench 目录完整，或重新读取页面。`));
+    }
+    script.onload=finish;
+    script.onerror=finish;
+    document.head.append(script);
+  }).finally(()=>assetLoads.delete(key));
+  assetLoads.set(key,promise);
+  return promise;
+}
 const GROUPS=[['1','首板','连续 1 个交易日涨停'],['2','二板','连续 2 个交易日涨停'],['3','三板','连续 3 个交易日涨停'],['4+','四板及以上','连续至少 4 个交易日涨停'],['unknown','板数待核实','来源未提供有效连续板数']];
 let group='all';
 function snapshot(){return DATA.days[$('date').value]||null;}
@@ -1522,7 +1569,7 @@ function nextSession(date){
   const next=new Date(`${date}T00:00:00Z`);
   do{next.setUTCDate(next.getUTCDate()+1);}while([0,6].includes(next.getUTCDay()));
   const weekday=next.toISOString().slice(0,10);
-  return DATA.days[weekday]?weekday:null;
+  return Object.hasOwn(DATA.counts||DATA.days,weekday)?weekday:null;
 }
 function buildHistoryIndex(asOf){
   if(historyIndexCache?.asOf===asOf)return historyIndexCache;
@@ -1699,35 +1746,83 @@ function firstBoardMarkup(stock,index){
     <details class="first-case" open><summary>所选日同批对照 · ${index.asOf}</summary>${compare}${peers.length?'':'<p class="history-description">所选日没有匹配到同题材个股。</p>'}</details>
     ${cases.map((item,i)=>{
       const next=nextSession(item.later.at(-1)?.date||item.date);
-      const canReplay=item.later.length<5&&next>index.asOf&&DATA.days[next];
+      const canReplay=item.later.length<5&&next>index.asOf&&Object.hasOwn(DATA.counts||DATA.days,next);
       const replay=canReplay?`<button type="button" class="history-trigger" data-replay="${esc(item.date)}">事后回看：展开所选日之后的记录</button>`:'';
       return `<details class="first-case"${i===0?' open':''}><summary>${item.date} 首板 <small>${esc(item.origin.session)} · 次日${item.result}</small></summary>${firstCaseMarkup(item)}${replay}</details>`;
     }).join('')||'<p class="history-empty">已收录快照里没有这只股票的首板记录。</p>'}`;
 }
-function openHistory(code,view){
+let historyRequest=0;
+function followingSessions(day,until){
+  const days=[];
+  for(let i=0;i<5;i++){
+    day=nextSession(day);
+    if(!day||day>until)break;
+    if(Object.hasOwn(DATA.counts,day))days.push(day);
+  }
+  return days;
+}
+async function openHistory(code,view){
   const asOf=$('date').value;if(!asOf)return;
-  const index=buildHistoryIndex(asOf),stock=snapshot()?.stocks.find(s=>s.code===code);
-  const episodes=index.episodes.filter(ep=>ep.code===code&&ep.height>=3).reverse();
+  const stock=snapshot()?.stocks.find(s=>s.code===code);
+  if(!stock)return;
   view=view||(stock?.streak===1?'first':'streak');
   const dialog=$('history-dialog');
+  const request=++historyRequest;
   dialog.dataset.code=code;
   dialog.querySelectorAll('[data-history-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.historyView===view)));
   $('streak-legend').hidden=view==='first';
   $('history-title').textContent=`${stock?.name||code} · ${view==='first'?'首板历史对照':'历史同批'}`;
+  $('history-description').textContent='正在读取历史行情…';
+  $('history-content').replaceChildren();
+  if(!dialog.open)dialog.showModal();
+  const lower=new Date(`${asOf}T00:00:00Z`);
+  lower.setUTCFullYear(lower.getUTCFullYear()-5);
+  const start=lower.toISOString().slice(0,10);
+  const covered=dates.filter(d=>d>=start&&d<=asOf);
+  try {
+    let needed=covered;
+    if(view==='first'){
+      await loadAsset('stocks');
+      needed=[asOf];
+      for(const day of stockDates(code)){
+        if(day>=start&&day<=asOf)needed.push(day,...followingSessions(day,asOf));
+      }
+    }
+    await Promise.all([...new Set(needed.map(d=>d.slice(0,7)))].map(loadAsset));
+  }catch(error){
+    if(request===historyRequest&&dialog.open){
+      $('history-description').textContent=error.message;
+      $('history-content').innerHTML='<button type="button" data-history-retry>重试</button>';
+    }
+    return;
+  }
+  if(request!==historyRequest||!dialog.open||asOf!==$('date').value)return;
+  const index=buildHistoryIndex(asOf);
   if(view==='first'){
-    $('history-description').textContent=`截至 ${asOf}，查询近五年已保存的 ${index.savedDates.length} 个快照日。同批按当日共同题材匹配。时间为首次封板时刻。`;
+    $('history-description').textContent=`截至 ${asOf}，查询近五年已保存的 ${covered.length} 个快照日。同批按当日共同题材匹配。时间为首次封板时刻。`;
     $('history-content').innerHTML=firstBoardMarkup(stock,index);
   }else{
+  const episodes=index.episodes.filter(ep=>ep.code===code&&ep.height>=3).reverse();
   $('history-description').textContent=`近5年已保存的3板及以上行情（新的在前）。实际覆盖 ${index.savedDates[0]||'—'} ~ ${asOf}，共 ${index.savedDates.length} 个快照日。下行是自身连板路径；同批按共同题材、前后5个快照日与板数归类，仅作规则参考。形态仅展示来源可验证的竞价封板、开板次数。`;
   $('history-content').innerHTML=episodes.length?episodes.map(ep=>historyEpisodeMarkup(ep,index)).join(''):'<div class="history-empty">截至所选日期，已保存快照中暂无该股3板及以上的连板记录。<br>仅展示真实本地记录，可补抓历史后重新生成页面。</div>';
   }
-  if(!$('history-dialog').open)$('history-dialog').showModal();
   $('history-content').scrollTop=0;
 }
 $('boards').addEventListener('click',event=>{const button=event.target.closest('[data-history-code]');if(button)openHistory(button.dataset.historyCode);});
-$('history-content').addEventListener('click',event=>{
+$('history-content').addEventListener('click',async event=>{
+  if(event.target.closest('[data-history-retry]')){
+    const dialog=$('history-dialog');
+    openHistory(dialog.dataset.code,dialog.querySelector('[data-history-view][aria-pressed=true]').dataset.historyView);
+    return;
+  }
   const button=event.target.closest('[data-replay]');
   if(!button)return;
+  button.disabled=true;
+  try{
+    const needed=followingSessions(button.dataset.replay,DATA.latest_date);
+    await Promise.all([...new Set(needed.map(d=>d.slice(0,7)))].map(loadAsset));
+  }catch(error){button.disabled=false;button.textContent=`${error.message} 重试`;return;}
+  if(!button.isConnected)return;
   const index=buildHistoryIndex($('date').value);
   const episode=index.episodes.find(ep=>ep.code===$('history-dialog').dataset.code&&ep.start===button.dataset.replay);
   const item=firstBoardCase(episode,DATA.latest_date);
@@ -1741,8 +1836,8 @@ $('history-dialog').querySelector('.history-switch').addEventListener('click',ev
 });
 $('history-close').addEventListener('click',()=>$('history-dialog').close());
 $('history-dialog').addEventListener('click',event=>{if(event.target!==$('history-dialog'))return;const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();});
-const dates=Object.keys(DATA.days).sort().reverse();
-const latestHeatDate=dates.find(day=>DATA.heat?.[day]);
+const dates=Object.keys(DATA.counts).sort().reverse();
+const latestHeatDate=DATA.latest_heat;
 const months=[...new Set(dates.map(day=>day.slice(0,7)))];
 const dateTrigger=$('date'),datePanel=$('date-panel'),monthSelect=$('date-month');
 dateTrigger.disabled=!dates.length;
@@ -1766,7 +1861,7 @@ function showMonth(month){
     button.type='button';
     button.textContent=n;
     button.value=day;
-    button.disabled=!DATA.days[day];
+    button.disabled=!Object.hasOwn(DATA.counts,day);
     button.setAttribute('aria-label',day);
     button.setAttribute('aria-pressed',String(day===dateTrigger.value));
     if(n===1)button.style.gridColumnStart=startColumn;
@@ -1857,10 +1952,10 @@ function renderPlans(){
   if(prior) sections.push(planSection(prior[0],prior[1],true));
   $('plan-content').innerHTML=sections.join('')||'<p class="plan-day plan-note">此交易日尚无已归档的预案或回顾。</p>';
 }
-$('plans').addEventListener('click',event=>{
+$('plans').addEventListener('click',async event=>{
   const button=event.target.closest('[data-plan-review]');
   if(!button) return;
-  selectDate(button.dataset.planReview);
+  if(!await selectDate(button.dataset.planReview))return;
   const review=$('plans').querySelector('.plan-day:last-child h3');
   if(review){review.tabIndex=-1;review.focus();}
 });
@@ -1874,14 +1969,14 @@ function renderStats(){
 }
 function renderChart(day,index){
   $('total').textContent=day?.stocks.length??'—';
-  const recent=day?dates.slice(index,index+10).reverse():[];
+  const recent=day?dates.slice(index,index+20).reverse():[];
   $('chart-caption').textContent=recent.length?`近 ${recent.length} 个已存快照`:'暂无快照';
   const height=day?.stocks.reduce((n,s)=>Math.max(n,s.streak||0),0);
   $('chart-note').textContent=height?`已核实最高 ${height} 连板`:'连板高度待核';
   if(!recent.length){$('plot').innerHTML='';return;}
-  const peak=Math.max(1,...recent.map(d=>DATA.days[d].stocks.length));
+  const peak=Math.max(1,...recent.map(d=>DATA.counts[d]));
   $('plot').innerHTML='<div class="bars">'+recent.map(d=>{
-    const count=DATA.days[d].stocks.length, label=`${d} · ${count} 只涨停`;
+    const count=DATA.counts[d], label=`${d} · ${count} 只涨停`;
     return `<button type="button" class="bar ${d===day.date?'current':''} ${count===peak?'peak':''}" style="--height:${count/peak*100}%" data-day="${esc(d)}" aria-label="${esc(label)}" title="${esc(label)}"><span></span><em>${count}</em></button>`;
   }).join('')+`</div><div class="chart-range"><span>${esc(recent[0].slice(5))}</span><span>${esc(day.date.slice(5))}</span></div>`;
 }
@@ -1991,14 +2086,47 @@ function renderDay(requested=null){
   renderGlance(DATA.plans?.[day?.date]);
   renderStats();renderBoards();renderPlans();renderHeat();showView();
 }
-function selectDate(day){
-  if(!dates.includes(day))return;
-  dateTrigger.value=day;
-  const url=new URL(location.href);
-  url.searchParams.set('date',day);
-  history.replaceState(null,'',url);
-  renderDay();
+let dateRequest=0;
+let retryDay=null;
+function archiveStatus(message='',retry=false){
+  const state=$('archive-state');
+  state.hidden=!message;
+  state.querySelector('span').textContent=message;
+  state.querySelector('button').hidden=!retry;
 }
+async function selectDate(day,updateURL=true){
+  if(!Object.hasOwn(DATA.counts,day))return false;
+  const request=++dateRequest;
+  closeCalendar();
+  retryDay=day;
+  const month=day.slice(0,7);
+  if(!loadedAssets.has(month))archiveStatus(`正在读取 ${day} 的行情…`);
+  try{
+    await loadAsset(month);
+    if(!DATA.days[day])throw new Error(`月度文件中缺少 ${day}。请重新生成工作台。`);
+  }catch(error){
+    if(request===dateRequest)archiveStatus(`${day} 加载失败。${error.message}`,true);
+    return false;
+  }
+  if(request!==dateRequest)return false;
+  archiveStatus();
+  retryDay=null;
+  if(updateURL){
+    const url=new URL(location.href);
+    url.searchParams.set('date',day);
+    try{history.replaceState(null,'',url);}
+    catch(error){
+      if(error.name!=='SecurityError')throw error;
+      location.replace(url.href);
+      return false;
+    }
+  }
+  if($('history-dialog').open&&day!==dateTrigger.value)$('history-dialog').close();
+  dateTrigger.value=day;
+  renderDay();
+  return true;
+}
+$('archive-state').querySelector('button').addEventListener('click',()=>retryDay?selectDate(retryDay):location.reload());
 $('previous').addEventListener('click',()=>selectDate(dates[dates.indexOf($('date').value)+1]));
 $('next').addEventListener('click',()=>selectDate(dates[dates.indexOf($('date').value)-1]));
 $('missing-snapshot').addEventListener('click',event=>{
@@ -2009,7 +2137,7 @@ $('heat-content').addEventListener('click',event=>{
   const button=event.target.closest('[data-heat-day]');
   if(button){selectDate(button.dataset.heatDay);dateTrigger.focus();}
 });
-$('plot').addEventListener('click',event=>{const bar=event.target.closest('[data-day]');if(bar){selectDate(bar.dataset.day);$('plot').querySelector('.current')?.focus({preventScroll:true});}});
+$('plot').addEventListener('click',async event=>{const bar=event.target.closest('[data-day]');if(bar&&await selectDate(bar.dataset.day))$('plot').querySelector('.current')?.focus({preventScroll:true});});
 $('stats').addEventListener('click',event=>{
   const button=event.target.closest('[data-group]');
   if(!button)return;
@@ -2025,15 +2153,75 @@ $('clear-filters').addEventListener('click',()=>{
   $('search').focus();
 });
 $('search').addEventListener('input',renderBoards);
+function stockDates(code){
+  const hits=[];
+  for(const [month,stocks] of Object.entries(stockIndex)){
+    for(const day of stocks[code]?.[1]||[])hits.push(`${month}-${String(day).padStart(2,'0')}`);
+  }
+  return hits.sort().reverse();
+}
+let stockNames;
+let searchLimit=30;
+async function renderArchiveSearch(){
+  const input=$('archive-search'),results=$('archive-results'),count=$('archive-count');
+  const query=input.value.trim().toLowerCase();
+  results.replaceChildren();
+  if(!query){count.textContent='';return;}
+  count.textContent='正在查询个股索引…';
+  try{await loadAsset('stocks');}
+  catch(error){
+    if(query===input.value.trim().toLowerCase()){
+      count.textContent=error.message;
+      results.innerHTML='<button type="button" data-retry>重试</button>';
+    }
+    return;
+  }
+  if(query!==input.value.trim().toLowerCase())return;
+  if(!stockNames){
+    stockNames=new Map();
+    for(const month of Object.values(stockIndex)){
+      for(const [code,[names]] of Object.entries(month)){
+        if(!stockNames.has(code))stockNames.set(code,new Set());
+        for(const name of names)stockNames.get(code).add(name);
+      }
+    }
+  }
+  const matches=[...stockNames].filter(([code,names])=>code.includes(query)||[...names].some(n=>n.toLowerCase().includes(query)));
+  count.textContent=matches.length?`找到 ${matches.length} 只股票`:'已归档的涨停记录中没有匹配的股票。';
+  results.innerHTML=matches.slice(0,searchLimit).map(([code,names])=>{
+    const days=stockDates(code);
+    const buttons=days.map(d=>`<button type="button" data-archive-date="${d}">${d}</button>`).join('');
+    return `<details data-code="${esc(code)}"${matches.length===1?' open':''}><summary>${esc([...names].join(' / '))} · ${esc(code)} · 上榜 ${days.length} 天</summary><div class="archive-dates">${buttons}</div></details>`;
+  }).join('')+(matches.length>searchLimit?'<button type="button" data-more>显示更多股票</button>':'');
+}
+$('archive-search').addEventListener('input',()=>{searchLimit=30;renderArchiveSearch();});
+$('archive-results').addEventListener('click',async event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.hasAttribute('data-more')){searchLimit+=30;renderArchiveSearch();return;}
+  if(button.hasAttribute('data-retry')){renderArchiveSearch();return;}
+  const code=button.closest('[data-code]').dataset.code;
+  if(!await selectDate(button.dataset.archiveDate))return;
+  group='all';
+  $('reason-filter').value='all';
+  $('search').value=code;
+  renderStats();renderBoards();
+  $('boards').focus();
+});
 $('reason-filter').addEventListener('change',renderBoards);
 $('sort').addEventListener('change',renderBoards);
 $('heat-search').addEventListener('input',renderHeat);
 $('heat-filter').addEventListener('change',renderHeat);
 $('reload').addEventListener('click',()=>location.reload());
 function restoreLocation(){
+  if(!window.marketCatalog){renderDay();archiveStatus('未能读取行情目录。请将工作台与 data/workbench 文件夹放在项目原有位置后重试。',true);return;}
   const requested=new URLSearchParams(location.search).get('date');
   const unavailable=requested!==null&&!dates.includes(requested);
-  dateTrigger.value=unavailable?'':requested||dates[0]||'';
+  if(!unavailable&&dates.length){selectDate(requested||dates[0],false);return;}
+  dateRequest++;
+  retryDay=null;
+  archiveStatus();
+  dateTrigger.value='';
   renderDay(unavailable?requested:null);
 }
 window.addEventListener('popstate',restoreLocation);

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 import calendar
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
@@ -20,6 +21,7 @@ from urllib.request import Request, urlopen
 import swing_plan
 import hot_review
 import industry_pool
+import workbench_assets
 
 BASE_DIR = Path(__file__).resolve().parent
 CHINA = timezone(timedelta(hours=8))
@@ -487,6 +489,8 @@ def review_first_boards(item, stocks, same_pool):
 
 def load_plans(directory: Path, days: dict) -> dict:
     plans = {}
+    saved_dates = sorted(days)
+    targets = set()
     for path in sorted((directory / "预案").glob("*.json")):
         plan = read_plan(path)
         written = date.fromisoformat(path.stem)
@@ -495,7 +499,8 @@ def load_plans(directory: Path, days: dict) -> dict:
         ids = {item["id"] for item in items}
         if written >= target or not items or len(ids) != len(items):
             raise ValueError(f"预案日期或条目标识无效: {path}")
-        if any(written.isoformat() < day < target.isoformat() for day in days):
+        following = bisect_right(saved_dates, written.isoformat())
+        if following < len(saved_dates) and saved_dates[following] < target.isoformat():
             raise ValueError(f"预案目标跨过已保存的交易日: {path}")
         evidence = {}
         review = {}
@@ -539,22 +544,25 @@ def load_plans(directory: Path, days: dict) -> dict:
                     ):
                         raise ValueError(f"预案回顾缺少结论或复盘依据: {review_path}")
                 review.update(findings)
-        if any(saved["target_date"] == plan["target_date"] for saved in plans.values()):
+        if target in targets:
             raise ValueError(f"同一交易日对应多份原预案: {target}")
+        targets.add(target)
         plans[path.stem] = {**plan, "closed": closed, "evidence": evidence, "review": review}
     return plans
 
 
 def publish(snapshot=None, root=BASE_DIR):
-    days = {}
-    for path in sorted((root / "data" / "limit-up").glob("????-??-??.json")):
-        saved = json.loads(path.read_text(encoding="utf-8"))
-        if saved.get("date") != path.stem or not isinstance(saved.get("stocks"), list):
-            raise ValueError(f"历史快照格式异常: {path.name}")
-        days[path.stem] = saved
+    with workbench_assets.publish_lock(root):
+        return _publish(snapshot, root)
+
+
+def _publish(snapshot, root):
+    directory = root / "data" / "limit-up"
+    days = workbench_assets.Snapshots(directory, snapshot)
     if snapshot:
         # 历史回退或日线源临时断档时，保留此前同日盘后已验证的波段证据。
-        previous = days.get(snapshot["date"], {}).get("swing_market", {})
+        snapshot_path = days.paths[snapshot["date"]]
+        previous = days.read(snapshot["date"]).get("swing_market", {}) if snapshot_path.exists() else {}
         if previous.get("date") == snapshot["date"] and snapshot["session"] == "盘后抓取快照":
             current = snapshot.get("swing_market")
             if not current:
@@ -565,7 +573,6 @@ def publish(snapshot=None, root=BASE_DIR):
                     current["industry_pool"] = previous["industry_pool"]
                 current["missing"] = {c: reason for c, reason in current["missing"].items()
                                       if c not in current["quotes"]}
-        days[snapshot["date"]] = snapshot
     payload = {"latest_date": max(days) if days else None, "days": days}
     review_dir = root / "复盘笔记"
     # 同日有图文版时优先打开 HTML，只有日报原文时直接打开 Markdown。
@@ -604,17 +611,18 @@ def publish(snapshot=None, root=BASE_DIR):
             next_sessions.update(zip(sessions, sessions[1:]))
     next_sessions.update({day: plan["target_date"] for day, plan in payload["plans"].items()})
     payload["next_sessions"] = next_sessions
-    # JSON 内联时转义 HTML 元字符，防止来源文本提前结束 script 标签。
-    embedded = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     template = (root / "limit-up.template.html").read_text(encoding="utf-8")
-    if template.count("__LIMIT_UP_DATA__") != 1:
-        raise ValueError("页面模板数据占位符异常")
+    if template.count("__CATALOG__") != 1:
+        raise ValueError("页面模板数据目录占位符异常")
     if snapshot:
-        atomic_write(root / "data" / "limit-up" / f"{snapshot['date']}.json", json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+        workbench_assets.write_changed(snapshot_path, json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False) + "\n", atomic_write)
+    workbench_assets.publish_assets(root, payload, snapshot is None, atomic_write)
     for relative in PAGE_PATHS:
-        review_base = Path(os.path.relpath(review_dir, (root / relative).parent)).as_posix()
-        page = template.replace("__REVIEW_BASE__", review_base).replace("__LIMIT_UP_DATA__", embedded)
-        atomic_write(root / relative, page)
+        entry = root / relative
+        review_base = Path(os.path.relpath(review_dir, entry.parent)).as_posix()
+        catalog = Path(os.path.relpath(root / "data/workbench/catalog.js", entry.parent)).as_posix()
+        page = template.replace("__REVIEW_BASE__", review_base).replace("__CATALOG__", catalog)
+        workbench_assets.write_changed(entry, page, atomic_write)
     return payload
 
 

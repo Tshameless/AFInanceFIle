@@ -80,7 +80,7 @@ class LimitUpTests(unittest.TestCase):
     def test_history_and_script_injection_escaping(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "limit-up.template.html").write_text('<script type="application/json">__LIMIT_UP_DATA__</script>', encoding="utf-8")
+            (root / "limit-up.template.html").write_text('<script src="__CATALOG__"></script>', encoding="utf-8")
             first = {"date": "2026-10-27", "stocks": [], "text": "</script><script>alert(1)</script>"}
             second = {"date": "2026-10-28", "stocks": []}
             app.publish(first, root)
@@ -92,11 +92,14 @@ class LimitUpTests(unittest.TestCase):
             self.assertEqual(content, (root / "股票分析工作台.html").read_text(encoding="utf-8"))
             saved = json.loads((root / "data/limit-up/2026-10-27.json").read_text(encoding="utf-8"))
             self.assertEqual(saved, first)
+            self.assertIn("../data/workbench/catalog.js", (root / app.PAGE_PATHS[-1]).read_text(encoding="utf-8"))
+            asset = next((root / "data/workbench").glob("2026-10.*.js")).read_text(encoding="utf-8")
+            self.assertEqual(json.loads(asset.split(",", 2)[2][:-3])["days"][first["date"]], first)
 
     def test_page_heat_prefers_complete_archive_and_keeps_single_day_move(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "limit-up.template.html").write_text("__LIMIT_UP_DATA__", encoding="utf-8")
+            (root / "limit-up.template.html").write_text("__CATALOG__", encoding="utf-8")
             folder = root / "复盘笔记" / "热榜"
             folder.mkdir(parents=True)
             day = "2026-12-04"
@@ -112,6 +115,45 @@ class LimitUpTests(unittest.TestCase):
             market["industry_pool"]["summary"] = "已补核"
             (folder / f"{day}.json").write_text(json.dumps(market), encoding="utf-8")
             self.assertEqual(app.publish(None, root)["heat"][day]["industry"], "已补核")
+
+    def test_incremental_publish_matches_rebuild_and_skips_old_month(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "limit-up.template.html").write_text("__CATALOG__", encoding="utf-8")
+            def snapshot(day, name):
+                return {"date": day, "stocks": [{"code": "000001", "name": name}]}
+            app.publish(snapshot("2026-10-30", "旧名"), root)
+            folder = root / "data/workbench"
+            old = next(folder.glob("2026-10.*.js"))
+            old_stamp = old.stat().st_mtime_ns
+            with patch.object(app.workbench_assets.Snapshots, "_read", side_effect=AssertionError("读取了历史月")):
+                app.publish(snapshot("2026-11-02", "新名"), root)
+            self.assertEqual(old_stamp, old.stat().st_mtime_ns)
+            app.publish({"date": "2026-11-02", "stocks": []}, root)
+            script = next(folder.glob("stocks.*.js")).read_text(encoding="utf-8")
+            self.assertEqual(json.loads(script.split(",", 2)[2][:-3]),
+                             {"2026-10": {"000001": [["旧名"], [30]]}, "2026-11": {}})
+            before = {p.name: p.read_bytes() for p in folder.glob("*.js")}
+            app.publish(root=root)
+            self.assertEqual(before, {p.name: p.read_bytes() for p in folder.glob("*.js")})
+
+    def test_failed_rebuild_keeps_published_catalog_and_files_readable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "limit-up.template.html").write_text("__CATALOG__", encoding="utf-8")
+            app.publish({"date": "2026-10-30", "stocks": []}, root)
+            folder = root / "data/workbench"
+            old = {p: p.read_bytes() for p in folder.glob("*.js")}
+            source = root / "data/limit-up/2026-10-30.json"
+            source.write_text('{"date":"2026-10-30","stocks":[],"session":"updated"}', encoding="utf-8")
+            broken = source.with_name("2026-11-02.json")
+            broken.write_text("{}", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                app.publish(root=root)
+            self.assertTrue(all(p.read_bytes() == content for p, content in old.items()))
+            broken.write_text('{"date":"2026-11-02","stocks":[]}', encoding="utf-8")
+            app.publish(root=root)
+            self.assertEqual(len(list(folder.glob("2026-10.*.js"))), 1)
 
 
 if __name__ == "__main__":
