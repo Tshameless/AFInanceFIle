@@ -36,9 +36,10 @@ class DailyPlanTests(unittest.TestCase):
             a = {"code": "000001", "name": "甲", "streak": 3, "first_limit_time": "09:33:00"}
             b = {"code": "000002", "name": "乙", "streak": 1, "first_limit_time": "09:35:00"}
             snapshot = {"date": before, "pool_source": source, "session": "盘中快照", "stocks": [a, b]}
-            market = {"date": before, "quotes": {}, "missing": {"510300": "日线缺失"}}
+            market = {"date": before, "quotes": {}, "missing": {"510300": "日线缺失"},
+                      "hot_review": {"rows": [], "pending": []}}
             with patch.object(app, "datetime") as clock, patch.object(app, "next_trading_day", return_value=date.fromisoformat(after)), \
-                    patch.object(swing, "collect_market", return_value=market) as collect:
+                    patch.object(app, "hot_market", return_value=market) as collect:
                 clock.now.return_value.date.return_value = date.fromisoformat(before)
                 app.save_daily_plan(snapshot, root)
                 self.assertFalse(notes.exists())
@@ -48,7 +49,7 @@ class DailyPlanTests(unittest.TestCase):
                     '```swing-holdings\n{"600001":{"initial_stop":8,"reduced":false}}\n```', encoding="utf-8")
                 snapshot["session"] = "盘后抓取快照"
                 app.save_daily_plan(snapshot, root)
-                collect.assert_called_once_with(date.fromisoformat(before), app.fetch_json)
+                collect.assert_called_once_with(date.fromisoformat(before), notes, [a, b])
                 original = notes / "预案" / f"{before}.json"
                 saved = original.read_bytes()
                 plan = json.loads(saved)
@@ -110,14 +111,15 @@ class DailyPlanTests(unittest.TestCase):
         quotes = {c: {"return_20": 1, "close": 31, "ma5": 29, "ma10": 28, "ma20": 27, "confirmed": True,
                       "volume_lots": [100, 70, 110], "amount_floor": 0, "stop": 25} for c in swing.NAMES}
         quotes["516020"]["return_20"] = 8
-        quotes["002407"]["close"] = 30
-        market = {"quotes": quotes}
+        quotes["002407"] = {**quotes["510300"], "close": 30}
+        market = {"quotes": quotes, "hot_review": {"rows": [
+            {"code": "002407", "name": "多氟多", "close": 30, "rank": 8}], "pending": []}}
         items = swing.plan_items(market)
         self.assertEqual({i["code"] for i in items if "code" in i}, {"510300", "516020", "002407"})
         self.assertEqual(swing.review_item(items[0], market)["status"], "兑现")
         del quotes["512720"]
         self.assertEqual(swing.review_item(items[0], market)["status"], "证据不足")
-        self.assertEqual([i["code"] for i in swing.plan_items(market) if "code" in i], ["510300"])
+        self.assertEqual([i["code"] for i in swing.plan_items(market) if "code" in i], ["510300", "002407"])
         entry = next(i for i in items if i.get("code") == "002407")
         self.assertEqual((entry["stop"], entry["cap"]), (25, 30))
         self.assertIn("高于 25 元且不超过 30 元", entry["check"])

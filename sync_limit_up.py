@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import calendar
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 import json
 import math
 import os
@@ -16,6 +17,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import swing_plan
+import hot_review
 
 BASE_DIR = Path(__file__).resolve().parent
 CHINA = timezone(timedelta(hours=8))
@@ -28,17 +30,20 @@ PAGE_PATHS = (
 )
 
 
-def fetch_json(url: str) -> dict:
+def fetch_json(url: str, body=None) -> dict:
     referer = "https://quote.eastmoney.com/"
     if "10jqka.com.cn/" in url:
         referer = "https://data.10jqka.com.cn/"
     elif url.startswith("https://www.szse.cn/"):
         referer = "https://www.szse.cn/"
+    elif url.startswith(hot_review.RANK):
+        referer = "https://guba.eastmoney.com/"
     for attempt in range(3):
         try:
-            request = Request(url, headers={
+            request = Request(url, data=json.dumps(body).encode() if body is not None else None, headers={
                 "User-Agent": "Mozilla/5.0",
                 "Referer": referer,
+                "Content-Type": "application/json",
             })
             with urlopen(request, timeout=20) as response:
                 return json.loads(response.read().decode("utf-8-sig"))
@@ -212,9 +217,10 @@ def collect(day: date, allow_fallback: bool) -> dict:
 
 def atomic_write(path: Path, content: str):
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        stream.write(content)
     try:
-        temporary.write_text(content, encoding="utf-8")
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -237,6 +243,61 @@ def next_trading_day(written: date) -> date:
     raise ValueError("交易日历未返回下一交易日")
 
 
+def archive_once(path, record):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     suffix=".tmp", delete=False) as temp:
+        temporary = Path(temp.name)
+        json.dump(record, temp, ensure_ascii=False, indent=2, allow_nan=False)
+        temp.write("\n")
+    try:
+        os.link(temporary, path)
+    except FileExistsError:
+        pass
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def hot_market(written, directory, stocks):
+    now = datetime.now(CHINA)
+    if written != now.date() or (now.hour, now.minute) < (15, 15):
+        raise ValueError("热榜复盘需在当日北京时间 15:15 后采集")
+    path = directory / "热榜" / f"{written}.json"
+    if not path.exists():
+        daily_fetch = lru_cache(maxsize=160)(fetch_json)
+        # 宽基交易日期同时防止周末、休市和过期行情生成盘后报告。
+        _, dates, _ = swing_plan.read_bars(written, swing_plan.BENCHMARK[0], daily_fetch)
+        previous = dates[-2]
+        rank_path = path.with_suffix(".ranks.json")
+        if not rank_path.exists():
+            top, stamp = hot_review.top_list(fetch_json, written)
+            archive_once(rank_path, {"top": top, "rank_time": stamp, "captured": now.isoformat(timespec="seconds")})
+        rank_snapshot = json.loads(rank_path.read_text(encoding="utf-8"))
+        report = hot_review.collect(written, rank_snapshot["top"], rank_snapshot["rank_time"],
+                                    fetch_json, daily_fetch, previous, stocks, now.isoformat(timespec="seconds"))
+        report["rank_captured"] = rank_snapshot["captured"]
+        codes = [r["code"] for r in report["rows"]]
+        prior_plan = directory / "预案" / f"{previous}.json"
+        if prior_plan.exists():
+            prior = json.loads(prior_plan.read_text(encoding="utf-8"))
+            if prior["target_date"] == str(written):
+                codes.extend(i["code"] for i in prior["items"] if i.get("code"))
+        market = swing_plan.collect_market(written, daily_fetch, codes)
+        market["hot_review"] = report
+        # 缺少资格数据时保留本次报告，当天重跑可补核。
+        if report["pending"] or report["warnings"] or any(r["issues"] for r in report["rows"]):
+            if not path.exists():
+                atomic_write(path.with_suffix(".partial.json"), json.dumps(market, ensure_ascii=False, indent=2))
+                atomic_write(path.with_suffix(".md"), hot_review.markdown(report, market))
+                return market
+        else:
+            archive_once(path, market)
+    market = json.loads(path.read_text(encoding="utf-8"))
+    atomic_write(path.with_suffix(".md"), hot_review.markdown(market["hot_review"], market))
+    path.with_suffix(".partial.json").unlink(missing_ok=True)
+    return market
+
+
 def save_daily_plan(snapshot, root=BASE_DIR):
     written = date.fromisoformat(snapshot["date"])
     directory = root / "复盘笔记"
@@ -244,28 +305,18 @@ def save_daily_plan(snapshot, root=BASE_DIR):
     if snapshot["session"] != "盘后抓取快照" or written != datetime.now(CHINA).date():
         return
     # 当天行情也用于验收昨日原案，即使今日原案已存在也允许补齐缺失的目标日行情。
-    market = swing_plan.collect_market(written, fetch_json)
-    snapshot["swing_market"] = market
+    market = hot_market(written, directory, snapshot["stocks"])
+    snapshot["swing_market"] = {k: market[k] for k in ("date", "quotes", "missing")}
     if path.exists():
         return
     items = swing_plan.plan_items(market)
     covered = len(market["quotes"])
     plan = {"strategy": "swing_v1", "target_date": next_trading_day(written).isoformat(),
             "source": f"{written} 盘后腾讯未复权日线，沪深300ETF 为基准。"
-                      f"固定选股池日线覆盖 {covered}/{covered + len(market['missing'])}。",
-            "market": market, "items": items}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # 完整写入后以不覆盖方式发布；重试或并行抓取均保留最先归档的原案。
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                     suffix=".tmp", delete=False) as temp:
-        temporary = Path(temp.name)
-        temp.write(json.dumps(plan, ensure_ascii=False, indent=2) + "\n")
-    try:
-        os.link(temporary, path)
-    except FileExistsError:
-        pass
-    finally:
-        temporary.unlink(missing_ok=True)
+                      f"人气前百筛得 {len(market['hot_review']['rows'])} 只，"
+                      f"日线覆盖 {covered}/{covered + len(market['missing'])}。",
+            "heat_report": True, "market": snapshot["swing_market"], "items": items}
+    archive_once(path, plan)
 
 
 def review_promotion(item, stocks, same_pool):
@@ -415,10 +466,33 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", type=date.fromisoformat, help="指定交易日 YYYY-MM-DD；不跨日回退")
     parser.add_argument("--render-only", action="store_true", help="仅用已保存快照重新生成页面，不访问网络")
+    parser.add_argument("--hot-review", action="store_true", help="独立运行当日收盘人气复盘与次日预案")
     args = parser.parse_args(argv)
-    if args.render_only and args.date:
-        parser.error("--date 与 --render-only 不能同时使用")
+    if sum(bool(flag) for flag in (args.render_only, args.date, args.hot_review)) > 1:
+        parser.error("--date、--hot-review 与 --render-only 分别使用")
     try:
+        if args.hot_review:
+            now = datetime.now(CHINA)
+            day = now.date()
+            calendar_url = f"https://www.szse.cn/api/report/exchange/onepersistenthour/monthList?month={day:%Y-%m}"
+            trading = {r["jyrq"]: str(r["jybz"]) for r in fetch_json(calendar_url)["data"]}[str(day)]
+            if trading == "0":
+                print(f"{day} 休市。")
+                return 0
+            if trading != "1" or (now.hour, now.minute) < (15, 15):
+                raise ValueError("尚未到交易日盘后复盘时间")
+            stocks = []
+            try:
+                reasons, url = fetch_reasons(day)
+                stocks = [normalize({"c": code}, reasons, url) for code in reasons]
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                print(f"同花顺涨停标签待核实：{exc}", file=sys.stderr)
+            save_daily_plan({"date": str(day), "session": "盘后抓取快照", "stocks": stocks})
+            print(f"已生成当日复盘：复盘笔记/热榜/{day}.md")
+            if not (BASE_DIR / "复盘笔记" / "热榜" / f"{day}.json").exists():
+                print("部分来源待补核，保留盘后名单供重试。", file=sys.stderr)
+                return 1
+            return 0
         if args.date and args.date > datetime.now(CHINA).date():
             raise ValueError("不能抓取未来日期")
         snapshot = None if args.render_only else collect(args.date or datetime.now(CHINA).date(), not args.date)

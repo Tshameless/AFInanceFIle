@@ -12,6 +12,7 @@ on:
       - '一键同步最新真实行情.py'
       - 'sync_limit_up.py'
       - 'swing_plan.py'
+      - 'hot_review.py'
       - 'limit-up.template.html'
       - '复盘笔记/预案/**'
       - '复盘笔记/预案回顾/**'
@@ -38,16 +39,25 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 检查复盘规则
+        id: tests
+        run: python -m unittest discover -s tests -v
+
+      - name: 归档盘后人气前百
+        if: github.event_name == 'schedule'
+        run: python sync_limit_up.py --hot-review
+
       - name: 抓取每日涨停池并生成复盘页面
-        run: |
-          python -m unittest discover -s tests -v
-          python sync_limit_up.py
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        run: python sync_limit_up.py
 
       - name: 💾 自动提交并推送最新数据
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git add -- data/limit-up 复盘笔记/预案 index.html 股票分析工作台.html 半导体股票分析/A股AI产业链全景图谱_低价精选.html
+          if [ -d 复盘笔记/热榜 ]; then git add -- 复盘笔记/热榜; fi
           if git diff --staged --quiet; then
             echo "📊 今日数据已是最新，无需重复提交。"
           else

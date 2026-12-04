@@ -370,6 +370,7 @@ function planSection(written,plan,asReview){
     ? `收盘证据取自 ${target} 涨停池。盘中承接与未涨停股票的涨跌须结合分时核对。 ${safeLink(snapshot.pool_source,'涨停池来源')}`
     : esc(plan.source);
   if(swing){
+    if(plan.heat_report) note+=` · <a href="${esc($('review-entry').dataset.base)}/热榜/${esc(written)}.md">当日人气前百逐股复盘</a>`;
     const market=asReview ? snapshot?.swing_market : plan.market;
     if(asReview && plan.closed) note=market ? `${esc(target)} 收盘日线核对。实际成交以账户回报为准。` : '目标日日线待核实。';
     if(market){

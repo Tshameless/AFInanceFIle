@@ -6,24 +6,21 @@ from urllib.parse import urlencode
 
 
 BENCHMARK = "510300", "沪深300ETF"
-# 固定行业代理及主板观察样本。行业对应研究方向，不表示个股属于 ETF 成份股。
-SECTORS = {
-    "512720": ("计算机ETF", {"600410": "华胜天成", "002368": "太极股份"}),
-    "512480": ("半导体ETF", {"600584": "长电科技", "002156": "通富微电"}),
-    "516020": ("化工ETF", {"000830": "鲁西化工", "002407": "多氟多"}),
-    "159928": ("主要消费ETF", {"600887": "伊利股份", "000895": "双汇发展"}),
-}
-NAMES = {BENCHMARK[0]: BENCHMARK[1]}
-for sector, (name, members) in SECTORS.items():
-    NAMES[sector] = name
-    NAMES.update(members)
+SECTORS = {"512720": "计算机ETF", "512480": "半导体ETF", "516020": "化工ETF", "159928": "主要消费ETF"}
+NAMES = {BENCHMARK[0]: BENCHMARK[1], **SECTORS}
+
+
+def bars_url(day, code):
+    symbol = ("sh" if code.startswith(("5", "6")) else "sz") + code
+    start = day - timedelta(days=65)
+    return "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?" + urlencode(
+        {"param": f"{symbol},day,{start},{day},64,"})
 
 
 def read_bars(day, code, fetch):
     symbol = ("sh" if code.startswith(("5", "6")) else "sz") + code
     start = day - timedelta(days=65)
-    url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?" + urlencode(
-        {"param": f"{symbol},day,{start},{day},64,"})
+    url = bars_url(day, code)
     result = fetch(url)
     rows = result["data"][symbol]["day"] if result["code"] == 0 else []
     dates = [r[0] for r in rows]
@@ -55,6 +52,8 @@ def metrics(bars):
     return {
         "open": float(opening), "high": float(high), "low": float(low), "close": float(close),
         "ma5": float(ma5), "ma10": float(ma10), "ma20": float(ma20),
+        "change_1": float((close / prev - 1) * 100),
+        "from_high_20": float((close / max(b[2] for b in bars[-20:]) - 1) * 100),
         "return_20": float((close / closes[0] - 1) * 100),
         "confirmed": confirmed, "stop": float(prev_low),
         "pullback_close": float(prev), "pullback_high": float(prev_high),
@@ -65,7 +64,7 @@ def metrics(bars):
     }
 
 
-def collect_market(day, fetch):
+def collect_market(day, fetch, extra_codes=()):
     def read(code):
         try:
             return code, read_bars(day, code, fetch), None
@@ -73,7 +72,7 @@ def collect_market(day, fetch):
             return code, None, str(error)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(read, NAMES))
+        results = list(pool.map(read, dict.fromkeys([*NAMES, *extra_codes])))
     reference = next((data[1] for code, data, _ in results if code == BENCHMARK[0] and data), None)
     quotes, missing = {}, {}
     for code, data, error in results:
@@ -83,7 +82,7 @@ def collect_market(day, fetch):
             missing[code] = "与宽基的 21 个交易日期未对齐"
         else:
             quotes[code] = {**metrics(data[2]), "source": data[0]}
-    return {"date": day.isoformat(), "quotes": quotes, "missing": missing}
+    return {"date": day.isoformat(), "dates": reference or [], "quotes": quotes, "missing": missing}
 
 
 def sector_ranking(quotes, sectors, benchmark):
@@ -100,17 +99,17 @@ def strong_sectors(quotes, ranking, expected):
     return [code for code, excess in ranking[:2] if excess > 0 and quotes[code]["close"] > quotes[code]["ma20"]]
 
 
-def entry_item(code, q, sector):
+def entry_item(code, q, sector, stock=None):
     cap, stop = q["close"], q["stop"]
     risk = Decimal(str(cap)) - Decimal(str(stop))
     origin = f"入选行业为{NAMES[sector]}。" if sector else "宽基 ETF 独立筛选。"
-    if sector and code != sector:
+    if stock:
         floor = q["amount_floor"] / 100_000_000
-        origin += (f"当日成交额下界 {floor:.3f} 亿元。" +
+        origin = (f"东方财富人气第 {stock['rank']} 名，当日成交额下界 {floor:.3f} 亿元。" +
                    ("已确认达到 5 亿元。" if q["amount_floor"] >= 500_000_000 else "是否达到 5 亿元待核实。"))
     prior, pullback, confirm = q["volume_lots"]
     return {
-        "id": "entry_" + code, "code": code, "title": f"{NAMES[code]}（{code}）回踩确认",
+        "id": "entry_" + code, "code": code, "title": f"{stock['name'] if stock else NAMES[code]}（{code}）回踩确认",
         "cap": cap, "stop": stop,
         "expectation": origin + f"回踩日量为前一日的 {pullback/prior:.2%}，确认日量为回踩日的 {confirm/pullback:.2%}。"
                        f"收 {cap:g}，MA5 / MA10 / MA20 分别为 {q['ma5']:.3f} / {q['ma10']:.3f} / {q['ma20']:.3f}。",
@@ -137,23 +136,19 @@ def plan_items(market):
         "leaders": strong, "complete": len(ranking) == len(SECTORS),
         "sectors": {code: NAMES[code] for code in SECTORS}, "benchmark": BENCHMARK[0],
     }]
-    universe = {}
-    for sector in strong:
-        universe[sector] = sector
-        members = SECTORS[sector][1]
-        # 优先列出成交额下界已达容量线的主板候选，同档按代码排列。
-        for code in sorted(members, key=lambda c: (quotes.get(c, {}).get("amount_floor", 0) < 500_000_000, c)):
-            universe[code] = sector
-    universe[BENCHMARK[0]] = None
+    universe = {**{c: c for c in strong}, BENCHMARK[0]: None}
+    hot = market.get("hot_review", {})
+    stocks = {row["code"]: row for row in hot.get("rows", [])}
+    universe.update(dict.fromkeys(stocks))
     for code, sector in universe.items():
         q = quotes.get(code)
         if not q or not q["confirmed"]:
             continue
-        if sector and code != sector and (not code.startswith(("60", "00")) or q["close"] > 30):
+        if code in stocks and (q["close"] > 30 or q["close"] != stocks[code]["close"]):
             continue
-        items.append(entry_item(code, q, sector))
+        items.append(entry_item(code, q, sector, stocks.get(code)))
     if len(items) == 1:
-        complete = len(ranking) == len(SECTORS) and all(c in quotes for c in universe)
+        complete = bool(hot) and not hot["pending"] and len(ranking) == len(SECTORS) and all(c in quotes for c in universe)
         items.append({
             "id": "entry", "title": "次日新开仓观察", "complete": complete,
             "expectation": "观察范围内没有符合全部条件的候选。" if complete else "覆盖不全，已核实范围内没有确认候选。",
