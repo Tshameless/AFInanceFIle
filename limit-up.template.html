@@ -358,12 +358,27 @@ main {
   margin: 0 0 15px;
 }
 
-.notice,#review-entry {
+.notice,#review-entry,#clear-filters {
   font-size: 13px;
 }
 
-#review-entry {
-  margin: 0 0 12px;
+.day-actions,.recovery-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.recovery-actions:has(button:not([hidden])) {
+  margin-top: 8px;
+}
+
+.empty .recovery-actions {
+  justify-content: center;
+}
+
+#clear-filters {
+  white-space: nowrap;
 }
 
 .dashboard {
@@ -1159,6 +1174,21 @@ code {
     padding: 9px;
     gap: 7px;
   }
+  .stock-panel .toolbar {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .stock-panel .toolbar .search {
+    grid-column: 1/-1;
+  }
+  .stock-panel .toolbar .result-count {
+    grid-column: 2;
+    justify-self: end;
+    align-self: center;
+  }
+  #clear-filters {
+    justify-self: start;
+  }
   .field.search {
     flex-basis: 100%;
   }
@@ -1375,24 +1405,33 @@ html {
 <main id="workspace" tabindex="-1">
   <div class="day-head">
     <div><h1 id="page-title">市场概览</h1><div id="metadata" class="meta"></div></div>
-    <div class="calendar">
-      <span class="calendar-label">交易日</span>
-      <button id="previous" class="calendar-arrow" aria-label="上一个已保存交易日">‹</button>
-      <button id="date" type="button" aria-expanded="false" aria-controls="date-panel"><span id="date-label">暂无数据</span><span class="calendar-icon" aria-hidden="true"></span></button>
-      <div id="date-panel" class="date-panel" role="group" aria-label="交易日历" hidden>
-        <div class="date-month">
-          <button id="previous-month" class="calendar-arrow" aria-label="上一个有快照的月份">‹</button>
-          <select id="date-month" aria-label="选择月份"></select>
-          <button id="next-month" class="calendar-arrow" aria-label="下一个有快照的月份">›</button>
+    <div class="day-actions">
+      <div class="calendar">
+        <span class="calendar-label">交易日</span>
+        <button id="previous" class="calendar-arrow" aria-label="上一个已保存交易日">‹</button>
+        <button id="date" type="button" aria-expanded="false" aria-controls="date-panel"><span id="date-label">暂无数据</span><span class="calendar-icon" aria-hidden="true"></span></button>
+        <div id="date-panel" class="date-panel" role="group" aria-label="交易日历" hidden>
+          <div class="date-month">
+            <button id="previous-month" class="calendar-arrow" aria-label="上一个有快照的月份">‹</button>
+            <select id="date-month" aria-label="选择月份"></select>
+            <button id="next-month" class="calendar-arrow" aria-label="下一个有快照的月份">›</button>
+          </div>
+          <div class="date-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div id="date-grid" class="date-grid"></div>
         </div>
-        <div class="date-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
-        <div id="date-grid" class="date-grid"></div>
+        <button id="next" class="calendar-arrow" aria-label="下一个已保存交易日">›</button>
       </div>
-      <button id="next" class="calendar-arrow" aria-label="下一个已保存交易日">›</button>
+      <a id="review-entry" data-base="__REVIEW_BASE__" hidden>当日复盘 ↗</a>
     </div>
   </div>
   <div id="notice" class="notice" hidden></div>
-  <p id="review-entry" data-base="__REVIEW_BASE__" hidden><a id="review-link">当日收盘复盘与分时对照 ↗</a></p>
+  <section id="missing-snapshot" class="content-panel" aria-labelledby="missing-title" hidden>
+    <h2 id="missing-title"></h2>
+    <div class="recovery-actions">
+      <button type="button" id="missing-previous" hidden></button>
+      <button type="button" id="missing-latest" hidden></button>
+    </div>
+  </section>
   <section id="overview" aria-label="市场概览">
     <div class="dashboard">
       <section class="market-card">
@@ -1408,6 +1447,7 @@ html {
       <div class="toolbar"><label class="field search"><span>搜索个股</span><input type="search" id="search" placeholder="股票名称、代码、行业或涨停原因" autocomplete="off"></label>
         <label class="field"><span>原因状态</span><select id="reason-filter"><option value="all">全部原因</option><option value="available">已有原因</option><option value="missing">原因待核实</option></select></label>
         <label class="field"><span>排序</span><select id="sort"><option value="time">首次封板最早</option><option value="seal">封板资金最多</option><option value="change">涨幅最高</option><option value="code">股票代码</option></select></label>
+        <button type="button" id="clear-filters">清空筛选</button>
         <span id="result-count" class="result-count" role="status"></span></div>
       <div id="status" class="live-status" role="status"></div><div id="boards" tabindex="-1" aria-label="涨停分类结果"></div>
     </section>
@@ -1452,7 +1492,25 @@ function stockRow(s){
     <td class="num">${money(s.seal_amount)}<span class="secondary">开板 ${fmt(s.open_count,0)} 次</span></td>
     <td class="num">${fmt(s.turnover_pct)}%<span class="secondary">成交 ${money(s.amount)}</span></td></tr>`;
 }
-function renderBoards(){const rows=visibleRows();$('result-count').textContent=`显示 ${rows.length} / ${snapshot()?.stocks.length||0} 只`;$('export').disabled=rows.length===0;if(!snapshot()){$('boards').innerHTML='<div class="empty">暂无已保存数据。请先运行“一键刷新行情.bat”抓取涨停池。</div>';return;}if(!rows.length){$('boards').innerHTML='<div class="empty">没有符合当前筛选条件的股票。可清空搜索或切换连板、原因筛选。</div>';return;}$('boards').innerHTML=GROUPS.filter(([key])=>group==='all'||group===key).map(([key,title,note])=>{const list=rows.filter(s=>s.group===key);if(!list.length)return '';return `<section class="section" id="board-${key==='4+'?'4plus':key}"><div class="section-heading"><h2>${title} <span> / ${list.length} 只</span></h2><span>${note}</span></div><div class="table-wrap" tabindex="0" role="region" aria-label="${title}涨停股票列表"><table><thead><tr><th scope="col">股票 / 行业</th><th scope="col">连板高度</th><th scope="col">价格 / 涨幅</th><th scope="col">涨停原因 · 来源标签</th><th scope="col">封板时间</th><th scope="col">封板资金 / 开板</th><th scope="col">换手 / 成交</th></tr></thead><tbody>${list.map(stockRow).join('')}</tbody></table></div></section>`;}).join('');}
+function renderBoards(){
+  const day=snapshot(),rows=visibleRows();
+  $('result-count').textContent=`显示 ${rows.length} / ${day?.stocks.length||0} 只`;
+  $('export').disabled=rows.length===0;
+  $('clear-filters').disabled=group==='all'&&!$('search').value&&$('reason-filter').value==='all';
+  if(!day){
+    $('boards').innerHTML='<div class="empty">暂无已保存数据。请先运行“一键刷新行情.bat”抓取涨停池。</div>';
+    return;
+  }
+  if(!rows.length){
+    $('boards').innerHTML='<div class="empty">没有符合当前筛选条件的股票。</div>';
+    return;
+  }
+  $('boards').innerHTML=GROUPS.filter(([key])=>group==='all'||group===key).map(([key,title,note])=>{
+    const list=rows.filter(s=>s.group===key);
+    if(!list.length)return '';
+    return `<section class="section" id="board-${key==='4+'?'4plus':key}"><div class="section-heading"><h2>${title} <span> / ${list.length} 只</span></h2><span>${note}</span></div><div class="table-wrap" tabindex="0" role="region" aria-label="${title}涨停股票列表"><table><thead><tr><th scope="col">股票 / 行业</th><th scope="col">连板高度</th><th scope="col">价格 / 涨幅</th><th scope="col">涨停原因 · 来源标签</th><th scope="col">封板时间</th><th scope="col">封板资金 / 开板</th><th scope="col">换手 / 成交</th></tr></thead><tbody>${list.map(stockRow).join('')}</tbody></table></div></section>`;
+  }).join('');
+}
 // 仅从截至所选日期的快照建模，避免历史复盘混入未来行情。
 let historyIndexCache=null;
 function reasonTopics(stock){
@@ -1684,6 +1742,7 @@ $('history-dialog').querySelector('.history-switch').addEventListener('click',ev
 $('history-close').addEventListener('click',()=>$('history-dialog').close());
 $('history-dialog').addEventListener('click',event=>{if(event.target!==$('history-dialog'))return;const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();});
 const dates=Object.keys(DATA.days).sort().reverse();
+const latestHeatDate=dates.find(day=>DATA.heat?.[day]);
 const months=[...new Set(dates.map(day=>day.slice(0,7)))];
 const dateTrigger=$('date'),datePanel=$('date-panel'),monthSelect=$('date-month');
 dateTrigger.disabled=!dates.length;
@@ -1720,10 +1779,11 @@ function closeCalendar(){
 }
 dateTrigger.addEventListener('click',()=>{
   if(!datePanel.hidden){closeCalendar();return;}
-  showMonth(dateTrigger.value.slice(0,7));
+  const start=dateTrigger.value||$('missing-previous').value||dates[0];
+  showMonth(start.slice(0,7));
   datePanel.hidden=false;
   dateTrigger.setAttribute('aria-expanded','true');
-  $('date-grid').querySelector('[aria-pressed=true]').focus();
+  $('date-grid').querySelector(`[value="${start}"]`).focus();
 });
 monthSelect.addEventListener('change',()=>showMonth(monthSelect.value));
 $('previous-month').addEventListener('click',()=>showMonth(months[monthSelect.selectedIndex+1]));
@@ -1836,7 +1896,7 @@ function renderGlance(plan){
   const examples=entries.length?entries:watches;
   const names=examples.slice(0,3).map(i=>i.title.split('（')[0]).join('、');
   const pending=plan.industry_pending?'行业容量池待补核':plan.items.some(i=>i.id==='entry'&&!i.complete)?'筛选范围待补核':'';
-  $('plan-glance').innerHTML=`<div class="plan-metrics"><div><b>${entries.length}</b><small>正式开仓</small></div><div><b>${watches.length}</b><small>仅观察</small></div></div>
+  $('plan-glance').innerHTML=`<div class="plan-metrics"><div><small>开仓候选</small><b>${entries.length}</b><small>只</small></div><div><small>仅观察</small><b>${watches.length}</b><small>只</small></div></div>
     <p class="glance-note">${names?esc(`${entries.length?'开仓候选':'仅观察'} · ${names}${examples.length>3?' 等':''}`):'已核实范围内暂无开仓候选。'}${pending?` <span class="pending">${esc(pending)}</span>`:''}</p>`;
 }
 function renderHeat(){
@@ -1845,7 +1905,8 @@ function renderHeat(){
   $('heat-full').hidden=!report;
   $('heat-meta').textContent='';
   if(!report){
-    $('heat-content').innerHTML='<div class="empty">这个交易日尚无已归档的人气前百快照。</div>';
+    const jump=latestHeatDate?`<div class="recovery-actions"><button type="button" data-heat-day="${esc(latestHeatDate)}">查看最近一期热榜 · ${esc(latestHeatDate)}</button></div>`:'';
+    $('heat-content').innerHTML=`<div class="empty">这个交易日尚无已归档的人气前百快照。${jump}</div>`;
     return;
   }
   $('heat-full').href=`${$('review-entry').dataset.base}/热榜/${day}.md`;
@@ -1876,7 +1937,7 @@ function showView(){
   const titles={overview:'市场概览',heat:'人气热榜',plans:'交易预案'};
   const key=location.hash.slice(1);
   const view=Object.hasOwn(titles,key)?key:'overview';
-  for(const name of Object.keys(titles)) $(name).hidden=name!==view;
+  for(const name of Object.keys(titles)) $(name).hidden=name!==view||!$('missing-snapshot').hidden;
   $('page-title').textContent=titles[view];
   document.title=`${titles[view]} · A股复盘工作台`;
   document.querySelectorAll('nav a').forEach(a=>{
@@ -1884,11 +1945,28 @@ function showView(){
     else a.removeAttribute('aria-current');
   });
 }
-function renderDay(){
+function renderMissingDate(requested){
+  $('missing-snapshot').hidden=requested===null;
+  if(requested===null)return;
+  const valid=/^\d{4}-\d{2}-\d{2}$/.test(requested) && Number.isFinite(Date.parse(requested)) &&
+    new Date(requested).toISOString().slice(0,10)===requested;
+  $('missing-title').textContent=valid?`${requested} 无已保存快照`:'链接中的交易日期无效';
+  const previous=valid?dates.find(day=>day<requested):null;
+  const latest=dates[0];
+  const previousButton=$('missing-previous'),latestButton=$('missing-latest');
+  previousButton.value=previous||'';
+  previousButton.hidden=!previous||previous===latest;
+  previousButton.textContent=`查看上一交易日 · ${previous||''}`;
+  latestButton.value=latest||'';
+  latestButton.hidden=!latest;
+  latestButton.textContent=`查看最新快照 · ${latest||''}`;
+}
+function renderDay(requested=null){
   const day=snapshot(),index=dates.indexOf($('date').value),warnings=[...(day?.warnings||[])];
   closeCalendar();
-  $('date-label').textContent=day?.date||'暂无数据';
-  dateTrigger.setAttribute('aria-label',day?`选择交易日，当前 ${day.date}`:'暂无已保存交易日');
+  renderMissingDate(requested);
+  $('date-label').textContent=day?.date||(dates.length?'选择日期':'暂无数据');
+  dateTrigger.setAttribute('aria-label',day?`选择交易日，当前 ${day.date}`:'选择交易日');
   $('previous').disabled=index<0||index===dates.length-1;
   $('next').disabled=index<1;
   $('status').textContent='';
@@ -1901,11 +1979,13 @@ function renderDay(){
     if(day.requested_date&&day.requested_date!==day.date)warnings.push(`请求日期 ${day.requested_date} 无可用池，回退至 ${day.date}。`);
     if(day.session==='盘中快照')warnings.push('盘中抓取，收盘结果可能变化。');
     $('sources').innerHTML=`本日来源　${safeLink(day.pool_source,day.pool_source_name||'东方财富涨停池')} · ${day.reason_source?safeLink(day.reason_source,'题材标签来源'):'题材标签待补核'}`;
-  }else{$('metadata').textContent='尚未抓取数据';$('sources').textContent='';}
+  }else{$('metadata').textContent=dates.length?'':'尚未抓取数据';$('sources').textContent='';}
   $('notice').textContent=warnings.join(' ');
   $('notice').hidden=!warnings.length;
-  $('review-entry').hidden=!day||!DATA.review_dates?.includes(day.date);
-  if(!$('review-entry').hidden)$('review-link').href=`${$('review-entry').dataset.base}/${day.date}.html`;
+  const reviewLink=$('review-entry'),reviewFile=DATA.review_files?.[day?.date];
+  reviewLink.hidden=!reviewFile;
+  if(reviewFile)reviewLink.href=`${reviewLink.dataset.base}/${encodeURIComponent(reviewFile)}`;
+  else reviewLink.removeAttribute('href');
   if(group==='unknown'&&!day?.stocks.some(s=>s.group==='unknown'))group='all';
   renderChart(day,index);
   renderGlance(DATA.plans?.[day?.date]);
@@ -1921,13 +2001,28 @@ function selectDate(day){
 }
 $('previous').addEventListener('click',()=>selectDate(dates[dates.indexOf($('date').value)+1]));
 $('next').addEventListener('click',()=>selectDate(dates[dates.indexOf($('date').value)-1]));
+$('missing-snapshot').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(button){selectDate(button.value);dateTrigger.focus();}
+});
+$('heat-content').addEventListener('click',event=>{
+  const button=event.target.closest('[data-heat-day]');
+  if(button){selectDate(button.dataset.heatDay);dateTrigger.focus();}
+});
 $('plot').addEventListener('click',event=>{const bar=event.target.closest('[data-day]');if(bar){selectDate(bar.dataset.day);$('plot').querySelector('.current')?.focus({preventScroll:true});}});
 $('stats').addEventListener('click',event=>{
   const button=event.target.closest('[data-group]');
   if(!button)return;
   group=button.dataset.group;
-  if(group==='all'){$('reason-filter').value='all';$('search').value='';}
   renderStats();renderBoards();$('stats').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+});
+$('clear-filters').addEventListener('click',()=>{
+  group='all';
+  $('search').value='';
+  $('reason-filter').value='all';
+  renderStats();
+  renderBoards();
+  $('search').focus();
 });
 $('search').addEventListener('input',renderBoards);
 $('reason-filter').addEventListener('change',renderBoards);
@@ -1937,8 +2032,9 @@ $('heat-filter').addEventListener('change',renderHeat);
 $('reload').addEventListener('click',()=>location.reload());
 function restoreLocation(){
   const requested=new URLSearchParams(location.search).get('date');
-  $('date').value=dates.includes(requested)?requested:dates[0]||'';
-  renderDay();
+  const unavailable=requested!==null&&!dates.includes(requested);
+  dateTrigger.value=unavailable?'':requested||dates[0]||'';
+  renderDay(unavailable?requested:null);
 }
 window.addEventListener('popstate',restoreLocation);
 window.addEventListener('hashchange',()=>{showView();window.scrollTo(0,0);});

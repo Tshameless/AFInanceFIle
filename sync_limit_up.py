@@ -568,7 +568,13 @@ def publish(snapshot=None, root=BASE_DIR):
         days[snapshot["date"]] = snapshot
     payload = {"latest_date": max(days) if days else None, "days": days}
     review_dir = root / "复盘笔记"
-    payload["review_dates"] = sorted(path.stem for path in review_dir.glob("*.html") if path.stem in days)
+    # 同日有图文版时优先打开 HTML，只有日报原文时直接打开 Markdown。
+    payload["review_files"] = {
+        path.stem: path.name
+        for pattern in ("*.md", "*.html")
+        for path in sorted(review_dir.glob(pattern))
+        if path.stem in days and path.is_file()
+    }
     payload["plans"] = load_plans(review_dir, days)
     payload["heat"] = {}
     heat_dir = review_dir / "热榜"
