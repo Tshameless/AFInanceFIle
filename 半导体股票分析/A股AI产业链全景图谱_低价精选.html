@@ -211,15 +211,26 @@ nav a[aria-current=page] {
   color: var(--green);
 }
 
-.reload {
-  margin-left: auto;
+.reload, .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.reload b {
-  font: 19px/1 sans-serif;
-  vertical-align: -1px;
+.reload b, .theme-toggle b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 600;
 }
 
 main {
@@ -254,6 +265,9 @@ main {
 }
 
 .session {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 600;
   color: var(--green);
 }
@@ -265,70 +279,86 @@ main {
   height: 7px;
   background: #41846a;
   border-radius: 50%;
-  margin-right: 6px;
+  flex-shrink: 0;
 }
 
 .calendar {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
+  height: 42px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: white;
-  padding: 4px;
+  background: var(--paper);
+  padding: 3px;
 }
 
 .calendar-label {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
   color: var(--muted);
   font-size: 12px;
-  padding: 0 7px;
+  line-height: 1;
+  padding: 0 8px;
+  white-space: nowrap;
 }
 
 .calendar > button {
-  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
   border: 0;
+  line-height: 1;
+  background: transparent;
 }
 
 #date {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-width: 126px;
+  gap: 7px;
+  min-width: 128px;
+  height: 34px;
   font-weight: 650;
-  padding: 0 6px;
+  line-height: 1;
+  padding: 0 8px;
+}
+
+#date-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 .calendar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 15px;
-  height: 14px;
-  border: 1.5px solid currentColor;
-  border-radius: 3px;
-  position: relative;
+  height: 15px;
   color: var(--green);
+  flex-shrink: 0;
 }
 
-.calendar-icon::before {
-  content: "";
-  position: absolute;
-  inset: -3px 2px auto;
-  height: 4px;
-  border-inline: 2px solid currentColor;
+.calendar-icon svg, .calendar-arrow svg {
+  display: block;
+  width: 15px;
+  height: 15px;
 }
 
-.calendar-icon::after {
-  content: "";
-  position: absolute;
-  inset: 3px 0 auto;
-  border-top: 1px solid currentColor;
-}
-
-.calendar .calendar-arrow {
-  font: 23px/1 sans-serif;
-  width: 33px;
+.calendar .calendar-arrow, .date-month .calendar-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 34px;
   padding: 0;
   border: 0;
+  background: transparent;
+  color: var(--ink);
 }
 
 .date-panel {
@@ -346,12 +376,15 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 4px;
   margin-bottom: 6px;
 }
 
 .date-month select {
-  padding: 3px 5px;
+  height: 32px;
+  padding: 0 8px;
   font-weight: 600;
+  line-height: 1;
 }
 
 .date-week,.date-grid {
@@ -600,12 +633,16 @@ main {
 }
 
 .filters button {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
   background: #f1f4f1;
   border-color: transparent;
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
-  padding: 6px 12px;
+  line-height: 1;
+  padding: 0 12px;
 }
 
 .filters button b {
@@ -618,11 +655,17 @@ main {
 }
 
 .export {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
   font-size: 13px;
+  line-height: 1;
 }
 
 .export span {
-  margin-left: 4px;
+  margin-left: 0;
 }
 
 .toolbar {
@@ -630,7 +673,7 @@ main {
   flex-wrap: wrap;
   align-items: end;
   gap: 10px;
-  background: #f5f7f5;
+  background: var(--paper-alt);
   padding: 12px 14px;
   border-radius: 9px;
 }
@@ -656,9 +699,20 @@ main {
   width: 100%;
 }
 
+#clear-filters {
+  height: 37px;
+  padding: 0 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
 .result-count {
-  align-self: end;
-  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  height: 37px;
+  padding: 0 4px;
 }
 
 .live-status:not(:empty) {
@@ -678,18 +732,22 @@ main {
 }
 
 .section-heading h2 {
+  display: inline-flex;
+  align-items: center;
   margin: 0;
   font-size: 16px;
+  line-height: 1.3;
 }
 
 .section-heading h2::before {
   content: "";
   display: inline-block;
   width: 3px;
-  height: 13px;
+  height: 14px;
   border-radius: 1px;
   background: #5e8878;
   margin-right: 8px;
+  flex-shrink: 0;
 }
 
 .section-heading span,.secondary,.source,.code {
@@ -1107,9 +1165,10 @@ code {
     width: 28px;
     height: 28px;
   }
-  .reload {
+  .reload, .theme-toggle {
     font-size: 12px;
-    padding: 4px 8px;
+    height: 30px;
+    padding: 0 9px;
   }
   .mast-inner nav {
     grid-row: 2;
@@ -1138,11 +1197,12 @@ code {
   }
   .calendar {
     width: max-content;
+    height: auto;
   }
   .day-head h1 {
     font-size: 27px;
   }
-  .calendar > button {
+  .calendar-label, .calendar > button, #date, .calendar .calendar-arrow {
     height: 30px;
   }
   .dashboard {
@@ -1683,6 +1743,10 @@ th {
   font-weight: 600;
 }
 .kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 37px;
   font-size: 11px;
   color: var(--muted);
   margin-left: auto;
@@ -1877,18 +1941,18 @@ th {
     <div class="day-actions">
       <div class="calendar">
         <span class="calendar-label">交易日</span>
-        <button id="previous" class="calendar-arrow" aria-label="上一个已保存交易日">‹</button>
-        <button id="date" type="button" aria-expanded="false" aria-controls="date-panel"><span id="date-label">暂无数据</span><span class="calendar-icon" aria-hidden="true"></span></button>
+        <button id="previous" class="calendar-arrow" aria-label="上一个已保存交易日"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
+        <button id="date" type="button" aria-expanded="false" aria-controls="date-panel"><span id="date-label">暂无数据</span><span class="calendar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1.8v2.4M11 1.8v2.4M2 6.5h12"/></svg></span></button>
         <div id="date-panel" class="date-panel" role="group" aria-label="交易日历" hidden>
           <div class="date-month">
-            <button id="previous-month" class="calendar-arrow" aria-label="上一个有快照的月份">‹</button>
+            <button id="previous-month" class="calendar-arrow" aria-label="上一个有快照的月份"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
             <select id="date-month" aria-label="选择月份"></select>
-            <button id="next-month" class="calendar-arrow" aria-label="下一个有快照的月份">›</button>
+            <button id="next-month" class="calendar-arrow" aria-label="下一个有快照的月份"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
           </div>
           <div class="date-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
           <div id="date-grid" class="date-grid"></div>
         </div>
-        <button id="next" class="calendar-arrow" aria-label="下一个已保存交易日">›</button>
+        <button id="next" class="calendar-arrow" aria-label="下一个已保存交易日"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
       </div>
       <a id="review-entry" data-base="../复盘笔记" hidden>当日复盘 ↗</a>
     </div>
