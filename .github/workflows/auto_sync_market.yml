@@ -2,8 +2,8 @@ name: 每日涨停池与涨停原因同步
 
 on:
   schedule:
-    # 每个交易日（周一至周五）北京时间 15:30 (即 UTC 07:30) 自动触发
-    - cron: '30 7 * * 1-5'
+    # 北京时间 15:30 留存人气快照，21:30 再取收盘行业数据。
+    - cron: '30 7,13 * * 1-5'
   workflow_dispatch: # 支持在 GitHub 网页 Actions 面板随时手动点击运行
   push:
     branches:
@@ -13,6 +13,8 @@ on:
       - 'sync_limit_up.py'
       - 'swing_plan.py'
       - 'hot_review.py'
+      - 'industry_pool.py'
+      - 'requirements.txt'
       - 'limit-up.template.html'
       - '复盘笔记/预案/**'
       - '复盘笔记/预案回顾/**'
@@ -38,6 +40,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: 安装中证行情和成分表读取依赖
+        run: python -m pip install -r requirements.txt
 
       - name: 检查复盘规则
         id: tests

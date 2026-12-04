@@ -3,23 +3,17 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation, ROUND_DOWN
 from functools import lru_cache
+import re
 from urllib.parse import urlencode
 
 
 BENCHMARK = "510300", "沪深300ETF"
 SECTORS = {"512720": "计算机ETF", "512480": "半导体ETF", "516020": "化工ETF", "159928": "主要消费ETF"}
 NAMES = {BENCHMARK[0]: BENCHMARK[1], **SECTORS}
-# 只在登记当日起进入观察。每个成员保留所属方向及事前纳入理由。
-CAPACITY = {
-    "600410": ("512720", "2026-12-04", "计算机方向的 IT 服务样本"),
-    "002368": ("512720", "2026-12-04", "计算机方向的行业信息化样本"),
-    "600584": ("512480", "2026-12-04", "半导体封测样本"),
-    "002156": ("512480", "2026-12-04", "半导体封测样本"),
-    "000830": ("516020", "2026-12-04", "基础化工样本"),
-    "002407": ("516020", "2026-12-04", "氟化工样本"),
-    "600887": ("159928", "2026-12-04", "主要消费中的乳制品样本"),
-    "000895": ("159928", "2026-12-04", "主要消费中的肉制品样本"),
-}
+
+
+def is_st(name):
+    return bool(re.match(r"^(?:XD|XR|DR)?S?\*?ST", name.upper().replace(" ", "")))
 
 
 def bars_url(day, code):
@@ -175,10 +169,13 @@ def entry_item(code, q, sector, stock=None, variant="baseline"):
     risk = Decimal(str(cap)) - Decimal(str(stop))
     distance = risk / Decimal(str(cap)) * 100
     origin = f"入选行业为{NAMES[sector]}。" if sector else "宽基 ETF 独立筛选。"
+    capacity_basis = ""
     if stock:
         origin = f"东方财富人气第 {stock['rank']} 名。" if stock.get("rank") else ""
         if stock.get("capacity_sector"):
-            origin += f"{NAMES[stock['capacity_sector']]}容量观察池，{stock['capacity_reason']}。"
+            name = stock.get("capacity_name") or NAMES.get(stock["capacity_sector"], stock["capacity_sector"])
+            capacity_basis = f"{name}容量观察池，{stock['capacity_reason']}。"
+            origin += capacity_basis
         origin += amount_text(q)
     prior, pullback, confirm = q["volume_lots"]
     shape = (f"回踩日量为前一日的 {pullback/prior:.2%}，确认日量为回踩日的 {confirm/pullback:.2%}。"
@@ -192,6 +189,7 @@ def entry_item(code, q, sector, stock=None, variant="baseline"):
     watch = variant != "baseline"
     return {
         "id": ("entry" if not watch else variant) + "_" + code, "code": code,
+        **({"capacity_basis": capacity_basis} if capacity_basis else {}),
         "variant": variant, "cap": cap, "stop": stop, "signal_close": q["close"],
         "risk_pct": float(distance), "wide_stop": distance > 8,
         "title": f"{stock['name'] if stock else NAMES[code]}（{code}）{labels[variant]}",
@@ -222,12 +220,18 @@ def plan_items(market, comparisons=False):
         "leaders": strong, "complete": len(ranking) == len(SECTORS),
         "sectors": {code: NAMES[code] for code in SECTORS}, "benchmark": BENCHMARK[0],
     }]
+    rotation = market.get("industry_pool")
+    if rotation is not None:
+        items.insert(0, {"id": "industry_strength", "title": "全市场强势行业与启动观察",
+                         "leaders": rotation["strong"], "complete": rotation["strength_complete"],
+                         "expectation": rotation["summary"],
+                         "check": "次日收盘按相同中证行业排名、均线和成分广度逐项核验。"})
     universe = {**{c: c for c in strong}, BENCHMARK[0]: None}
     hot = market.get("hot_review", {})
     stocks = {row["code"]: row for row in hot.get("rows", [])}
     extras = hot.get("capacity_rows", [])
     stocks.update({r["code"]: r for r in extras if not (r.get("excluded") or r.get("pending"))
-                   and r["capacity_sector"] in strong})
+                   and (r["code"] in rotation["active"] if rotation is not None else r["capacity_sector"] in strong)})
     universe.update(dict.fromkeys(stocks))
     studies = []
     for code, sector in universe.items():
@@ -248,10 +252,10 @@ def plan_items(market, comparisons=False):
             items.append(entry_item(code, q, sector, stocks.get(code)))
     if comparisons:
         return studies
-    if len(items) == 1:
+    if not any(i.get("code") for i in items):
         complete = (bool(hot) and hot.get("rank_count", 100) == 100 and not hot["pending"]
                     and not any(r.get("pending") for r in extras) and len(ranking) == len(SECTORS)
-                    and all(c in quotes for c in universe))
+                    and all(c in quotes for c in universe) and not market.get("screening_incomplete"))
         items.append({
             "id": "entry", "title": "次日新开仓观察", "complete": complete,
             "expectation": "观察范围内没有符合全部条件的候选。" if complete else "覆盖不全，已核实范围内没有确认候选。",
@@ -267,6 +271,17 @@ def review_item(item, market):
     action = "补核当时的报价、可卖数量及账户成交回报。"
     if key == "holdings":
         actual = "持仓、初始失效价、既往减仓及实际退出须用账户记录逐笔核对。"
+    elif key == "industry_strength":
+        current = market.get("industry_pool", {})
+        action = "下一收盘继续按中证全指相对强度与行业广度核验。"
+        if not item["complete"] or not current.get("strength_complete"):
+            actual = "原案或目标交易日缺少行业排名或广度。"
+        elif not item["leaders"]:
+            status, actual = "未触发", "原案没有符合条件的行业。"
+        else:
+            kept = set(item["leaders"]) & set(current["strong"])
+            status = "兑现" if len(kept) == len(item["leaders"]) else "部分兑现" if kept else "未兑现"
+            actual = f"原案强势行业延续 {len(kept)}/{len(item['leaders'])}。"
     elif key == "sectors":
         sectors = item["sectors"]
         ranking = sector_ranking(quotes, sectors, item["benchmark"])

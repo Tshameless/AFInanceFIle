@@ -4,7 +4,8 @@ from datetime import datetime, timedelta, timezone
 import math
 import re
 
-from swing_plan import SECTORS, amount_text, bars_url, plan_items
+from swing_plan import SECTORS, amount_text, bars_url, is_st, plan_items
+from industry_pool import INDUSTRIES
 
 
 RANK = "https://emappdata.eastmoney.com/stockrank/"
@@ -42,7 +43,7 @@ def extract_stock(day, quote_data, symbol):
     name = quote[1].strip()
     if quote[2] != symbol[2:] or not name or name == symbol[2:]:
         raise ValueError("个股名称或代码待核实")
-    if re.match(r"^(?:XD|XR|DR)?S?\*?ST", name.upper().replace(" ", "")):
+    if is_st(name):
         return name, None, "ST"
     bar = raw["day"][-1]
     if bar[0] != day.isoformat() or not str(quote[30]).startswith(day.strftime("%Y%m%d")):
@@ -119,9 +120,6 @@ def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, capture
         rank, symbol = pair
         code = symbol[2:]
         row = {"rank": rank, "code": code, "symbol": symbol}
-        if code in capacity:
-            sector, since, reason = capacity[code]
-            row.update(capacity_sector=sector, registered=since, capacity_reason=reason)
         if not symbol.startswith(("SH60", "SZ00")):
             return {**row, "excluded": "非沪深主板"}
         try:
@@ -134,6 +132,17 @@ def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, capture
         row["sources"] = {"腾讯日线": bars_url(day, code),
                           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=" + symbol}
         issues = row["issues"] = []
+        if code in capacity:
+            pick = capacity[code]
+            sector = pick["sector"]
+            if close == pick["screen_close"]:
+                row.update(capacity_sector=sector, registered=pick["since"], capacity_name=INDUSTRIES[sector],
+                           capacity_reason=f"{pick['since']} 入池时近 20 日实际成交额中位数 "
+                                           f"{pick['median_amount']/1e8:.2f} 亿元，行业合格股第 {pick['rank']} 名")
+            elif rank is None:
+                return {**row, "pending": "搜狐与腾讯收盘价不一致"}
+            else:
+                issues.append("容量入口收盘价跨来源不一致，保留已核实的人气入口")
         if rank is not None:
             row.update(rank_change(rank, symbol, previous, prior_ranks, fetch))
             if "rank_basis" not in row:
@@ -208,6 +217,31 @@ def markdown(report, market, saved_plan=None):
              f"资格待核 {len(report['pending'])} 只。容量池另入围 {len(eligible_extras)} 只。排名较 {report['previous'] or '上一交易日'}"
              f"上升至少 {SURGE} 位的有 {sum(bool(r.get('focus')) for r in rows)} 只。", "",
              *report["warnings"]]
+    pool = market.get("industry_pool")
+    if pool:
+        lines.extend(["## 全市场行业与容量观察池", pool["summary"]])
+        if pool["ranked"]:
+            table = ["| 行业 | 20 日超额 / 排名 | 5 日超额 / 排名 | 站上 MA20 / 有效 / 全部成分 |",
+                     "|---|---:|---:|---:|"]
+            for c, q in sorted(pool["sectors"].items(), key=lambda pair: pair[1]["rank20"]):
+                breadth = f"{q['above']} / {q['valid']} / {q['members']}" if "valid" in q else "—"
+                table.append(f"| {INDUSTRIES[c]} | {q['excess20']:+.2f} / {q['rank20']} | "
+                             f"{q['excess5']:+.2f} / {q['rank5']} | {breadth} |")
+            lines.append("\n".join(table))
+        for c in pool["starting"]:
+            q = pool["sectors"][c]
+            leaders = "、".join(f"{s['name']}（{s['r5']:+.2f}%）" for s in q.get("leaders5", []))
+            catalysts = "、".join(f"[{s['name']}]({s['source']}) {s['reason']}" for s in q.get("catalysts", []))
+            amount = f"{q['amount_yi']:.2f} 亿元" if q.get("amount_yi") is not None else "待核实"
+            lines.append(f"**启动观察 · {INDUSTRIES[c]}**　当日成交额 {amount}。近五日领涨为"
+                         f"{leaders or '待核实'}。成分股涨停催化线索为{catalysts or '待核实'}。")
+        for c, r in pool["exits"].items():
+            lines.append(f"{c} 结束 {r['since']} 起的观察，原因为{r['reason']}。")
+        if pool["pending"]:
+            lines.append("容量股留池资格待核：" + "、".join(pool["pending"]) + "。")
+        if not pool["complete"]:
+            lines.append(f"行业筛选仍有数据待核。指数或成分表待核 {len(pool['errors'])} 项，"
+                         f"个股窗口缺失或不可比 {len(pool['missing'])} 只。逐项原因见同日 JSON。")
     focus = [r for r in rows if r.get("focus")]
     if focus:
         summary = ["| 重点个股 | 上一交易日 → 本次 | 收盘 | 个股当日涨跌 | 匹配的热门板块 |",
@@ -229,7 +263,8 @@ def markdown(report, market, saved_plan=None):
         if r["rank"] is not None:
             lines.append(f"人气 {climb}{'，新进前百' if r.get('new') else ''}。依据为{r.get('rank_basis', '历史日榜或待核')}。")
         if r.get("capacity_sector"):
-            lines.append(f"{SECTORS[r['capacity_sector']]}容量观察池。登记于 {r['registered']}，{r['capacity_reason']}。")
+            name = r.get("capacity_name") or SECTORS.get(r["capacity_sector"], r["capacity_sector"])
+            lines.append(f"{name}容量观察池，{r['capacity_reason']}。")
         if r["analysis"]:
             lines.append("同花顺热榜解读节选：" + r["analysis"])
         if r.get("limit_reason"):
