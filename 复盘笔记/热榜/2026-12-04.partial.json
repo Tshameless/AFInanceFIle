@@ -2051,7 +2051,7 @@
   },
   "hot_review": {
     "date": "2026-12-04",
-    "captured": "2026-12-04T15:44:54+08:00",
+    "captured": "2026-12-04T16:23:14+08:00",
     "rank_time": "2026-12-04 15:28:00",
     "previous": "2026-12-03",
     "rows": [
@@ -2061,6 +2061,9 @@
         "symbol": "SH603919",
         "name": "金徽酒",
         "close": 17.2,
+        "previous_close": 15.64,
+        "change_1": 9.97,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh603919%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH603919",
@@ -2114,6 +2117,9 @@
         "symbol": "SH600171",
         "name": "上海贝岭",
         "close": 21.63,
+        "previous_close": 19.66,
+        "change_1": 10.02,
+        "quote_time": "20261204161456",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600171%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600171",
@@ -2156,9 +2162,16 @@
           {
             "type": "概念",
             "name": "存储芯片",
-            "rank": 6,
+            "rank": 7,
             "change": -4.4177,
             "breadth": "2家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -2185,6 +2198,9 @@
         "symbol": "SZ000521",
         "name": "长虹美菱",
         "close": 5.02,
+        "previous_close": 4.56,
+        "change_1": 10.09,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000521%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000521",
@@ -2219,7 +2235,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           }
@@ -2248,6 +2264,9 @@
         "symbol": "SH601939",
         "name": "建设银行",
         "close": 12.49,
+        "previous_close": 12.11,
+        "change_1": 3.14,
+        "quote_time": "20261204161454",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh601939%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH601939",
@@ -2309,6 +2328,9 @@
         "symbol": "SZ002298",
         "name": "中电鑫龙",
         "close": 8.69,
+        "previous_close": 7.9,
+        "change_1": 10.0,
+        "quote_time": "20261204161448",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002298%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002298",
@@ -2342,17 +2364,17 @@
         "heat": [
           {
             "type": "概念",
+            "name": "华为概念",
+            "rank": 10,
+            "change": -4.071,
+            "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
             "name": "机器人概念",
             "rank": 13,
             "change": -4.1879,
             "breadth": "6家涨停"
-          },
-          {
-            "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
           }
         ],
         "notices": [
@@ -2369,6 +2391,9 @@
         "symbol": "SH600120",
         "name": "浙江东方",
         "close": 4.6,
+        "previous_close": 4.18,
+        "change_1": 10.05,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600120%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600120",
@@ -2432,6 +2457,9 @@
         "symbol": "SH600371",
         "name": "万向德农",
         "close": 13.31,
+        "previous_close": 12.1,
+        "change_1": 10.0,
+        "quote_time": "20261204161454",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600371%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600371",
@@ -2470,16 +2498,9 @@
           {
             "type": "概念",
             "name": "转基因",
-            "rank": 15,
+            "rank": 17,
             "change": -0.9285,
             "breadth": "1家涨停"
-          },
-          {
-            "type": "概念",
-            "name": "粮食概念",
-            "rank": 18,
-            "change": -2.2493,
-            "breadth": "2家涨停"
           }
         ],
         "notices": [
@@ -2506,6 +2527,9 @@
         "symbol": "SZ000815",
         "name": "美利云",
         "close": 15.15,
+        "previous_close": 15.1,
+        "change_1": 0.33,
+        "quote_time": "20261204161418",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000815%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000815",
@@ -2548,6 +2572,9 @@
         "symbol": "SZ000995",
         "name": "皇台酒业",
         "close": 16.94,
+        "previous_close": 16.05,
+        "change_1": 5.55,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000995%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000995",
@@ -2592,7 +2619,7 @@
           {
             "type": "概念",
             "name": "白酒概念",
-            "rank": 8,
+            "rank": 9,
             "change": -0.8437,
             "breadth": "1家涨停"
           }
@@ -2605,6 +2632,9 @@
         "symbol": "SH600156",
         "name": "华升股份",
         "close": 8.91,
+        "previous_close": 8.1,
+        "change_1": 10.0,
+        "quote_time": "20261204161446",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600156%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600156",
@@ -2639,7 +2669,7 @@
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 7,
+            "rank": 8,
             "change": -3.9562,
             "breadth": "2家涨停"
           }
@@ -2668,6 +2698,9 @@
         "symbol": "SZ002889",
         "name": "东方嘉盛",
         "close": 15.33,
+        "previous_close": 13.94,
+        "change_1": 9.97,
+        "quote_time": "20261204161457",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002889%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002889",
@@ -2702,7 +2735,7 @@
           {
             "type": "概念",
             "name": "光刻机",
-            "rank": 9,
+            "rank": 6,
             "change": -3.4961,
             "breadth": "2家涨停"
           },
@@ -2722,6 +2755,9 @@
         "symbol": "SH601398",
         "name": "工商银行",
         "close": 9.16,
+        "previous_close": 9.08,
+        "change_1": 0.88,
+        "quote_time": "20261204161447",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh601398%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH601398",
@@ -2787,12 +2823,14 @@
         "symbol": "SH600127",
         "name": "金健米业",
         "close": 9.47,
+        "previous_close": 9.11,
+        "change_1": 3.95,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600127%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600127",
           "同花顺个股热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal",
-          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=1.600127&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1",
-          "同花顺概念热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept"
+          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=1.600127&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1"
         },
         "issues": [],
         "prior": 223,
@@ -2819,15 +2857,7 @@
             "change": -2.08
           }
         ],
-        "heat": [
-          {
-            "type": "概念",
-            "name": "粮食概念",
-            "rank": 18,
-            "change": -2.2493,
-            "breadth": "2家涨停"
-          }
-        ],
+        "heat": [],
         "notices": [
           {
             "time": "2026-12-03 15:57:15",
@@ -2852,6 +2882,9 @@
         "symbol": "SZ000066",
         "name": "中国长城",
         "close": 14.17,
+        "previous_close": 12.88,
+        "change_1": 10.02,
+        "quote_time": "20261204161439",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000066%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000066",
@@ -2897,30 +2930,37 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           },
           {
             "type": "概念",
+            "name": "东数西算(算力)",
+            "rank": 14,
+            "change": -3.9214,
+            "breadth": "7家涨停"
+          },
+          {
+            "type": "概念",
             "name": "商业航天",
-            "rank": 16,
+            "rank": 18,
             "change": -4.3534,
             "breadth": "6家涨停"
           },
           {
             "type": "概念",
-            "name": "东数西算(算力)",
-            "rank": 17,
-            "change": -3.9214,
-            "breadth": "7家涨停"
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -2947,6 +2987,9 @@
         "symbol": "SH600571",
         "name": "信雅达",
         "close": 10.69,
+        "previous_close": 9.72,
+        "change_1": 9.98,
+        "quote_time": "20261204161455",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600571%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600571",
@@ -2988,7 +3031,7 @@
           {
             "type": "概念",
             "name": "数字货币",
-            "rank": 10,
+            "rank": 11,
             "change": -1.5956,
             "breadth": "4家涨停"
           }
@@ -3001,6 +3044,9 @@
         "symbol": "SZ002164",
         "name": "宁波东力",
         "close": 23.51,
+        "previous_close": 23.21,
+        "change_1": 1.29,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002164%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002164",
@@ -3059,6 +3105,9 @@
         "symbol": "SZ000725",
         "name": "京东方Ａ",
         "close": 4.3,
+        "previous_close": 4.53,
+        "change_1": -5.08,
+        "quote_time": "20261204161457",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000725%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000725",
@@ -3095,9 +3144,16 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -3124,6 +3180,9 @@
         "symbol": "SZ002708",
         "name": "光洋股份",
         "close": 27.06,
+        "previous_close": 26.4,
+        "change_1": 2.5,
+        "quote_time": "20261204161415",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002708%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002708",
@@ -3186,11 +3245,15 @@
         "symbol": "SZ002685",
         "name": "华东重机",
         "close": 7.67,
+        "previous_close": 7.51,
+        "change_1": 2.13,
+        "quote_time": "20261204161439",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002685%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002685",
           "同花顺个股热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal",
-          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.002685&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1"
+          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.002685&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1",
+          "同花顺概念热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept"
         },
         "issues": [],
         "prior": 156,
@@ -3217,7 +3280,15 @@
             "change": -4.61
           }
         ],
-        "heat": [],
+        "heat": [
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
+          }
+        ],
         "notices": [
           {
             "time": "2026-11-27 17:11:06",
@@ -3232,6 +3303,9 @@
         "symbol": "SH600619",
         "name": "海立股份",
         "close": 16.72,
+        "previous_close": 16.13,
+        "change_1": 3.66,
+        "quote_time": "20261204161447",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600619%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600619",
@@ -3268,9 +3342,16 @@
           {
             "type": "概念",
             "name": "光刻机",
-            "rank": 9,
+            "rank": 6,
             "change": -3.4961,
             "breadth": "2家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -3287,6 +3368,9 @@
         "symbol": "SZ002724",
         "name": "海洋王",
         "close": 10.29,
+        "previous_close": 9.96,
+        "change_1": 3.31,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002724%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002724",
@@ -3327,6 +3411,9 @@
         "symbol": "SH603030",
         "name": "全筑股份",
         "close": 3.13,
+        "previous_close": 3.48,
+        "change_1": -10.06,
+        "quote_time": "20261204161436",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh603030%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH603030",
@@ -3370,7 +3457,7 @@
           {
             "type": "概念",
             "name": "东数西算(算力)",
-            "rank": 17,
+            "rank": 14,
             "change": -3.9214,
             "breadth": "7家涨停"
           }
@@ -3399,11 +3486,15 @@
         "symbol": "SZ002081",
         "name": "金 螳 螂",
         "close": 4.48,
+        "previous_close": 4.89,
+        "change_1": -8.38,
+        "quote_time": "20261204161457",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002081%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002081",
           "同花顺个股热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal",
-          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.002081&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1"
+          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.002081&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1",
+          "同花顺概念热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept"
         },
         "issues": [],
         "prior": 138,
@@ -3430,8 +3521,21 @@
             "change": -5.36
           }
         ],
-        "heat": [],
+        "heat": [
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
+          }
+        ],
         "notices": [
+          {
+            "time": "2026-12-04 16:11:10",
+            "title": "金螳螂:关于子公司被移出失信被执行人名单的公告",
+            "url": "https://data.eastmoney.com/notices/detail/002081/AN202612041832379708.html"
+          },
           {
             "time": "2026-11-30 20:04:07",
             "title": "金螳螂:股票交易异常波动公告",
@@ -3445,6 +3549,9 @@
         "symbol": "SZ000158",
         "name": "常山北明",
         "close": 24.19,
+        "previous_close": 22.36,
+        "change_1": 8.18,
+        "quote_time": "20261204161439",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000158%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000158",
@@ -3488,23 +3595,30 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 7,
+            "rank": 8,
             "change": -3.9562,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "华为盘古",
+            "rank": 19,
+            "change": -1.712,
+            "breadth": "1家涨停"
           }
         ],
         "notices": [
@@ -3531,6 +3645,9 @@
         "symbol": "SH600410",
         "name": "华胜天成",
         "close": 27.5,
+        "previous_close": 25.0,
+        "change_1": 10.0,
+        "quote_time": "20261204161450",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600410%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600410",
@@ -3576,16 +3693,23 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -3612,6 +3736,9 @@
         "symbol": "SH600839",
         "name": "四川长虹",
         "close": 8.6,
+        "previous_close": 7.82,
+        "change_1": 9.97,
+        "quote_time": "20261204161457",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600839%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600839",
@@ -3650,9 +3777,16 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -3679,6 +3813,9 @@
         "symbol": "SZ002131",
         "name": "利欧股份",
         "close": 4.59,
+        "previous_close": 4.4,
+        "change_1": 4.32,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002131%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002131",
@@ -3715,7 +3852,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           }
@@ -3744,6 +3881,9 @@
         "symbol": "SZ002226",
         "name": "江南化工",
         "close": 7.46,
+        "previous_close": 6.78,
+        "change_1": 10.03,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002226%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002226",
@@ -3783,7 +3923,7 @@
           {
             "type": "行业",
             "name": "化学制品",
-            "rank": 8,
+            "rank": 7,
             "change": -5.6888,
             "breadth": "1家涨停"
           },
@@ -3809,6 +3949,9 @@
         "symbol": "SH603232",
         "name": "格尔软件",
         "close": 19.37,
+        "previous_close": 17.61,
+        "change_1": 9.99,
+        "quote_time": "20261204161446",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh603232%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH603232",
@@ -3862,23 +4005,23 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
-            "name": "数字货币",
+            "name": "华为概念",
             "rank": 10,
-            "change": -1.5956,
-            "breadth": "4家涨停"
+            "change": -4.071,
+            "breadth": "14家涨停"
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
+            "name": "数字货币",
+            "rank": 11,
+            "change": -1.5956,
+            "breadth": "4家涨停"
           }
         ],
         "notices": [
@@ -3900,6 +4043,9 @@
         "symbol": "SZ000555",
         "name": "神州信息",
         "close": 11.8,
+        "previous_close": 10.73,
+        "change_1": 9.97,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000555%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000555",
@@ -3951,17 +4097,17 @@
           },
           {
             "type": "概念",
-            "name": "数字货币",
+            "name": "华为概念",
             "rank": 10,
-            "change": -1.5956,
-            "breadth": "4家涨停"
+            "change": -4.071,
+            "breadth": "14家涨停"
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
+            "name": "数字货币",
+            "rank": 11,
+            "change": -1.5956,
+            "breadth": "4家涨停"
           }
         ],
         "notices": [
@@ -3988,6 +4134,9 @@
         "symbol": "SZ002086",
         "name": "东方海洋",
         "close": 4.91,
+        "previous_close": 4.46,
+        "change_1": 10.09,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002086%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002086",
@@ -4036,6 +4185,9 @@
         "symbol": "SZ002642",
         "name": "荣联科技",
         "close": 13.77,
+        "previous_close": 12.6,
+        "change_1": 9.29,
+        "quote_time": "20261204161448",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002642%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002642",
@@ -4079,14 +4231,14 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           }
@@ -4105,6 +4257,9 @@
         "symbol": "SZ002268",
         "name": "电科网安",
         "close": 16.91,
+        "previous_close": 15.37,
+        "change_1": 10.02,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002268%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002268",
@@ -4150,23 +4305,30 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
-            "name": "数字货币",
+            "name": "华为概念",
             "rank": 10,
+            "change": -4.071,
+            "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "数字货币",
+            "rank": 11,
             "change": -1.5956,
             "breadth": "4家涨停"
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -4183,6 +4345,9 @@
         "symbol": "SZ002197",
         "name": "证通电子",
         "close": 10.12,
+        "previous_close": 9.73,
+        "change_1": 4.01,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002197%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002197",
@@ -4219,21 +4384,28 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 7,
+            "rank": 8,
             "change": -3.9562,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
-            "name": "数字货币",
+            "name": "华为概念",
             "rank": 10,
+            "change": -4.071,
+            "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "数字货币",
+            "rank": 11,
             "change": -1.5956,
             "breadth": "4家涨停"
           },
@@ -4246,10 +4418,10 @@
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -4271,6 +4443,9 @@
         "symbol": "SZ003040",
         "name": "楚天龙",
         "close": 14.35,
+        "previous_close": 13.66,
+        "change_1": 5.05,
+        "quote_time": "20261204161415",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz003040%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ003040",
@@ -4308,7 +4483,7 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 11,
+            "rank": 10,
             "change": -5.084,
             "breadth": null
           },
@@ -4321,17 +4496,17 @@
           },
           {
             "type": "概念",
-            "name": "数字货币",
+            "name": "华为概念",
             "rank": 10,
-            "change": -1.5956,
-            "breadth": "4家涨停"
+            "change": -4.071,
+            "breadth": "14家涨停"
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
+            "name": "数字货币",
+            "rank": 11,
+            "change": -1.5956,
+            "breadth": "4家涨停"
           }
         ],
         "notices": []
@@ -4342,6 +4517,9 @@
         "symbol": "SZ000062",
         "name": "深圳华强",
         "close": 26.67,
+        "previous_close": 26.09,
+        "change_1": 2.22,
+        "quote_time": "20261204161436",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000062%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000062",
@@ -4385,7 +4563,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           }
@@ -4409,6 +4587,9 @@
         "symbol": "SZ002579",
         "name": "中京电子",
         "close": 18.12,
+        "previous_close": 20.13,
+        "change_1": -9.99,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002579%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002579",
@@ -4460,21 +4641,28 @@
           {
             "type": "概念",
             "name": "共封装光学(CPO)",
-            "rank": 4,
+            "rank": 5,
             "change": -5.5206,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "存储芯片",
-            "rank": 6,
+            "rank": 7,
             "change": -4.4177,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
+            "name": "华为概念",
+            "rank": 10,
+            "change": -4.071,
+            "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
             "name": "PCB概念",
-            "rank": 11,
+            "rank": 12,
             "change": -5.8381,
             "breadth": null
           },
@@ -4487,15 +4675,8 @@
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
-          },
-          {
-            "type": "概念",
             "name": "商业航天",
-            "rank": 16,
+            "rank": 18,
             "change": -4.3534,
             "breadth": "6家涨停"
           }
@@ -4508,12 +4689,16 @@
         "symbol": "SZ002407",
         "name": "多氟多",
         "close": 21.37,
+        "previous_close": 23.74,
+        "change_1": -9.98,
+        "quote_time": "20261204161436",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002407%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002407",
           "同花顺个股热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal",
           "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.002407&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1",
-          "同花顺行业热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=industry"
+          "同花顺行业热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=industry",
+          "同花顺概念热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept"
         },
         "issues": [],
         "prior": 9,
@@ -4544,9 +4729,16 @@
           {
             "type": "行业",
             "name": "化学制品",
-            "rank": 8,
+            "rank": 7,
             "change": -5.6888,
             "breadth": "1家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": []
@@ -4557,6 +4749,9 @@
         "symbol": "SH600722",
         "name": "金牛化工",
         "close": 14.3,
+        "previous_close": 15.79,
+        "change_1": -9.44,
+        "quote_time": "20261204161447",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600722%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600722",
@@ -4606,6 +4801,9 @@
         "symbol": "SZ002104",
         "name": "恒宝股份",
         "close": 10.23,
+        "previous_close": 9.47,
+        "change_1": 8.03,
+        "quote_time": "20261204161454",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002104%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002104",
@@ -4643,7 +4841,7 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 11,
+            "rank": 10,
             "change": -5.084,
             "breadth": null
           },
@@ -4656,17 +4854,17 @@
           },
           {
             "type": "概念",
-            "name": "数字货币",
+            "name": "华为概念",
             "rank": 10,
-            "change": -1.5956,
-            "breadth": "4家涨停"
+            "change": -4.071,
+            "breadth": "14家涨停"
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
+            "name": "数字货币",
+            "rank": 11,
+            "change": -1.5956,
+            "breadth": "4家涨停"
           }
         ],
         "notices": [
@@ -4683,6 +4881,9 @@
         "symbol": "SH600198",
         "name": "大唐电信",
         "close": 8.01,
+        "previous_close": 7.28,
+        "change_1": 10.03,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600198%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600198",
@@ -4722,23 +4923,30 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 11,
+            "rank": 10,
             "change": -5.084,
             "breadth": null
           },
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "商业航天",
-            "rank": 16,
+            "rank": 18,
             "change": -4.3534,
             "breadth": "6家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -4765,6 +4973,9 @@
         "symbol": "SZ000536",
         "name": "华映科技",
         "close": 3.97,
+        "previous_close": 3.61,
+        "change_1": 9.97,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000536%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000536",
@@ -4803,7 +5014,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           }
@@ -4832,6 +5043,9 @@
         "symbol": "SZ003029",
         "name": "吉大正元",
         "close": 21.88,
+        "previous_close": 20.49,
+        "change_1": 6.78,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz003029%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ003029",
@@ -4883,28 +5097,28 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 10,
-            "change": -1.5956,
-            "breadth": "4家涨停"
-          },
-          {
-            "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           },
           {
             "type": "概念",
+            "name": "数字货币",
+            "rank": 11,
+            "change": -1.5956,
+            "breadth": "4家涨停"
+          },
+          {
+            "type": "概念",
             "name": "商业航天",
-            "rank": 16,
+            "rank": 18,
             "change": -4.3534,
             "breadth": "6家涨停"
           }
@@ -4923,6 +5137,9 @@
         "symbol": "SZ000530",
         "name": "冰山冷热",
         "close": 12.91,
+        "previous_close": 14.34,
+        "change_1": -9.97,
+        "quote_time": "20261204161457",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000530%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000530",
@@ -4969,6 +5186,9 @@
         "symbol": "SZ002246",
         "name": "北化股份",
         "close": 24.59,
+        "previous_close": 24.74,
+        "change_1": -0.61,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002246%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002246",
@@ -5006,14 +5226,14 @@
           {
             "type": "行业",
             "name": "化学制品",
-            "rank": 8,
+            "rank": 7,
             "change": -5.6888,
             "breadth": "1家涨停"
           },
           {
             "type": "概念",
             "name": "商业航天",
-            "rank": 16,
+            "rank": 18,
             "change": -4.3534,
             "breadth": "6家涨停"
           }
@@ -5032,6 +5252,9 @@
         "symbol": "SZ000034",
         "name": "神州数码",
         "close": 28.71,
+        "previous_close": 28.33,
+        "change_1": 1.34,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000034%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000034",
@@ -5075,23 +5298,30 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "存储芯片",
-            "rank": 6,
+            "rank": 7,
             "change": -4.4177,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 7,
+            "rank": 8,
             "change": -3.9562,
             "breadth": "2家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "华为概念",
+            "rank": 10,
+            "change": -4.071,
+            "breadth": "14家涨停"
           },
           {
             "type": "概念",
@@ -5099,13 +5329,6 @@
             "rank": 13,
             "change": -4.1879,
             "breadth": "6家涨停"
-          },
-          {
-            "type": "概念",
-            "name": "华为概念",
-            "rank": 14,
-            "change": -4.071,
-            "breadth": "14家涨停"
           }
         ],
         "notices": [
@@ -5132,6 +5355,9 @@
         "symbol": "SZ000525",
         "name": "红太阳",
         "close": 5.24,
+        "previous_close": 5.7,
+        "change_1": -8.07,
+        "quote_time": "20261204161457",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000525%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000525",
@@ -5188,6 +5414,9 @@
         "symbol": "SZ002065",
         "name": "东华软件",
         "close": 7.35,
+        "previous_close": 7.38,
+        "change_1": -0.41,
+        "quote_time": "20261204161457",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002065%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002065",
@@ -5231,21 +5460,21 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 7,
+            "rank": 8,
             "change": -3.9562,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           }
@@ -5274,6 +5503,9 @@
         "symbol": "SZ002017",
         "name": "东信和平",
         "close": 13.89,
+        "previous_close": 13.01,
+        "change_1": 6.76,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002017%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002017",
@@ -5311,21 +5543,21 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 11,
+            "rank": 10,
             "change": -5.084,
             "breadth": null
           },
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "数字货币",
-            "rank": 10,
+            "rank": 11,
             "change": -1.5956,
             "breadth": "4家涨停"
           }
@@ -5338,6 +5570,9 @@
         "symbol": "SH603169",
         "name": "兰石重装",
         "close": 5.7,
+        "previous_close": 5.18,
+        "change_1": 10.04,
+        "quote_time": "20261204161455",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh603169%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH603169",
@@ -5376,6 +5611,9 @@
         "symbol": "SZ000678",
         "name": "襄阳轴承",
         "close": 16.69,
+        "previous_close": 18.54,
+        "change_1": -9.98,
+        "quote_time": "20261204161442",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000678%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000678",
@@ -5441,6 +5679,9 @@
         "symbol": "SH600715",
         "name": "文投控股",
         "close": 2.23,
+        "previous_close": 2.48,
+        "change_1": -10.08,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600715%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600715",
@@ -5497,6 +5738,9 @@
         "symbol": "SZ002069",
         "name": "獐子岛",
         "close": 3.9,
+        "previous_close": 3.74,
+        "change_1": 4.28,
+        "quote_time": "20261204161451",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002069%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002069",
@@ -5533,12 +5777,14 @@
         "symbol": "SZ000716",
         "name": "黑芝麻",
         "close": 6.09,
+        "previous_close": 6.77,
+        "change_1": -10.04,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000716%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000716",
           "同花顺个股热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal",
-          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.000716&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1",
-          "同花顺概念热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept"
+          "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.000716&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1"
         },
         "issues": [],
         "prior": 90,
@@ -5565,15 +5811,7 @@
             "change": -2.55
           }
         ],
-        "heat": [
-          {
-            "type": "概念",
-            "name": "粮食概念",
-            "rank": 18,
-            "change": -2.2493,
-            "breadth": "2家涨停"
-          }
-        ],
+        "heat": [],
         "notices": [
           {
             "time": "2026-12-02 18:37:13",
@@ -5598,6 +5836,9 @@
         "symbol": "SH600105",
         "name": "永鼎股份",
         "close": 22.28,
+        "previous_close": 24.23,
+        "change_1": -8.05,
+        "quote_time": "20261204161451",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600105%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600105",
@@ -5635,30 +5876,37 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 11,
+            "rank": 10,
             "change": -5.084,
             "breadth": null
           },
           {
             "type": "概念",
-            "name": "共封装光学(CPO)",
-            "rank": 4,
-            "change": -5.5206,
-            "breadth": "2家涨停"
-          },
-          {
-            "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
+            "name": "共封装光学(CPO)",
+            "rank": 5,
+            "change": -5.5206,
+            "breadth": "2家涨停"
+          },
+          {
+            "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -5685,6 +5933,9 @@
         "symbol": "SZ002148",
         "name": "北纬科技",
         "close": 8.99,
+        "previous_close": 9.99,
+        "change_1": -10.01,
+        "quote_time": "20261204161430",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002148%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002148",
@@ -5724,6 +5975,13 @@
             "rank": 13,
             "change": -4.1879,
             "breadth": "6家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "芯片概念",
+            "rank": 20,
+            "change": -4.4788,
+            "breadth": "12家涨停"
           }
         ],
         "notices": [
@@ -5740,6 +5998,9 @@
         "symbol": "SH600467",
         "name": "好当家",
         "close": 3.31,
+        "previous_close": 3.61,
+        "change_1": -8.31,
+        "quote_time": "20261204161455",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600467%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600467",
@@ -5789,6 +6050,9 @@
         "symbol": "SH600186",
         "name": "莲花控股",
         "close": 10.22,
+        "previous_close": 11.06,
+        "change_1": -7.59,
+        "quote_time": "20261204161445",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600186%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SH600186",
@@ -5825,14 +6089,14 @@
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 7,
+            "rank": 8,
             "change": -3.9562,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "东数西算(算力)",
-            "rank": 17,
+            "rank": 14,
             "change": -3.9214,
             "breadth": "7家涨停"
           }
@@ -5861,6 +6125,9 @@
         "symbol": "SZ000823",
         "name": "超声电子",
         "close": 20.07,
+        "previous_close": 21.77,
+        "change_1": -7.81,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000823%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000823",
@@ -5905,14 +6172,14 @@
           {
             "type": "概念",
             "name": "共封装光学(CPO)",
-            "rank": 4,
+            "rank": 5,
             "change": -5.5206,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "PCB概念",
-            "rank": 11,
+            "rank": 12,
             "change": -5.8381,
             "breadth": null
           }
@@ -5925,6 +6192,9 @@
         "symbol": "SZ002771",
         "name": "真视通",
         "close": 15.44,
+        "previous_close": 17.15,
+        "change_1": -9.97,
+        "quote_time": "20261204161500",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002771%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002771",
@@ -5961,21 +6231,21 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 5,
+            "rank": 4,
             "change": -2.5615,
             "breadth": "9家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 7,
+            "rank": 8,
             "change": -3.9562,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 14,
+            "rank": 10,
             "change": -4.071,
             "breadth": "14家涨停"
           }
@@ -5994,6 +6264,9 @@
         "symbol": "SZ000545",
         "name": "金浦钛业",
         "close": 2.2,
+        "previous_close": 2.0,
+        "change_1": 10.0,
+        "quote_time": "20261204161421",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000545%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000545",
@@ -6047,6 +6320,9 @@
         "symbol": "SZ002549",
         "name": "凯美特气",
         "close": 11.7,
+        "previous_close": 12.6,
+        "change_1": -7.14,
+        "quote_time": "20261204161448",
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002549%2Cday%2C2026-09-30%2C2026-12-04%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002549",
@@ -6080,14 +6356,14 @@
           {
             "type": "行业",
             "name": "化学制品",
-            "rank": 8,
+            "rank": 7,
             "change": -5.6888,
             "breadth": "1家涨停"
           },
           {
             "type": "概念",
             "name": "光刻机",
-            "rank": 9,
+            "rank": 6,
             "change": -3.4961,
             "breadth": "2家涨停"
           }
@@ -6372,54 +6648,55 @@
     "ranked": false,
     "strong": [],
     "strength_complete": false,
-    "summary": "行业指数覆盖 0/35，中证全指基准待核实。强势行业为待核实。启动观察为待核实。",
+    "summary": "行业指数覆盖 0/35，中证全指基准待核实。强势行业为待核实。启动观察为待核实。基准和全部行业的返回结果一致：中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布。",
     "starting": [],
     "active": {},
     "pending": {},
     "exits": {},
     "errors": {
-      "000985": "中证日线尚未齐至 2026-12-04",
-      "932077": "中证日线尚未齐至 2026-12-04",
-      "H30187": "中证日线尚未齐至 2026-12-04",
-      "931936": "中证日线尚未齐至 2026-12-04",
-      "931935": "中证日线尚未齐至 2026-12-04",
-      "931934": "中证日线尚未齐至 2026-12-04",
-      "931937": "中证日线尚未齐至 2026-12-04",
-      "932143": "中证日线尚未齐至 2026-12-04",
-      "931931": "中证日线尚未齐至 2026-12-04",
-      "931932": "中证日线尚未齐至 2026-12-04",
-      "H30166": "中证日线尚未齐至 2026-12-04",
-      "931933": "中证日线尚未齐至 2026-12-04",
-      "H30170": "中证日线尚未齐至 2026-12-04",
-      "H30171": "中证日线尚未齐至 2026-12-04",
-      "H30164": "中证日线尚未齐至 2026-12-04",
-      "H30196": "中证日线尚未齐至 2026-12-04",
-      "931938": "中证日线尚未齐至 2026-12-04",
-      "H30173": "中证日线尚未齐至 2026-12-04",
-      "H30175": "中证日线尚未齐至 2026-12-04",
-      "H30177": "中证日线尚未齐至 2026-12-04",
-      "930910": "中证日线尚未齐至 2026-12-04",
-      "931939": "中证日线尚未齐至 2026-12-04",
-      "931940": "中证日线尚未齐至 2026-12-04",
-      "H30179": "中证日线尚未齐至 2026-12-04",
-      "399986": "中证日线尚未齐至 2026-12-04",
-      "931941": "中证日线尚未齐至 2026-12-04",
-      "H30211": "中证日线尚未齐至 2026-12-04",
-      "H30186": "中证日线尚未齐至 2026-12-04",
-      "H30182": "中证日线尚未齐至 2026-12-04",
-      "H30183": "中证日线尚未齐至 2026-12-04",
-      "H30184": "中证日线尚未齐至 2026-12-04",
-      "932144": "中证日线尚未齐至 2026-12-04",
-      "932145": "中证日线尚未齐至 2026-12-04",
-      "H30174": "中证日线尚未齐至 2026-12-04",
-      "932086": "中证日线尚未齐至 2026-12-04",
-      "931775": "中证日线尚未齐至 2026-12-04"
+      "000985": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "932077": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30187": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931936": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931935": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931934": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931937": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "932143": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931931": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931932": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30166": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931933": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30170": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30171": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30164": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30196": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931938": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30173": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30175": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30177": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "930910": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931939": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931940": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30179": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "399986": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931941": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30211": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30186": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30182": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30183": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30184": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "932144": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "932145": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "H30174": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "932086": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布",
+      "931775": "中证日线最新为 2026-12-03，2026-12-04 收盘数据待发布"
     },
     "missing": {},
     "complete": false,
     "index_source": "https://www.csindex.com.cn/csindex-home/exportExcel/downloadindex-perf?language=CH",
     "constituents_source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/{}cons.xls",
-    "stock_source": "https://q.stock.sohu.com/hisHq?"
+    "stock_source": "https://q.stock.sohu.com/hisHq?",
+    "checked_at": "2026-12-04T16:23:14+08:00"
   },
   "screening_incomplete": true,
   "comparison_review": []

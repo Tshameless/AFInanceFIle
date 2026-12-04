@@ -109,7 +109,7 @@ class DailyPlanTests(unittest.TestCase):
 
     def test_universe_price_cap_etf_exemption_and_evidence(self):
         quotes = {c: {"return_20": 1, "close": 31, "ma5": 29, "ma10": 28, "ma20": 27, "confirmed": True,
-                      "volume_lots": [100, 70, 110], "amount_floor": 0, "stop": 25} for c in swing.NAMES}
+                      "volume_lots": [100, 70, 110], "amount_floor": 0, "stop": 29} for c in swing.NAMES}
         quotes["516020"]["return_20"] = 8
         quotes["002407"] = {**quotes["510300"], "close": 30}
         market = {"quotes": quotes, "hot_review": {"rows": [
@@ -121,10 +121,10 @@ class DailyPlanTests(unittest.TestCase):
         self.assertEqual(swing.review_item(items[0], market)["status"], "证据不足")
         self.assertEqual([i["code"] for i in swing.plan_items(market) if "code" in i], ["510300", "002407"])
         entry = next(i for i in items if i.get("code") == "002407")
-        self.assertEqual((entry["stop"], entry["cap"]), (25, 30))
-        self.assertIn("高于 25 元且不超过 30 元", entry["check"])
-        self.assertIn("计划价差 5 元", entry["sizing"])
-        self.assertIn("收盘 ≤ 25 元", entry["exit"])
+        self.assertEqual((entry["stop"], entry["cap"]), (29, 30))
+        self.assertIn("高于 29 元且不超过 30 元", entry["check"])
+        self.assertIn("计划价差 1 元", entry["sizing"])
+        self.assertIn("收盘 ≤ 29 元", entry["exit"])
         self.assertIn("MA10 减半", entry["exit"])
         q = quotes["002407"]
         q.update(open=31, low=30.5, high=32)
@@ -155,15 +155,26 @@ class DailyPlanTests(unittest.TestCase):
         record = {"name": "多氟多", "code": "002407", "capacity_sector": "516020", "capacity_reason": "氟化工",
                   "rank": None, "close": 29.99}
         market = {"quotes": quotes, "hot_review": {"rows": [], "capacity_rows": [record], "pending": []}}
-        entry, = [i for i in swing.plan_items(market) if i.get("code")]
-        study, = swing.plan_items(market, comparisons=True)
-        self.assertEqual((entry["cap"], study["cap"], entry["stop"], study["stop"]), (29.99, 30, 25, 25))
-        self.assertTrue(entry["wide_stop"])
-        self.assertIn("5.200 亿元", entry["expectation"])
+        self.assertFalse(any(i.get("code") for i in swing.plan_items(market)))
+        watch, study = swing.plan_items(market, comparisons=True)
+        self.assertEqual((watch["variant"], watch["planned_quantity"], study["variant"]), ("wide_stop", 0, "premium"))
+        self.assertEqual((watch["cap"], study["cap"], watch["stop"], study["stop"]), (29.99, 30, 25, 25))
+        self.assertIn("5.200 亿元", watch["expectation"])
+        self.assertIn("开仓数量为零", swing.review_item(watch, {"quotes": {}})["actual"])
         self.assertIn("仅进入上浮组", swing.review_item(study, {"quotes": {"002407":
                       {"open": 30, "low": 30, "high": 31, "close": 30.1}}})["actual"])
         quotes["516020"]["return_20"] = 1
         self.assertFalse(swing.plan_items(market, comparisons=True))
+
+    def test_eight_percent_boundary_uses_exact_distance(self):
+        q = dict(close=20, stop=18.40, return_20=1, ma5=19.9, ma10=19.8, ma20=19.7,
+                 volume_lots=[100, 80, 110], confirmed=True)
+        market = {"quotes": {"510300": q}, "hot_review": {"rows": [], "pending": []}}
+        self.assertEqual([i["risk_pct"] for i in swing.plan_items(market) if i.get("code")], [8])
+        q["stop"] = 18.399
+        self.assertEqual([i["id"] for i in swing.plan_items(market)], ["sectors", "entry"])
+        watch, = swing.plan_items(market, comparisons=True)
+        self.assertEqual((watch["variant"], watch["risk_pct"]), ("wide_stop", 8.005))
 
     def test_reclaim_and_etf_require_a_fresh_pullback(self):
         d = Decimal

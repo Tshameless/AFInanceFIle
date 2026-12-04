@@ -1,4 +1,6 @@
 from datetime import date, timedelta
+from io import BytesIO
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,6 +12,29 @@ import sync_limit_up as app
 
 
 class IndustryPoolTests(unittest.TestCase):
+    def test_index_export_distinguishes_late_close_gap_and_empty_series(self):
+        from openpyxl import Workbook
+        book = Workbook()
+        header = [""] * 15
+        header[9], header[13] = "Close", "成交额（亿元）"
+        book.active.append(header)
+        codes = list(pool.INDUSTRIES)[:3]
+        dates = [str(date(2026, 11, 1) + timedelta(days=i)) for i in range(21)]
+        for i, day in enumerate(dates):
+            for c in [pool.BENCH, *codes[:2]]:
+                if (c == codes[0] and i == 20) or (c == codes[1] and i == 3):
+                    continue
+                row = [None] * 15
+                row[0], row[1], row[9], row[13], row[14] = day.replace("-", ""), c, 10, 1, 2
+                book.active.append(row)
+        export = BytesIO()
+        book.save(export)
+        quotes, errors = pool.index_quotes(dates, lambda *_: export.getvalue())
+        self.assertIn(pool.BENCH, quotes)
+        self.assertIn(dates[-2], errors[codes[0]])
+        self.assertIn("缺日", errors[codes[1]])
+        self.assertIn("未返回", errors[codes[2]])
+
     def test_seventh_and_fourth_boundaries_and_separate_starting_list(self):
         sectors = {str(i): dict(r20=40-i, r5=0, close=11, ma20=10) for i in range(1, 36)}
         for i in range(7, 12):
@@ -77,7 +102,7 @@ class IndustryPoolTests(unittest.TestCase):
         self.assertFalse(result["ranked"] or result["complete"])
 
     def test_dynamic_capacity_and_hot_rank_produce_one_entry_without_etf(self):
-        q = dict(close=20, ma5=18, ma10=17, ma20=16, stop=17, confirmed=True,
+        q = dict(close=20, ma5=18, ma10=17, ma20=16, stop=19, confirmed=True,
                  volume_lots=[10, 8, 12], amount_floor=5e8)
         record = dict(code="600001", name="样本", rank=3, close=20, capacity_sector="H30164",
                       capacity_name="乘用车及零部件", capacity_reason="成交额中位数行业第一")
@@ -110,3 +135,32 @@ class IndustryPoolTests(unittest.TestCase):
             self.assertEqual(read["items"][0]["cap"], 10)
             self.assertIn("通信设备容量观察池", read["items"][0]["expectation"])
             self.assertEqual(path.read_bytes(), first)
+
+    def test_supplement_replaces_no_entry_only_with_formal_signal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "2026-12-04.json"
+            watch = dict(id="wide_stop_600001", code="600001")
+            base = dict(source="盘后", target_date="2026-12-07", industry_pending=True,
+                        items=[dict(id="entry", complete=False)], comparisons=[watch])
+            app.archive_once(path, base)
+            extra = dict(captured="2026-12-04T18:30:00+08:00", summary="补核", target_date=base["target_date"],
+                         items=[dict(id="industry_strength")], comparisons=[watch])
+            supplement = path.parent / "行业补充" / path.name
+            app.archive_once(supplement, extra)
+            read = app.read_plan(path)
+            self.assertFalse(read["industry_pending"])
+            self.assertIn("entry", [i["id"] for i in read["items"]])
+            extra["items"].append(dict(id="entry_600002", code="600002"))
+            supplement.write_text(json.dumps(extra), encoding="utf-8")
+            read = app.read_plan(path)
+            self.assertEqual([i["id"] for i in read["items"]], ["industry_strength", "entry_600002"])
+            self.assertEqual(read["comparisons"], [watch])
+
+    def test_known_incomparable_capacity_stock_does_not_block_others(self):
+        records = [dict(code=c, capacity_sector="930910") for c in ("600001", "600002")]
+        market = dict(industry_pool=dict(complete=True, active={r["code"]: {} for r in records}),
+                      hot_review=dict(rows=[], capacity_rows=records), quotes={"600001": {}},
+                      missing={"600002": "窗口内有除权等附注，待核对可比价格"})
+        self.assertTrue(app.capacity_ready(market))
+        market["missing"]["600002"] = "连接超时"
+        self.assertFalse(app.capacity_ready(market))

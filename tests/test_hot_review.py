@@ -5,6 +5,28 @@ import hot_review as hot
 
 
 class HotReviewTests(unittest.TestCase):
+    def test_close_change_without_comparable_trend(self):
+        day = date(2026, 12, 4)
+        quote = [""] * 33
+        quote[2:5] = ["603030", "3.13", "3.48"]
+        quote[30], quote[32] = "20261204150000", "-10.06"
+        checked = hot.session_change(day, quote, "603030", 3.13)
+        self.assertEqual(checked["change_1"], -10.06)
+        row = dict(code="603030", name="全筑股份", rank=5, close=3.13, focus=True, heat=[], tags=[],
+                   analysis="", issues=[], sources={}, **checked)
+        report = dict(date=str(day), rows=[row], excluded=[], pending=[], previous="2026-12-03",
+                      rank_time="", captured="", warnings=[])
+        md = hot.markdown(report, {"quotes": {}, "missing": {"603030": "交易日期未对齐"}})
+        self.assertIn("| -10.06% |", md)
+        self.assertIn("行情参考前收 3.48 元", md)
+        self.assertIn("交易日期未对齐", md)
+        for field, value in ((30, "20261203150000"), (30, "20261204145959"), (4, ""), (4, "0"),
+                             (32, "10.06"), (3, "3.14"), (2, "603031")):
+            with self.subTest(field=field, value=value):
+                changed = list(quote)
+                changed[field] = value
+                self.assertEqual(hot.session_change(day, changed, "603030", 3.13), {})
+
     def test_matching_snapshots_and_outside_lower_bound(self):
         ranks = [(i, f"SZ{i:06}") for i in range(1, 101)]
         snapshot = {"top": ranks, "captured": "2026-12-04T15:32:30+08:00"}

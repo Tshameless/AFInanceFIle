@@ -281,17 +281,20 @@ def read_plan(path):
     for group in ("items", "comparisons"):
         # 首版已发布的个股、ETF 和各自价位保留原样。
         if group == "items":
-            plan[group] = [i for i in plan[group] if i["id"] not in ("industry_strength", "entry")]
+            replaced = {i["id"] for i in extra[group]} & {"industry_strength", "entry"}
+            plan[group] = [i for i in plan[group] if i["id"] not in replaced]
         seen = {i["id"]: i for i in plan[group]}
         for item in extra[group]:
             prior = seen.get(item["id"])
             if prior is None:
-                if item["id"] != "entry" or not any(x.get("code") for x in plan[group]):
-                    plan[group].append(item)
+                plan[group].append(item)
             elif item.get("capacity_basis") and not prior.get("capacity_basis"):
                 prior["capacity_basis"] = item["capacity_basis"]
                 prior["expectation"] += " 当晚补核：" + item["capacity_basis"]
+    if any(i.get("code") for i in plan["items"]):
+        plan["items"] = [i for i in plan["items"] if i["id"] != "entry"]
     plan["industry_supplement"] = extra["captured"]
+    plan["industry_pending"] = False
     return plan
 
 
@@ -342,6 +345,7 @@ def hot_market(written, directory, stocks):
         rotation = partial.get("industry_pool", {})
         if not rotation.get("complete"):
             rotation = industry_pool.collect(dates, previous_pool, stocks)
+            rotation["checked_at"] = datetime.now(CHINA).isoformat(timespec="seconds")
         report = hot_review.collect(written, rank_snapshot["top"], rank_snapshot["rank_time"],
                                     fetch_json, daily_fetch, previous, stocks, datetime.now(CHINA).isoformat(timespec="seconds"),
                                     prior_ranks, rotation["active"])
@@ -364,7 +368,7 @@ def hot_market(written, directory, stocks):
         market["hot_review"] = report
         market["industry_pool"] = rotation
         # 这些窗口有确定的排除原因，重复请求无法补回停牌日或消除除权附注。
-        retry_quotes = any(why not in ("窗口内有除权等附注，待核对可比价格", "与宽基的 21 个交易日期未对齐")
+        retry_quotes = any(why not in swing_plan.INCOMPARABLE_WINDOWS
                            for why in market["missing"].values())
         market["screening_incomplete"] = bool(
             report["rank_count"] != 100 or retry_quotes or not rotation["complete"] or report["pending"]
@@ -418,14 +422,16 @@ def save_daily_plan(snapshot, root=BASE_DIR):
                          hot_review.markdown(market["hot_review"], market, read_plan(path)))
         return
     covered = len(market["quotes"])
+    industry_pending = rotation is not None and not capacity_ready(market)
+    extra_count = sum(not (r.get("excluded") or r.get("pending")) for r in market["hot_review"].get("capacity_rows", []))
+    capacity_text = "容量池待补核" if industry_pending and not extra_count else f"容量池补入 {extra_count} 只"
     plan = {"strategy": "swing_v1", "target_date": next_trading_day(written).isoformat(),
             "source": f"{written} 盘后腾讯未复权日线。"
                       + ("容量池行业以中证全指为基准，ETF 以沪深300ETF 为基准。" if rotation else "ETF 以沪深300ETF 为基准。")
-                      + f"人气池 {len(market['hot_review']['rows'])} 只，容量池补入 "
-                      f"{sum(not (r.get('excluded') or r.get('pending')) for r in market['hot_review'].get('capacity_rows', []))} 只，"
+                      + f"人气池 {len(market['hot_review']['rows'])} 只，{capacity_text}，"
                       f"日线覆盖 {covered}/{covered + len(market['missing'])}。"
                       + ("选股范围待补齐，本次预案仅覆盖已核实标的。" if market.get("screening_incomplete") else ""),
-            "industry_pending": rotation is not None and not capacity_ready(market),
+            "industry_pending": industry_pending,
             "heat_report": True, "market": snapshot["swing_market"], "items": items,
             "comparisons": swing_plan.plan_items(market, comparisons=True)}
     archive_once(path, plan)
@@ -437,7 +443,8 @@ def capacity_ready(market):
         return False
     report = market["hot_review"]
     rows = {r["code"]: r for r in report["rows"] + report.get("capacity_rows", [])}
-    return all(c in rows and rows[c].get("capacity_sector") and c in market["quotes"]
+    return all(c in rows and rows[c].get("capacity_sector")
+               and (c in market["quotes"] or market["missing"].get(c) in swing_plan.INCOMPARABLE_WINDOWS)
                for c in pool["active"])
 
 

@@ -75,6 +75,24 @@ def comparable_ranks(snapshot, day):
     return None
 
 
+def session_change(day, quote, code, close):
+    """用当日收盘盘口独立核实涨跌，复牌日使用行情源给出的参考前收。"""
+    try:
+        stamp = str(quote[30])
+        if not re.fullmatch(r"\d{14}", stamp):
+            return {}
+        timestamp = datetime.strptime(stamp, "%Y%m%d%H%M%S")
+        last, previous, reported = map(float, (quote[3], quote[4], quote[32]))
+        if (quote[2] == code and timestamp.date() == day and timestamp.hour >= 15
+                and last == close and last > 0 and previous > 0
+                and all(math.isfinite(v) for v in (last, previous, reported))
+                and abs((last / previous - 1) * 100 - reported) <= .005001):
+            return {"previous_close": previous, "change_1": reported, "quote_time": stamp}
+    except (TypeError, ValueError, IndexError, KeyError):
+        pass
+    return {}
+
+
 def rank_change(rank, symbol, previous, prior_ranks, fetch):
     if prior_ranks is not None and symbol in prior_ranks:
         prior = prior_ranks[symbol]
@@ -123,12 +141,15 @@ def collect(day, top, stamp, fetch, daily_fetch, previous, limit_stocks, capture
         if not symbol.startswith(("SH60", "SZ00")):
             return {**row, "excluded": "非沪深主板"}
         try:
-            name, close, exclusion = extract_stock(day, daily_fetch(bars_url(day, code)), symbol)
+            data = daily_fetch(bars_url(day, code))
+            name, close, exclusion = extract_stock(day, data, symbol)
         except ERRORS as error:
             return {**row, "pending": str(error)}
         row.update(name=name, close=close)
         if exclusion:
             return {**row, "excluded": exclusion}
+        quote = data["data"][symbol.lower()]["qt"][symbol.lower()]
+        row.update(session_change(day, quote, code, close))
         row["sources"] = {"腾讯日线": bars_url(day, code),
                           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=" + symbol}
         issues = row["issues"] = []
@@ -210,16 +231,22 @@ def markdown(report, market, saved_plan=None):
     rows = report["rows"]
     extras = report.get("capacity_rows", [])
     eligible_extras = [r for r in extras if not (r.get("excluded") or r.get("pending"))]
+    pool = market.get("industry_pool")
+    capacity = f"容量池另入围 {len(eligible_extras)} 只。"
+    if pool and not pool["complete"]:
+        capacity = (f"容量池已核实另入围 {len(eligible_extras)} 只，其余资格待补核。"
+                    if eligible_extras else "容量池待补核。")
     lines = [f"# {report['date']} 收盘人气榜复盘", "",
              f"前百名单采集于 {report.get('rank_captured', report['captured'])}。人气源更新时间抽查为 "
              f"{report['rank_time']}，逐股核对起始于 {report['captured']}（北京时间）。",
              f"全市场前百取得 {report.get('rank_count', 100)} 个名次，符合条件 {len(rows)} 只，剔除 {len(report['excluded'])} 只，"
-             f"资格待核 {len(report['pending'])} 只。容量池另入围 {len(eligible_extras)} 只。排名较 {report['previous'] or '上一交易日'}"
+             f"资格待核 {len(report['pending'])} 只。{capacity}排名较 {report['previous'] or '上一交易日'} "
              f"上升至少 {SURGE} 位的有 {sum(bool(r.get('focus')) for r in rows)} 只。", "",
              *report["warnings"]]
-    pool = market.get("industry_pool")
     if pool:
         lines.extend(["## 全市场行业与容量观察池", pool["summary"]])
+        if pool.get("checked_at"):
+            lines.append(f"中证数据核对时间为 {pool['checked_at']}（北京时间）。")
         if pool["ranked"]:
             table = ["| 行业 | 20 日超额 / 排名 | 5 日超额 / 排名 | 站上 MA20 / 有效 / 全部成分 |",
                      "|---|---:|---:|---:|"]
@@ -248,10 +275,14 @@ def markdown(report, market, saved_plan=None):
                    "|---|---:|---:|---:|---|"]
         for r in focus:
             q = market["quotes"].get(r["code"])
-            change = f"{q['change_1']:+.2f}%" if q else "待核实"
+            pct = r.get("change_1", q.get("change_1") if q else None)
+            change = f"{pct:+.2f}%" if pct is not None else "待核实"
             heat = "、".join(f"{b['name']}（第 {b['rank']}）" for b in r["heat"][:3]) or "暂无同名匹配"
             summary.append(f"| {r['name']} | {r.get('prior', '百名外')} → {r['rank']}（{r.get('rank_basis', '历史日榜')}） | {r['close']:.2f} | {change} | {heat} |")
         lines.append("\n".join(summary))
+    for r in rows + eligible_extras:
+        if r["code"] in market["missing"]:
+            lines.append(f"{r['name']}的 21 日趋势待核，原因是{market['missing'][r['code']]}。")
     for r in rows + eligible_extras:
         code = r["code"]
         climb = f"{r['prior']} → {r['rank']}（{r['climb']:+d} 位）" if "prior" in r else f"当日第 {r['rank']}，前值待核"
@@ -299,6 +330,8 @@ def markdown(report, market, saved_plan=None):
                     lines.append(f"排名跃升当天个股上涨；同时关注的{leader['name']}当日涨跌 "
                                  f"{leader['change']}%，可据此核对板块方向与个股是否一致。")
         else:
+            if "change_1" in r:
+                lines.append(f"当日涨跌 {r['change_1']:+.2f}%，行情参考前收 {r['previous_close']:.2f} 元。")
             lines.append("历史走势待核实：" + market["missing"].get(code, "日线缺失") + "。")
         lines.extend(r["issues"])
         lines.append(" · ".join(f"[{label}]({url})" for label, url in r["sources"].items()))
@@ -312,7 +345,13 @@ def markdown(report, market, saved_plan=None):
             items = (saved_plan.get("comparisons" if study else "items", []) if saved_plan is not None
                      else plan_items(market, comparisons=study))
             entries = [i for i in items if i.get("code") and "risk_pct" in i]
-            qualifier = "（范围待补齐）" if saved_plan is None and market.get("screening_incomplete") else ""
+            qualifier = "（范围待补齐）" if market.get("screening_incomplete") else ""
+            observed = [i for i in entries if i.get("variant") == "wide_stop"]
+            if observed:
+                lines.append("## 次日仅观察（止损距离超过 8%）")
+                lines.extend(f"- {i['title']}，确认收盘 {i['cap']:g} 元，回踩低点 {i['stop']:g} 元，"
+                             f"止损距离 {i['risk_pct']:.2f}%，计划开仓数量为零。" for i in observed)
+            entries = [i for i in entries if i.get("variant") != "wide_stop"]
             lines.append("## " + title + qualifier)
             for wide in (False, True):
                 group = [i for i in entries if i["wide_stop"] == wide]
@@ -321,7 +360,7 @@ def markdown(report, market, saved_plan=None):
                 lines.extend(f"- {i['title']}，上限 {i['cap']:g}，失效价 {i['stop']:g}，"
                              f"止损距离 {i['risk_pct']:.2f}%。" for i in group)
             if not entries:
-                lines.append("已核实范围内暂无信号。")
+                lines.append("已核实范围内暂无可执行的新开仓条目。" if not study else "已核实范围内暂无研究对照。")
         if market.get("comparison_review"):
-            lines.extend(["## 上一交易日研究对照回顾", *[f"- {i['title']}。{i['actual']}" for i in market["comparison_review"]]])
+            lines.extend(["## 上一交易日观察与研究对照回顾", *[f"- {i['title']}。{i['actual']}" for i in market["comparison_review"]]])
     return "\n\n".join(line for line in lines if line) + "\n"

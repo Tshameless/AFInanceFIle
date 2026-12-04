@@ -33,6 +33,18 @@ test('波段原案与回顾分别展示当时的证据，目标市场数据缺�
  assert.match(run(ctx,"planSection('2026-12-02',plan,true)"),/待收盘核对/);
 });
 
+test('宽止损仅观察与限价研究对照分别显示',()=>{
+ const planLogic=template.slice(template.indexOf('function planSection('),template.indexOf('function renderPlans('));
+ const plan={strategy:'swing_v1',target_date:'2026-12-07',items:[],comparisons:[
+  {id:'wide_stop_600371',variant:'wide_stop',title:'万向德农，回踩确认，仅观察',check:'本次计划开仓数量为零。'},
+  {id:'premium_600371',variant:'premium',title:'万向德农，收盘价加 1%',check:'仅记录对照窗口。'}]};
+ const ctx=vm.createContext({DATA:{days:{}},plan,esc:String});
+ vm.runInContext(planLogic,ctx);
+ const html=run(ctx,"planSection('2026-12-04',plan,false)");
+ assert.match(html,/<h4>仅观察 · 止损距离超过 8%<\/h4>.*?开仓数量为零.*?<h4>研究对照<\/h4>.*?仅对照/s);
+ assert.doesNotMatch(html,/买入条件|买入数量/);
+});
+
 test('仅使用截至所选日的记录，同股不同轮行情分开',()=>{
  const ctx=context([
   ['2026-10-19',[stock('A',1)]],['2026-10-20',[stock('A',2)]],

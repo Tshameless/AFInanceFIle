@@ -1,5 +1,6 @@
 """中证全指行业强度、成分广度及五个交易日的容量股观察池。"""
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from io import BytesIO
 import json
 import math
@@ -79,8 +80,14 @@ def index_quotes(dates, read):
     for c, rows in groups.items():
         rows.sort(key=lambda r: str(r[0]))
         try:
-            if [str(r[0]) for r in rows] != compact:
-                raise ValueError("中证日线尚未齐至 " + dates[-1])
+            sessions = [str(r[0]) for r in rows]
+            if not sessions:
+                raise ValueError("中证行情导出未返回该指数的数据")
+            if sessions[-1] < compact[-1]:
+                latest = datetime.strptime(sessions[-1], "%Y%m%d").date()
+                raise ValueError(f"中证日线最新为 {latest}，{dates[-1]} 收盘数据待发布")
+            if sessions != compact:
+                raise ValueError("中证日线窗口有缺日、重复或额外日期，无法按相同交易日排名")
             last = rows[-1]
             quotes[c] = {**prices(r[9] for r in rows), "members": int(last[14]),
                          "amount_yi": float(last[13]) if last[13] is not None else None}
@@ -290,6 +297,8 @@ def collect(dates, previous, limits, read=download):
     starting_label = "、".join(INDUSTRIES[c] for c in starting) or ("暂无" if ranked else "待核实")
     summary = (f"行业指数覆盖 {len(sectors)}/{len(INDUSTRIES)}，中证全指基准{'已核实' if benchmark else '待核实'}。"
                f"强势行业为{strong_label}。启动观察为{starting_label}。")
+    if len(errors) == len(INDUSTRIES) + 1 and len(set(errors.values())) == 1:
+        summary += f"基准和全部行业的返回结果一致：{errors[BENCH]}。"
     return dict(date=dates[-1], benchmark=benchmark, sectors=sectors, ranked=ranked, strong=strong,
                 strength_complete=strength_complete, summary=summary,
                 starting=starting, active=active, pending=pending, exits=exits, errors=errors,

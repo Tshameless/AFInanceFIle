@@ -362,11 +362,14 @@ function planSection(written,plan,asReview){
       if(facts.length) fields.push(['收盘涨停池',facts.join('；')]);
       if(outcome) fields.push(['实际表现',outcome.actual],['预案的问题',outcome.problem],['下次怎么改',outcome.next_time]);
     }
-    const status=asReview ? (plan.closed ? outcome?.status||'待分析' : '待收盘核对') : comparison?'仅对照':'次日验证';
+    const status=asReview ? (plan.closed ? outcome?.status||'待分析' : '待收盘核对') : item.variant==='wide_stop'?'仅观察':comparison?'仅对照':'次日验证';
     return `<details class="plan-item"><summary>${esc(item.title)}<span>${esc(status)}</span></summary><dl>${fields.map(([label,text])=>`<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`).join('')}</dl></details>`;
   };
   let rows=plan.items.map(item=>renderItem(item)).join('');
-  if(plan.comparisons?.length) rows+='<h4>研究对照</h4>'+plan.comparisons.map(item=>renderItem(item,true)).join('');
+  const observations=(plan.comparisons||[]).filter(item=>item.variant==='wide_stop');
+  const studies=(plan.comparisons||[]).filter(item=>item.variant!=='wide_stop');
+  if(observations.length) rows+='<h4>仅观察 · 止损距离超过 8%</h4>'+observations.map(item=>renderItem(item,true)).join('');
+  if(studies.length) rows+='<h4>研究对照</h4>'+studies.map(item=>renderItem(item,true)).join('');
   const heading=asReview ? `收盘回顾 · ${written} 的预案` : `次日预案 · ${target}`;
   let note=asReview && plan.closed && !swing
     ? `收盘证据取自 ${target} 涨停池。盘中承接与未涨停股票的涨跌须结合分时核对。 ${safeLink(snapshot.pool_source,'涨停池来源')}`

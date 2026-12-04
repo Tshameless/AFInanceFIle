@@ -10,6 +10,8 @@ from urllib.parse import urlencode
 BENCHMARK = "510300", "沪深300ETF"
 SECTORS = {"512720": "计算机ETF", "512480": "半导体ETF", "516020": "化工ETF", "159928": "主要消费ETF"}
 NAMES = {BENCHMARK[0]: BENCHMARK[1], **SECTORS}
+# 同一份未复权日线重试仍不可比较，这两类记录只展示可独立核实的收盘行情。
+INCOMPARABLE_WINDOWS = {"窗口内有除权等附注，待核对可比价格", "与宽基的 21 个交易日期未对齐"}
 
 
 def is_st(name):
@@ -113,7 +115,9 @@ def collect_market(day, fetch, extra_codes=(), fund_market=None):
     for code, data, error in results:
         if not data:
             missing[code] = error
-        elif not reference or data[1] != reference:
+        elif not reference:
+            missing[code] = "宽基的交易日期窗口待补核"
+        elif data[1] != reference:
             missing[code] = "与宽基的 21 个交易日期未对齐"
         else:
             symbol = ("sh" if code.startswith(("5", "6")) else "sz") + code
@@ -186,6 +190,16 @@ def entry_item(code, q, sector, stock=None, variant="baseline"):
         shape += f"基准上限 {q['close']:g} 元。"
     if "change_1" in q:
         shape += f"确认日涨跌 {q['change_1']:+.2f}%，相对 MA10 乖离 {q['ma10_deviation']:+.2f}%。"
+    if variant == "baseline" and distance > 8:
+        return {
+            "id": "wide_stop_" + code, "code": code, "variant": "wide_stop",
+            **({"capacity_basis": capacity_basis} if capacity_basis else {}),
+            "title": f"{stock['name'] if stock else NAMES[code]}（{code}）回踩确认，仅观察",
+            "cap": cap, "stop": stop, "signal_close": q["close"], "risk_pct": float(distance), "wide_stop": True,
+            "planned_quantity": 0,
+            "expectation": origin + shape + f"确认收盘 {cap:g} 元，回踩低点 {stop:g} 元，止损距离 {distance:.2f}%，超过 8% 上限。",
+            "check": "下一交易日记录形态表现。本次计划开仓数量为零，后续按新的收盘信号重新筛选。",
+        }
     watch = variant != "baseline"
     return {
         "id": ("entry" if not watch else variant) + "_" + code, "code": code,
@@ -240,16 +254,20 @@ def plan_items(market, comparisons=False):
             continue
         if code in stocks and (q["close"] > 30 or q["close"] != stocks[code]["close"]):
             continue
+        stock = stocks.get(code)
+        if q["confirmed"]:
+            baseline = entry_item(code, q, sector, stock)
+            if baseline["wide_stop"]:
+                studies.append(baseline)
+            else:
+                items.append(baseline)
         if comparisons:
-            stock = stocks.get(code)
             if stock and q["confirmed"]:
                 studies.append(entry_item(code, q, sector, stock, "premium"))
             elif stock and q.get("reclaimed"):
                 studies.append(entry_item(code, q, sector, stock, "reclaim"))
             elif not stock and q.get("etf_pullback"):
                 studies.append(entry_item(code, q, sector, variant="etf_retest"))
-        elif q["confirmed"]:
-            items.append(entry_item(code, q, sector, stocks.get(code)))
     if comparisons:
         return studies
     if not any(i.get("code") for i in items):
@@ -258,7 +276,7 @@ def plan_items(market, comparisons=False):
                     and all(c in quotes for c in universe) and not market.get("screening_incomplete"))
         items.append({
             "id": "entry", "title": "次日新开仓观察", "complete": complete,
-            "expectation": "观察范围内没有符合全部条件的候选。" if complete else "覆盖不全，已核实范围内没有确认候选。",
+            "expectation": "观察范围内没有符合全部开仓条件的候选。" if complete else "选股范围待补核，已核实范围内没有符合全部开仓条件的候选。",
             "check": "本原案没有可执行的开仓条目。下一收盘重新筛选。",
         })
     return items
@@ -301,6 +319,13 @@ def review_item(item, market):
     elif key == "entry":
         status = "未触发" if item["complete"] else "证据不足"
         actual, action = item["expectation"], "到期后按下一份原案跟踪。"
+    elif item.get("variant") == "wide_stop":
+        q = quotes.get(item["code"])
+        status = "未触发"
+        actual = "事前止损距离超过 8%，本次计划开仓数量为零。"
+        if q:
+            actual += f"目标日最低 {q['low']:g}、最高 {q['high']:g}、收盘 {q['close']:g} 元。"
+        action = "按下一次独立收盘信号复核风险距离。"
     else:
         q = quotes.get(item["code"])
         if not q:
