@@ -238,6 +238,7 @@ main {
 }
 
 .calendar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -253,20 +254,100 @@ main {
   padding: 0 7px;
 }
 
-.calendar select,.calendar button {
+.calendar > button {
   height: 35px;
   border: 0;
 }
 
-.calendar select {
+#date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 126px;
   font-weight: 650;
   padding: 0 6px;
 }
 
-.calendar button {
+.calendar-icon {
+  width: 15px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+  color: var(--green);
+}
+
+.calendar-icon::before {
+  content: "";
+  position: absolute;
+  inset: -3px 2px auto;
+  height: 4px;
+  border-inline: 2px solid currentColor;
+}
+
+.calendar-icon::after {
+  content: "";
+  position: absolute;
+  inset: 3px 0 auto;
+  border-top: 1px solid currentColor;
+}
+
+.calendar .calendar-arrow {
   font: 23px/1 sans-serif;
   width: 33px;
   padding: 0;
+  border: 0;
+}
+
+.date-panel {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% + 6px) 0 auto;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 6px 20px #172b2724;
+}
+
+.date-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.date-month select {
+  padding: 3px 5px;
+  font-weight: 600;
+}
+
+.date-week,.date-grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  text-align: center;
+}
+
+.date-week {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.date-grid button {
+  height: 32px;
+  padding: 0;
+  border: 0;
+}
+
+.date-grid button[aria-pressed=true] {
+  background: var(--green);
+  color: white;
+}
+
+.date-grid button[aria-pressed=true]:hover {
+  background: var(--green);
 }
 
 .notice {
@@ -1015,7 +1096,7 @@ code {
   .day-head h1 {
     font-size: 27px;
   }
-  .calendar select,.calendar button {
+  .calendar > button {
     height: 30px;
   }
   .dashboard {
@@ -1294,7 +1375,21 @@ html {
 <main id="workspace" tabindex="-1">
   <div class="day-head">
     <div><h1 id="page-title">市场概览</h1><div id="metadata" class="meta"></div></div>
-    <div class="calendar"><span class="calendar-label">交易日</span><button id="previous" aria-label="上一个已保存交易日">‹</button><select id="date" aria-label="已保存交易日"></select><button id="next" aria-label="下一个已保存交易日">›</button></div>
+    <div class="calendar">
+      <span class="calendar-label">交易日</span>
+      <button id="previous" class="calendar-arrow" aria-label="上一个已保存交易日">‹</button>
+      <button id="date" type="button" aria-expanded="false" aria-controls="date-panel"><span id="date-label">暂无数据</span><span class="calendar-icon" aria-hidden="true"></span></button>
+      <div id="date-panel" class="date-panel" role="group" aria-label="交易日历" hidden>
+        <div class="date-month">
+          <button id="previous-month" class="calendar-arrow" aria-label="上一个有快照的月份">‹</button>
+          <select id="date-month" aria-label="选择月份"></select>
+          <button id="next-month" class="calendar-arrow" aria-label="下一个有快照的月份">›</button>
+        </div>
+        <div class="date-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div id="date-grid" class="date-grid"></div>
+      </div>
+      <button id="next" class="calendar-arrow" aria-label="下一个已保存交易日">›</button>
+    </div>
   </div>
   <div id="notice" class="notice" hidden></div>
   <p id="review-entry" data-base="复盘笔记" hidden><a id="review-link">当日收盘复盘与分时对照 ↗</a></p>
@@ -1588,7 +1683,69 @@ $('history-dialog').querySelector('.history-switch').addEventListener('click',ev
 });
 $('history-close').addEventListener('click',()=>$('history-dialog').close());
 $('history-dialog').addEventListener('click',event=>{if(event.target!==$('history-dialog'))return;const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();});
-const dates=Object.keys(DATA.days).sort().reverse();$('date').innerHTML=dates.length?dates.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join(''):'<option value="">暂无数据</option>';$('date').disabled=!dates.length;
+const dates=Object.keys(DATA.days).sort().reverse();
+const months=[...new Set(dates.map(day=>day.slice(0,7)))];
+const dateTrigger=$('date'),datePanel=$('date-panel'),monthSelect=$('date-month');
+dateTrigger.disabled=!dates.length;
+for(const month of months){
+  const [year,number]=month.split('-');
+  monthSelect.add(new Option(`${year}年${Number(number)}月`,month));
+}
+function showMonth(month){
+  monthSelect.value=month;
+  const index=months.indexOf(month);
+  $('previous-month').disabled=index===months.length-1;
+  $('next-month').disabled=index===0;
+  const [year,number]=month.split('-').map(Number);
+  const startColumn=(new Date(year,number-1,1).getDay()+6)%7+1;
+  const lastDay=new Date(year,number,0).getDate();
+  const grid=$('date-grid');
+  grid.replaceChildren();
+  for(let n=1;n<=lastDay;n++){
+    const day=`${month}-${String(n).padStart(2,'0')}`;
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=n;
+    button.value=day;
+    button.disabled=!DATA.days[day];
+    button.setAttribute('aria-label',day);
+    button.setAttribute('aria-pressed',String(day===dateTrigger.value));
+    if(n===1)button.style.gridColumnStart=startColumn;
+    grid.append(button);
+  }
+}
+function closeCalendar(){
+  datePanel.hidden=true;
+  dateTrigger.setAttribute('aria-expanded','false');
+}
+dateTrigger.addEventListener('click',()=>{
+  if(!datePanel.hidden){closeCalendar();return;}
+  showMonth(dateTrigger.value.slice(0,7));
+  datePanel.hidden=false;
+  dateTrigger.setAttribute('aria-expanded','true');
+  $('date-grid').querySelector('[aria-pressed=true]').focus();
+});
+monthSelect.addEventListener('change',()=>showMonth(monthSelect.value));
+$('previous-month').addEventListener('click',()=>showMonth(months[monthSelect.selectedIndex+1]));
+$('next-month').addEventListener('click',()=>showMonth(months[monthSelect.selectedIndex-1]));
+$('date-grid').addEventListener('click',event=>{
+  const button=event.target.closest('button:enabled');
+  if(button){selectDate(button.value);dateTrigger.focus();}
+});
+const calendar=dateTrigger.parentElement;
+calendar.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!datePanel.hidden){
+    event.preventDefault();
+    closeCalendar();
+    dateTrigger.focus();
+  }
+});
+calendar.addEventListener('focusout',event=>{
+  if(event.relatedTarget&&!calendar.contains(event.relatedTarget))closeCalendar();
+});
+document.addEventListener('click',event=>{
+  if(!datePanel.hidden&&!calendar.contains(event.target))closeCalendar();
+});
 function planSection(written,plan,asReview){
   const target=plan.target_date;
   const snapshot=DATA.days[target];
@@ -1643,8 +1800,7 @@ function renderPlans(){
 $('plans').addEventListener('click',event=>{
   const button=event.target.closest('[data-plan-review]');
   if(!button) return;
-  $('date').value=button.dataset.planReview;
-  $('date').dispatchEvent(new Event('change'));
+  selectDate(button.dataset.planReview);
   const review=$('plans').querySelector('.plan-day:last-child h3');
   if(review){review.tabIndex=-1;review.focus();}
 });
@@ -1730,6 +1886,9 @@ function showView(){
 }
 function renderDay(){
   const day=snapshot(),index=dates.indexOf($('date').value),warnings=[...(day?.warnings||[])];
+  closeCalendar();
+  $('date-label').textContent=day?.date||'暂无数据';
+  dateTrigger.setAttribute('aria-label',day?`选择交易日，当前 ${day.date}`:'暂无已保存交易日');
   $('previous').disabled=index<0||index===dates.length-1;
   $('next').disabled=index<1;
   $('status').textContent='';
@@ -1754,15 +1913,12 @@ function renderDay(){
 }
 function selectDate(day){
   if(!dates.includes(day))return;
-  $('date').value=day;
-  $('date').dispatchEvent(new Event('change'));
-}
-$('date').addEventListener('change',()=>{
+  dateTrigger.value=day;
   const url=new URL(location.href);
-  url.searchParams.set('date',$('date').value);
+  url.searchParams.set('date',day);
   history.replaceState(null,'',url);
   renderDay();
-});
+}
 $('previous').addEventListener('click',()=>selectDate(dates[dates.indexOf($('date').value)+1]));
 $('next').addEventListener('click',()=>selectDate(dates[dates.indexOf($('date').value)-1]));
 $('plot').addEventListener('click',event=>{const bar=event.target.closest('[data-day]');if(bar){selectDate(bar.dataset.day);$('plot').querySelector('.current')?.focus({preventScroll:true});}});
