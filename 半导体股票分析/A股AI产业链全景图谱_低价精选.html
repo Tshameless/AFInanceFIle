@@ -49,16 +49,16 @@ body{font-size:13px}button,input,select{background:#1b1e21;border-color:var(--li
 <div class="app">
 <aside><div><div class="brand">涨停复盘台<span style="color:#60a5fa">.</span></div><p class="eyebrow">DAILY LIMIT-UP REVIEW</p></div>
 <div><h2>连板梯队</h2><nav aria-label="分类与页面导航"><button type="button" data-nav-group="all" aria-controls="boards">全市场概览</button><button type="button" data-nav-group="1" aria-controls="boards">首板 · 新晋涨停</button><button type="button" data-nav-group="2" aria-controls="boards">二板 · 连续确认</button><button type="button" data-nav-group="3" aria-controls="boards">三板 · 高度进阶</button><button type="button" data-nav-group="4+" aria-controls="boards">四板及以上</button><button type="button" data-nav-group="unknown" aria-controls="boards" hidden>板数待核实</button><a href="#plans">次日预案与回顾</a><a href="#methodology">数据口径</a></nav></div>
-<p class="side-note"><strong>用事实记录每一次涨停</strong><br>每日快照 / 连板分类 / 原因溯源<br><br>按连续交易日涨停数分类。<br>原因沿用来源标签，缺失待核实。</p></aside>
+<p class="side-note"><strong>情绪温度计 × 波段趋势观察</strong><br>每日快照 / 连板温度 / 趋势锚定<br><br>涨停池仅作市场情绪温度计。<br>实操主选主板 ≤30 元趋势核心及 ETF，回踩 5/10/20 日线确认。</p></aside>
 <main id="overview">
-<header><div><h1>每日涨停复盘</h1><p class="subtitle">从首板到高位连板，查看个股涨停原因与封板表现。</p></div><div class="actions"><button id="reload" type="button">重新读取快照</button><button id="export" type="button" class="primary">导出筛选结果 CSV</button></div></header>
+<header><div><h1>每日情绪温度与趋势复盘台</h1><p class="subtitle">用涨停梯队与封板率衡量市场温度，辅助主板 ≤30 元容量核心与行业 ETF 的波段趋势跟踪。</p></div><div class="actions"><button id="reload" type="button">重新读取快照</button><button id="export" type="button" class="primary">导出筛选结果 CSV</button></div></header>
 <div class="meta" id="metadata"></div><div class="notice" id="notice" hidden></div>
 <p id="review-entry" data-base="../复盘笔记" hidden><a id="review-link">阅读当日收盘复盘与分时对照 →</a></p>
 <div class="stats" id="stats" aria-label="按连板数筛选"></div>
 <div class="toolbar"><label class="field">已保存交易日<select id="date" aria-label="已保存交易日"></select></label><label class="field search">搜索股票或涨停原因<input id="search" type="search" placeholder="名称 / 代码 / 机器人 / 业绩…" autocomplete="off"></label><label class="field">原因状态<select id="reason-filter"><option value="all">全部原因</option><option value="available">已有原因</option><option value="missing">原因待核实</option></select></label><label class="field">排序<select id="sort"><option value="time">首次封板最早</option><option value="seal">封板资金最多</option><option value="change">涨幅最高</option><option value="code">股票代码</option></select></label><span class="result-count" id="result-count" role="status"></span></div>
 <div class="live-status" id="status" role="status" aria-live="polite"></div>
 <details id="plans" class="plan-journal">
-  <summary>次日预案与收盘回顾</summary>
+  <summary>次日预案与收盘回顾（波段趋势 + 情绪温度计）</summary>
   <div id="plan-content"></div>
 </details>
 <div id="boards" tabindex="-1" aria-label="涨停分类结果"></div>
