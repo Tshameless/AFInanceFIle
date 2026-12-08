@@ -1,0 +1,245 @@
+{
+  "strategy": "swing_v1",
+  "target_date": "2026-12-09",
+  "source": "2026-12-08 盘后腾讯未复权日线。容量池行业以中证全指为基准，ETF 以沪深300ETF 为基准。人气池 0 只，容量池待补核，日线覆盖 6/6。选股范围待补齐，本次预案仅覆盖已核实标的。",
+  "industry_pending": true,
+  "heat_report": true,
+  "market": {
+    "date": "2026-12-08",
+    "quotes": {
+      "510300": {
+        "open": 4.06,
+        "high": 4.1,
+        "low": 4.045,
+        "close": 4.088,
+        "ma5": 4.1022,
+        "ma10": 4.0944,
+        "ma20": 4.07895,
+        "change_1": 0.6153088850603002,
+        "from_high_20": -2.5506555423122763,
+        "return_20": -1.1366384522370012,
+        "ma10_deviation": -0.15631105900742479,
+        "confirmed": false,
+        "stop": 4.045,
+        "reclaimed": false,
+        "pullback_close": 4.063,
+        "pullback_high": 4.084,
+        "pullback_mas": [
+          4.1164,
+          4.0889,
+          4.0813
+        ],
+        "volume_lots": [
+          38800066.0,
+          23873435.0,
+          8590663.0
+        ],
+        "amount_floor": 3474923183.5,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510300%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
+        "amount": 3503951965.0,
+        "etf_pullback": false
+      },
+      "512720": {
+        "open": 0.997,
+        "high": 1.02,
+        "low": 0.975,
+        "close": 1.017,
+        "ma5": 1.0134,
+        "ma10": 0.9788,
+        "ma20": 0.96955,
+        "change_1": 1.8018018018018018,
+        "from_high_20": -2.586206896551724,
+        "return_20": 0.693069306930693,
+        "ma10_deviation": 3.9027380465876584,
+        "confirmed": false,
+        "stop": 0.988,
+        "reclaimed": false,
+        "pullback_close": 0.999,
+        "pullback_high": 1.023,
+        "pullback_mas": [
+          1.0076,
+          0.9687,
+          0.9692
+        ],
+        "volume_lots": [
+          177299.0,
+          180624.0,
+          214690.0
+        ],
+        "amount_floor": 20932275.0,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512720%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
+        "amount": 21519760.0,
+        "etf_pullback": true
+      },
+      "512480": {
+        "open": 0.796,
+        "high": 0.838,
+        "low": 0.779,
+        "close": 0.825,
+        "ma5": 0.8278,
+        "ma10": 0.7989,
+        "ma20": 0.7857,
+        "change_1": 3.254067584480601,
+        "from_high_20": -4.844290657439446,
+        "return_20": 5.095541401273885,
+        "ma10_deviation": 3.2669921141569658,
+        "confirmed": false,
+        "stop": 0.792,
+        "reclaimed": false,
+        "pullback_close": 0.799,
+        "pullback_high": 0.832,
+        "pullback_mas": [
+          0.8302,
+          0.7923,
+          0.7837
+        ],
+        "volume_lots": [
+          16986743.0,
+          13199378.0,
+          15828370.0
+        ],
+        "amount_floor": 1233030023.0,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512480%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
+        "amount": 1277952569.0,
+        "etf_pullback": false
+      },
+      "516020": {
+        "open": 0.679,
+        "high": 0.695,
+        "low": 0.674,
+        "close": 0.694,
+        "ma5": 0.6886,
+        "ma10": 0.6847,
+        "ma20": 0.6929,
+        "change_1": 2.2091310751104567,
+        "from_high_20": -5.834464043419267,
+        "return_20": -5.9620596205962055,
+        "ma10_deviation": 1.3582590915729515,
+        "confirmed": false,
+        "stop": 0.67,
+        "reclaimed": false,
+        "pullback_close": 0.679,
+        "pullback_high": 0.682,
+        "pullback_mas": [
+          0.6896,
+          0.6831,
+          0.6951
+        ],
+        "volume_lots": [
+          1292962.0,
+          1134660.0,
+          907291.0
+        ],
+        "amount_floor": 61151413.4,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh516020%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
+        "amount": 62553734.0,
+        "etf_pullback": false
+      },
+      "159928": {
+        "open": 0.736,
+        "high": 0.739,
+        "low": 0.73,
+        "close": 0.734,
+        "ma5": 0.7184,
+        "ma10": 0.7075,
+        "ma20": 0.7049,
+        "change_1": -0.2717391304347826,
+        "from_high_20": -0.6765899864682002,
+        "return_20": 4.70756062767475,
+        "ma10_deviation": 3.745583038869258,
+        "confirmed": false,
+        "stop": 0.713,
+        "reclaimed": false,
+        "pullback_close": 0.736,
+        "pullback_high": 0.736,
+        "pullback_mas": [
+          0.711,
+          0.7044,
+          0.70325
+        ],
+        "volume_lots": [
+          5108041.0,
+          12662578.0,
+          8916480.0
+        ],
+        "amount_floor": 650903040.0,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159928%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
+        "amount": 655188171.0,
+        "etf_pullback": false
+      },
+      "002086": {
+        "open": 5.66,
+        "high": 5.84,
+        "low": 5.5,
+        "close": 5.84,
+        "ma5": 5.04,
+        "ma10": 4.744,
+        "ma20": 4.5075,
+        "change_1": 9.981167608286253,
+        "from_high_20": 0.0,
+        "return_20": 26.406926406926406,
+        "ma10_deviation": 23.102866779089375,
+        "confirmed": false,
+        "stop": 4.88,
+        "reclaimed": false,
+        "pullback_close": 5.31,
+        "pullback_high": 5.4,
+        "pullback_mas": [
+          4.722,
+          4.614,
+          4.4465
+        ],
+        "volume_lots": [
+          5170630.0,
+          8738105.0,
+          5206432.0
+        ],
+        "amount_floor": 2863537600.0,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002086%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
+        "amount": 2994033650.0
+      }
+    },
+    "missing": {},
+    "industry_pool": {
+      "strength_complete": false,
+      "strong": [],
+      "summary": "行业指数覆盖 0/35，中证全指基准待核实。强势行业为待核实。启动观察为待核实。基准和全部行业的返回结果一致：中证日线最新为 2026-12-07，2026-12-08 收盘数据待发布。"
+    }
+  },
+  "items": [
+    {
+      "id": "industry_strength",
+      "title": "全市场强势行业与启动观察",
+      "leaders": [],
+      "complete": false,
+      "expectation": "行业指数覆盖 0/35，中证全指基准待核实。强势行业为待核实。启动观察为待核实。基准和全部行业的返回结果一致：中证日线最新为 2026-12-07，2026-12-08 收盘数据待发布。",
+      "check": "次日收盘按相同中证行业排名、均线和成分广度逐项核验。"
+    },
+    {
+      "id": "sectors",
+      "title": "行业 ETF 相对沪深300ETF 的强弱",
+      "expectation": "行业覆盖 4/4。20 日超额收益（百分点，强到弱）为 半导体ETF +6.23，主要消费ETF +5.84，计算机ETF +1.83，化工ETF -4.83。符合主线条件：半导体ETF、主要消费ETF。",
+      "check": "下一收盘重新排名。原行业仍在四只行业 ETF 的前二、超额收益为正且收盘>MA20，计为延续。",
+      "leaders": [
+        "512480",
+        "159928"
+      ],
+      "complete": true,
+      "sectors": {
+        "512720": "计算机ETF",
+        "512480": "半导体ETF",
+        "516020": "化工ETF",
+        "159928": "主要消费ETF"
+      },
+      "benchmark": "510300"
+    },
+    {
+      "id": "entry",
+      "title": "次日新开仓观察",
+      "complete": false,
+      "expectation": "选股范围待补核，已核实范围内没有符合全部开仓条件的候选。",
+      "check": "本原案没有可执行的开仓条目。下一收盘重新筛选。"
+    }
+  ],
+  "comparisons": []
+}
