@@ -4438,6 +4438,37 @@
         "amount_floor": 1504105284.0,
         "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600127%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
         "amount": 1612235935.0
+      },
+      "600171": {
+        "open": 21.63,
+        "high": 23.2,
+        "low": 20.26,
+        "close": 22.83,
+        "ma5": 21.138,
+        "ma10": 19.871,
+        "ma20": 19.63,
+        "change_1": 3.209764918625678,
+        "from_high_20": -2.7683134582623508,
+        "return_20": 12.297097884899165,
+        "ma10_deviation": 14.891047254793417,
+        "confirmed": false,
+        "stop": 21.63,
+        "reclaimed": false,
+        "pullback_close": 22.12,
+        "pullback_high": 23.48,
+        "pullback_mas": [
+          20.418,
+          19.471,
+          19.505
+        ],
+        "volume_lots": [
+          333447.0,
+          752563.0,
+          627622.0
+        ],
+        "amount_floor": 1271562172.0,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600171%2Cday%2C2026-10-04%2C2026-12-08%2C64%2C",
+        "amount": 1369867611.0
       }
     },
     "missing": {
@@ -4446,8 +4477,10 @@
     },
     "industry_pool": {
       "strength_complete": false,
-      "strong": [],
-      "summary": "行业指数覆盖 0/35，中证全指基准待核实。强势行业为待核实。启动观察为待核实。基准和全部行业的返回结果一致：中证日线最新为 2026-12-07，2026-12-08 收盘数据待发布。"
+      "strong": [
+        "H30186"
+      ],
+      "summary": "行业指数覆盖 35/35，中证全指基准已核实。强势行业为保险。启动观察为零售业、消费者服务。"
     }
   }
 }
