@@ -1,0 +1,3439 @@
+{
+  "stock": {
+    "full": {
+      "base": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1407,
+        "signals": 7857,
+        "price_outcomes": {
+          "open": 5084,
+          "intraday_skipped": 1974,
+          "above": 361,
+          "touch_only": 113,
+          "intraday_order_unknown": 243,
+          "queue": 13,
+          "open_invalid": 31,
+          "unavailable": 38
+        },
+        "portfolio_outcomes": {
+          "budget": 4769,
+          "open": 1464,
+          "intraday_skipped": 526,
+          "above": 103,
+          "already_held": 876,
+          "intraday_order_unknown": 66,
+          "open_invalid": 5,
+          "touch_only": 33,
+          "unavailable": 10,
+          "queue": 5
+        },
+        "fills": 1464,
+        "closed": 1461,
+        "open": 3,
+        "open_mark": 112270.0,
+        "net": -0.3370210543771893,
+        "max_dd": -0.3598919274555481,
+        "trough": "2026-11-23",
+        "fees": 98020.13288934481,
+        "slip_cost": 169761.4276145205,
+        "exposure": 0.4318669789091591,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.17574157390287193,
+        "win": 0.2546201232032854,
+        "mean": -0.00861331649514267,
+        "median": -0.02465058957366517,
+        "delays": 4,
+        "held_actions": 61,
+        "week_four": 185,
+        "by_kind": {
+          "reclaim": {
+            "signals": 2184,
+            "fills": 476,
+            "closed": 473,
+            "avg": -0.006770004177747496,
+            "win": 0.26849894291754756
+          },
+          "standard": {
+            "signals": 5673,
+            "fills": 988,
+            "closed": 988,
+            "avg": -0.009495792938591976,
+            "win": 0.2479757085020243
+          }
+        },
+        "yearly": {
+          "2020": -0.18953695905087142,
+          "2021": 0.23043620551340238,
+          "2022": -0.19381170817659055,
+          "2023": -0.038036167600012716,
+          "2024": 0.001912259777641978,
+          "2025": -0.0991109422770241,
+          "2026": -0.050245878685706735
+        },
+        "trade_mean_month_ci95": [
+          -0.014549682260421002,
+          -0.0022323388993317193
+        ]
+      },
+      "intraday": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1407,
+        "signals": 7857,
+        "price_outcomes": {
+          "open": 5084,
+          "intraday": 1974,
+          "above": 361,
+          "touch_only": 113,
+          "intraday_order_unknown": 243,
+          "queue": 13,
+          "open_invalid": 31,
+          "unavailable": 38
+        },
+        "portfolio_outcomes": {
+          "budget": 4988,
+          "open": 1259,
+          "intraday": 432,
+          "already_held": 992,
+          "touch_only": 26,
+          "above": 82,
+          "intraday_order_unknown": 59,
+          "open_invalid": 6,
+          "unavailable": 8,
+          "queue": 5
+        },
+        "fills": 1691,
+        "closed": 1688,
+        "open": 3,
+        "open_mark": 111688.0,
+        "net": -0.3483046127827183,
+        "max_dd": -0.3727526801092014,
+        "trough": "2024-09-13",
+        "fees": 102145.68677165496,
+        "slip_cost": 156421.57387861738,
+        "exposure": 0.4639001457876717,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.10851224059229325,
+        "win": 0.259478672985782,
+        "mean": -0.008283255311349708,
+        "median": -0.025378507684241824,
+        "delays": 8,
+        "held_actions": 70,
+        "week_four": 205,
+        "by_kind": {
+          "reclaim": {
+            "signals": 2184,
+            "fills": 550,
+            "closed": 547,
+            "avg": -0.010816834052352158,
+            "win": 0.2595978062157221
+          },
+          "standard": {
+            "signals": 5673,
+            "fills": 1141,
+            "closed": 1141,
+            "avg": -0.00706864744866054,
+            "win": 0.25942156003505695
+          }
+        },
+        "yearly": {
+          "2020": -0.14171725623999953,
+          "2021": 0.016605547879663618,
+          "2022": -0.1577297762321308,
+          "2023": -0.00455562173121582,
+          "2024": 0.11240493100772975,
+          "2025": -0.11570233112554507,
+          "2026": -0.09440928863433196
+        }
+      },
+      "old": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1209,
+        "signals": 4996,
+        "price_outcomes": {
+          "open": 3217,
+          "intraday_skipped": 1253,
+          "above": 249,
+          "intraday_order_unknown": 150,
+          "open_invalid": 18,
+          "touch_only": 79,
+          "unavailable": 21,
+          "queue": 9
+        },
+        "portfolio_outcomes": {
+          "budget": 2731,
+          "open": 1188,
+          "intraday_skipped": 435,
+          "above": 75,
+          "already_held": 465,
+          "intraday_order_unknown": 51,
+          "touch_only": 31,
+          "open_invalid": 6,
+          "unavailable": 9,
+          "queue": 5
+        },
+        "fills": 1188,
+        "closed": 1186,
+        "open": 2,
+        "open_mark": 100048.0,
+        "net": -0.4085396773779867,
+        "max_dd": -0.4376971449215523,
+        "trough": "2024-09-18",
+        "fees": 76367.22143268389,
+        "slip_cost": 130194.74760673499,
+        "exposure": 0.3937442317300924,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.16906171310992768,
+        "win": 0.24451939291736932,
+        "mean": -0.009793955606685468,
+        "median": -0.025154605295933108,
+        "delays": 8,
+        "held_actions": 53,
+        "week_four": 164,
+        "by_kind": {
+          "standard": {
+            "signals": 4996,
+            "fills": 1188,
+            "closed": 1186,
+            "avg": -0.009793955606685468,
+            "win": 0.24451939291736932
+          }
+        },
+        "yearly": {
+          "2020": -0.18378122677542452,
+          "2021": -0.013939039918321905,
+          "2022": -0.21481221597531064,
+          "2023": 0.0129270677394,
+          "2024": 0.05631503904653257,
+          "2025": -0.13422965909310602,
+          "2026": 0.010339643323563408
+        }
+      },
+      "free": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1407,
+        "signals": 7857,
+        "price_outcomes": {
+          "open": 5084,
+          "intraday_skipped": 1974,
+          "above": 361,
+          "touch_only": 113,
+          "intraday_order_unknown": 243,
+          "queue": 13,
+          "open_invalid": 31,
+          "unavailable": 38
+        },
+        "portfolio_outcomes": {
+          "budget": 4726,
+          "open": 1481,
+          "intraday_skipped": 535,
+          "above": 101,
+          "already_held": 892,
+          "intraday_order_unknown": 65,
+          "open_invalid": 6,
+          "touch_only": 36,
+          "unavailable": 10,
+          "queue": 5
+        },
+        "fills": 1481,
+        "closed": 1478,
+        "open": 3,
+        "open_mark": 155250.0,
+        "net": -0.09157741538720099,
+        "max_dd": -0.26501264507685407,
+        "trough": "2024-09-18",
+        "fees": 0.0,
+        "slip_cost": -8.392584607073352e-10,
+        "exposure": 0.4318191708813634,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.17804664461020292,
+        "win": 0.2902571041948579,
+        "mean": -0.0006928128835597722,
+        "median": -0.018860191772347656,
+        "delays": 5,
+        "held_actions": 63,
+        "week_four": 193,
+        "by_kind": {
+          "reclaim": {
+            "signals": 2184,
+            "fills": 469,
+            "closed": 466,
+            "avg": 0.00327630859336022,
+            "win": 0.30472103004291845
+          },
+          "standard": {
+            "signals": 5673,
+            "fills": 1012,
+            "closed": 1012,
+            "avg": -0.002520491350204749,
+            "win": 0.283596837944664
+          }
+        },
+        "yearly": {
+          "2020": -0.1461216096423017,
+          "2021": 0.2875391492297148,
+          "2022": -0.16032263270731417,
+          "2023": 0.00016790467363514416,
+          "2024": 0.04956103558633718,
+          "2025": -0.047175737416702224,
+          "2026": -0.01615747836048209
+        }
+      },
+      "double_slip": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1407,
+        "signals": 7857,
+        "price_outcomes": {
+          "open": 5084,
+          "intraday_skipped": 1974,
+          "above": 361,
+          "touch_only": 113,
+          "intraday_order_unknown": 243,
+          "queue": 13,
+          "open_invalid": 31,
+          "unavailable": 38
+        },
+        "portfolio_outcomes": {
+          "budget": 4726,
+          "open": 1479,
+          "intraday_skipped": 531,
+          "above": 99,
+          "already_held": 896,
+          "intraday_order_unknown": 69,
+          "open_invalid": 8,
+          "touch_only": 33,
+          "unavailable": 10,
+          "queue": 6
+        },
+        "fills": 1479,
+        "closed": 1476,
+        "open": 3,
+        "open_mark": 102722.00000000006,
+        "net": -0.384920266889733,
+        "max_dd": -0.41304138036879223,
+        "trough": "2026-11-23",
+        "fees": 96620.77031381172,
+        "slip_cost": 196939.1256521663,
+        "exposure": 0.43143832280255495,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.16600066286756843,
+        "win": 0.24932249322493225,
+        "mean": -0.008690678216759963,
+        "median": -0.02533938896721394,
+        "delays": 8,
+        "held_actions": 60,
+        "week_four": 189,
+        "by_kind": {
+          "reclaim": {
+            "signals": 2184,
+            "fills": 470,
+            "closed": 467,
+            "avg": -0.004723959559432158,
+            "win": 0.2698072805139186
+          },
+          "standard": {
+            "signals": 5673,
+            "fills": 1009,
+            "closed": 1009,
+            "avg": -0.010526612421885913,
+            "win": 0.2398414271555996
+          }
+        },
+        "yearly": {
+          "2020": -0.19317890106127522,
+          "2021": 0.25698266216609333,
+          "2022": -0.2193586551641995,
+          "2023": -0.06167820433081739,
+          "2024": -0.017928625273092802,
+          "2025": -0.10635733128192049,
+          "2026": -0.056559359452297175
+        }
+      },
+      "risk6": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1323,
+        "signals": 6860,
+        "price_outcomes": {
+          "open": 4405,
+          "intraday_skipped": 1729,
+          "above": 314,
+          "touch_only": 107,
+          "intraday_order_unknown": 233,
+          "queue": 9,
+          "open_invalid": 30,
+          "unavailable": 33
+        },
+        "portfolio_outcomes": {
+          "budget": 4085,
+          "open": 1332,
+          "intraday_skipped": 500,
+          "above": 98,
+          "already_held": 727,
+          "intraday_order_unknown": 65,
+          "open_invalid": 7,
+          "touch_only": 31,
+          "unavailable": 11,
+          "queue": 4
+        },
+        "fills": 1332,
+        "closed": 1329,
+        "open": 3,
+        "open_mark": 119876.0,
+        "net": -0.29250672344397943,
+        "max_dd": -0.3465676030090413,
+        "trough": "2024-08-29",
+        "fees": 95134.55557204259,
+        "slip_cost": 165477.6521684158,
+        "exposure": 0.4174355354158916,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.17161936975035474,
+        "win": 0.24981188863807374,
+        "mean": -0.00694160550589226,
+        "median": -0.02383201596635154,
+        "delays": 6,
+        "held_actions": 59,
+        "week_four": 170,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1953,
+            "fills": 417,
+            "closed": 414,
+            "avg": -0.0030610405991752737,
+            "win": 0.26570048309178745
+          },
+          "standard": {
+            "signals": 4907,
+            "fills": 915,
+            "closed": 915,
+            "avg": -0.008697402086636344,
+            "win": 0.24262295081967214
+          }
+        },
+        "yearly": {
+          "2020": -0.19642668703000066,
+          "2021": 0.25442339291950966,
+          "2022": -0.21780762108840357,
+          "2023": -0.05677920637894307,
+          "2024": 0.08070643800656385,
+          "2025": -0.10356178126963811,
+          "2026": -0.01803136020510998
+        }
+      },
+      "risk10": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1437,
+        "signals": 8348,
+        "price_outcomes": {
+          "open": 5379,
+          "intraday_skipped": 2103,
+          "above": 408,
+          "touch_only": 116,
+          "intraday_order_unknown": 247,
+          "queue": 23,
+          "open_invalid": 32,
+          "unavailable": 40
+        },
+        "portfolio_outcomes": {
+          "budget": 5054,
+          "open": 1531,
+          "intraday_skipped": 540,
+          "above": 114,
+          "already_held": 978,
+          "intraday_order_unknown": 71,
+          "queue": 7,
+          "open_invalid": 6,
+          "touch_only": 37,
+          "unavailable": 10
+        },
+        "fills": 1531,
+        "closed": 1528,
+        "open": 3,
+        "open_mark": 98807.0,
+        "net": -0.41680030373597954,
+        "max_dd": -0.4227416179179999,
+        "trough": "2024-09-18",
+        "fees": 92249.09675957006,
+        "slip_cost": 160461.85734851356,
+        "exposure": 0.4383963897008758,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.1676049900292078,
+        "win": 0.2506544502617801,
+        "mean": -0.009103592553863152,
+        "median": -0.025885184552775276,
+        "delays": 6,
+        "held_actions": 59,
+        "week_four": 201,
+        "by_kind": {
+          "reclaim": {
+            "signals": 2285,
+            "fills": 478,
+            "closed": 475,
+            "avg": -0.013097945756228017,
+            "win": 0.25473684210526315
+          },
+          "standard": {
+            "signals": 6063,
+            "fills": 1053,
+            "closed": 1053,
+            "avg": -0.0073017713087318034,
+            "win": 0.24881291547958215
+          }
+        },
+        "yearly": {
+          "2020": -0.17707364093895883,
+          "2021": 0.11162123476255315,
+          "2022": -0.195961319781065,
+          "2023": -0.06814285058041591,
+          "2024": -0.028084316630889283,
+          "2025": -0.09032949358753783,
+          "2026": -0.037589187627459664
+        }
+      },
+      "standard": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1257,
+        "signals": 5673,
+        "price_outcomes": {
+          "open": 3626,
+          "intraday_skipped": 1458,
+          "above": 281,
+          "touch_only": 89,
+          "intraday_order_unknown": 165,
+          "queue": 10,
+          "open_invalid": 20,
+          "unavailable": 24
+        },
+        "portfolio_outcomes": {
+          "budget": 3180,
+          "open": 1279,
+          "intraday_skipped": 467,
+          "above": 89,
+          "already_held": 548,
+          "touch_only": 34,
+          "queue": 5,
+          "intraday_order_unknown": 57,
+          "open_invalid": 6,
+          "unavailable": 8
+        },
+        "fills": 1279,
+        "closed": 1277,
+        "open": 2,
+        "open_mark": 93998.0,
+        "net": -0.4502685370022068,
+        "max_dd": -0.45875009646658205,
+        "trough": "2026-11-25",
+        "fees": 79799.17195912552,
+        "slip_cost": 134419.39676763793,
+        "exposure": 0.4017264990596872,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.16933459976224918,
+        "win": 0.2490211433046202,
+        "mean": -0.009689489768807331,
+        "median": -0.024953328513539152,
+        "delays": 10,
+        "held_actions": 53,
+        "week_four": 175,
+        "by_kind": {
+          "standard": {
+            "signals": 5673,
+            "fills": 1279,
+            "closed": 1277,
+            "avg": -0.009689489768807331,
+            "win": 0.2490211433046202
+          }
+        },
+        "yearly": {
+          "2020": -0.1548758366309958,
+          "2021": -0.05663394005733413,
+          "2022": -0.19718481670489496,
+          "2023": -0.03657410493756896,
+          "2024": 0.04625661750906018,
+          "2025": -0.11821956674921263,
+          "2026": -0.03368825240233231
+        }
+      },
+      "premium_standard": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1228,
+        "signals": 5414,
+        "price_outcomes": {
+          "open": 4935,
+          "intraday_skipped": 313,
+          "above": 73,
+          "queue": 9,
+          "intraday_order_unknown": 35,
+          "open_invalid": 19,
+          "unavailable": 22,
+          "touch_only": 8
+        },
+        "portfolio_outcomes": {
+          "budget": 3172,
+          "open": 1484,
+          "above": 24,
+          "already_held": 626,
+          "queue": 4,
+          "intraday_skipped": 79,
+          "intraday_order_unknown": 9,
+          "unavailable": 9,
+          "open_invalid": 4,
+          "touch_only": 3
+        },
+        "fills": 1484,
+        "closed": 1482,
+        "open": 2,
+        "open_mark": 110923.0,
+        "net": -0.3102429971857762,
+        "max_dd": -0.32563738473143355,
+        "trough": "2026-11-25",
+        "fees": 96748.07324364361,
+        "slip_cost": 182895.95770622592,
+        "exposure": 0.4285059442914377,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.12756028285531595,
+        "win": 0.24898785425101214,
+        "mean": -0.006687569783885984,
+        "median": -0.025555207781292666,
+        "delays": 10,
+        "held_actions": 69,
+        "week_four": 204,
+        "by_kind": {
+          "standard": {
+            "signals": 5414,
+            "fills": 1484,
+            "closed": 1482,
+            "avg": -0.006687569783885984,
+            "win": 0.24898785425101214
+          }
+        },
+        "yearly": {
+          "2020": -0.10339926529284216,
+          "2021": 0.041890732284702414,
+          "2022": -0.19258485129634384,
+          "2023": 0.017904771934284858,
+          "2024": 0.1407758197100264,
+          "2025": -0.1811206285813386,
+          "2026": -0.038275740372481715
+        }
+      },
+      "hash_order": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 1407,
+        "signals": 7857,
+        "price_outcomes": {
+          "open": 5084,
+          "intraday_skipped": 1974,
+          "above": 361,
+          "touch_only": 113,
+          "intraday_order_unknown": 243,
+          "queue": 13,
+          "open_invalid": 31,
+          "unavailable": 38
+        },
+        "portfolio_outcomes": {
+          "budget": 4728,
+          "open": 1484,
+          "intraday_skipped": 535,
+          "above": 104,
+          "intraday_order_unknown": 77,
+          "already_held": 870,
+          "queue": 4,
+          "open_invalid": 11,
+          "touch_only": 32,
+          "unavailable": 12
+        },
+        "fills": 1484,
+        "closed": 1482,
+        "open": 2,
+        "open_mark": 62475.99999999994,
+        "net": -0.42547942189095467,
+        "max_dd": -0.44421386038221744,
+        "trough": "2024-09-11",
+        "fees": 87344.44450511904,
+        "slip_cost": 146986.17742180894,
+        "exposure": 0.43060858799760965,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.18315064820254467,
+        "win": 0.24898785425101214,
+        "mean": -0.01003345159089664,
+        "median": -0.025090176586023416,
+        "delays": 10,
+        "held_actions": 77,
+        "week_four": 181,
+        "by_kind": {
+          "reclaim": {
+            "signals": 2184,
+            "fills": 481,
+            "closed": 479,
+            "avg": -0.012328671779680108,
+            "win": 0.25260960334029225
+          },
+          "standard": {
+            "signals": 5673,
+            "fills": 1003,
+            "closed": 1003,
+            "avg": -0.008937329486781703,
+            "win": 0.2472582253240279
+          }
+        },
+        "yearly": {
+          "2020": -0.14816995802302468,
+          "2021": -0.11688840863010075,
+          "2022": -0.1227869436530038,
+          "2023": -0.09187647548117417,
+          "2024": 0.10185626591581931,
+          "2025": -0.044692852858343235,
+          "2026": -0.0892082975925177
+        }
+      }
+    },
+    "early": {
+      "base": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 849,
+        "signals": 4668,
+        "price_outcomes": {
+          "open": 3068,
+          "intraday_skipped": 1169,
+          "above": 171,
+          "touch_only": 68,
+          "intraday_order_unknown": 145,
+          "queue": 8,
+          "open_invalid": 17,
+          "unavailable": 22
+        },
+        "portfolio_outcomes": {
+          "budget": 2763,
+          "open": 897,
+          "intraday_skipped": 343,
+          "above": 57,
+          "already_held": 528,
+          "intraday_order_unknown": 43,
+          "open_invalid": 4,
+          "touch_only": 25,
+          "unavailable": 5,
+          "queue": 3
+        },
+        "fills": 897,
+        "closed": 893,
+        "open": 4,
+        "open_mark": 201169.0,
+        "net": -0.226629597883649,
+        "max_dd": -0.253324049234532,
+        "trough": "2023-12-28",
+        "fees": 69583.81394897478,
+        "slip_cost": 107175.63725305852,
+        "exposure": 0.43850055455659376,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.21607072929513782,
+        "win": 0.2553191489361702,
+        "mean": -0.009003553476606094,
+        "median": -0.02570425115075603,
+        "delays": 4,
+        "held_actions": 33,
+        "week_four": 103,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1397,
+            "fills": 306,
+            "closed": 305,
+            "avg": -0.0042073955864697,
+            "win": 0.26557377049180325
+          },
+          "standard": {
+            "signals": 3271,
+            "fills": 591,
+            "closed": 588,
+            "avg": -0.011491356463836706,
+            "win": 0.25
+          }
+        },
+        "yearly": {
+          "2020": -0.18953695905087142,
+          "2021": 0.23043620551340238,
+          "2022": -0.19381170817659055,
+          "2023": -0.038036167600012716
+        },
+        "trade_mean_month_ci95": [
+          -0.016089618030142864,
+          -0.0006020704028954735
+        ]
+      },
+      "intraday": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 849,
+        "signals": 4668,
+        "price_outcomes": {
+          "open": 3068,
+          "intraday": 1169,
+          "above": 171,
+          "touch_only": 68,
+          "intraday_order_unknown": 145,
+          "queue": 8,
+          "open_invalid": 17,
+          "unavailable": 22
+        },
+        "portfolio_outcomes": {
+          "budget": 2918,
+          "open": 755,
+          "intraday": 281,
+          "already_held": 609,
+          "touch_only": 19,
+          "above": 43,
+          "intraday_order_unknown": 34,
+          "open_invalid": 3,
+          "unavailable": 3,
+          "queue": 3
+        },
+        "fills": 1036,
+        "closed": 1031,
+        "open": 5,
+        "open_mark": 264806.0,
+        "net": -0.26843772428420243,
+        "max_dd": -0.3114883002736547,
+        "trough": "2022-10-28",
+        "fees": 71632.67314784089,
+        "slip_cost": 95853.42613636408,
+        "exposure": 0.47625680314226626,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.1723645629758518,
+        "win": 0.2580019398642095,
+        "mean": -0.009294194294150978,
+        "median": -0.025862615145068046,
+        "delays": 4,
+        "held_actions": 40,
+        "week_four": 121,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1397,
+            "fills": 349,
+            "closed": 347,
+            "avg": -0.010612837104841191,
+            "win": 0.2564841498559078
+          },
+          "standard": {
+            "signals": 3271,
+            "fills": 687,
+            "closed": 684,
+            "avg": -0.008625233686973342,
+            "win": 0.25877192982456143
+          }
+        },
+        "yearly": {
+          "2020": -0.14171725623999953,
+          "2021": 0.016605547879663618,
+          "2022": -0.1577297762321308,
+          "2023": -0.00455562173121582
+        }
+      },
+      "old": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 721,
+        "signals": 2854,
+        "price_outcomes": {
+          "open": 1873,
+          "intraday_skipped": 710,
+          "above": 109,
+          "intraday_order_unknown": 92,
+          "open_invalid": 10,
+          "touch_only": 44,
+          "unavailable": 12,
+          "queue": 4
+        },
+        "portfolio_outcomes": {
+          "budget": 1485,
+          "open": 725,
+          "intraday_skipped": 275,
+          "above": 41,
+          "already_held": 263,
+          "intraday_order_unknown": 32,
+          "touch_only": 21,
+          "open_invalid": 4,
+          "unavailable": 5,
+          "queue": 3
+        },
+        "fills": 725,
+        "closed": 722,
+        "open": 3,
+        "open_mark": 139151.99999999994,
+        "net": -0.3598790296274854,
+        "max_dd": -0.38914267694144333,
+        "trough": "2023-01-17",
+        "fees": 55154.54495711352,
+        "slip_cost": 84254.220334915,
+        "exposure": 0.3993681261761554,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.22871578112481417,
+        "win": 0.23407202216066483,
+        "mean": -0.013584097054453447,
+        "median": -0.0260452366942015,
+        "delays": 5,
+        "held_actions": 30,
+        "week_four": 92,
+        "by_kind": {
+          "standard": {
+            "signals": 2854,
+            "fills": 725,
+            "closed": 722,
+            "avg": -0.013584097054453447,
+            "win": 0.23407202216066483
+          }
+        },
+        "yearly": {
+          "2020": -0.18378122677542452,
+          "2021": -0.013939039918321905,
+          "2022": -0.21481221597531064,
+          "2023": 0.0129270677394
+        }
+      },
+      "free": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 849,
+        "signals": 4668,
+        "price_outcomes": {
+          "open": 3068,
+          "intraday_skipped": 1169,
+          "above": 171,
+          "touch_only": 68,
+          "intraday_order_unknown": 145,
+          "queue": 8,
+          "open_invalid": 17,
+          "unavailable": 22
+        },
+        "portfolio_outcomes": {
+          "budget": 2734,
+          "open": 906,
+          "intraday_skipped": 348,
+          "above": 55,
+          "already_held": 543,
+          "intraday_order_unknown": 44,
+          "open_invalid": 4,
+          "touch_only": 27,
+          "unavailable": 4,
+          "queue": 3
+        },
+        "fills": 906,
+        "closed": 902,
+        "open": 4,
+        "open_mark": 239675.0,
+        "net": -0.07670214373321071,
+        "max_dd": -0.21461723675570188,
+        "trough": "2020-10-30",
+        "fees": 0.0,
+        "slip_cost": -5.663656412544717e-10,
+        "exposure": 0.43806356526605467,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.2188159142256697,
+        "win": 0.2827050997782705,
+        "mean": -0.001896110917085252,
+        "median": -0.01911105173492411,
+        "delays": 5,
+        "held_actions": 36,
+        "week_four": 108,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1397,
+            "fills": 297,
+            "closed": 296,
+            "avg": 0.004964577162177394,
+            "win": 0.30067567567567566
+          },
+          "standard": {
+            "signals": 3271,
+            "fills": 609,
+            "closed": 606,
+            "avg": -0.005247206084513872,
+            "win": 0.2739273927392739
+          }
+        },
+        "yearly": {
+          "2020": -0.1461216096423017,
+          "2021": 0.2875391492297148,
+          "2022": -0.16032263270731417,
+          "2023": 0.00016790467363514416
+        }
+      },
+      "double_slip": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 849,
+        "signals": 4668,
+        "price_outcomes": {
+          "open": 3068,
+          "intraday_skipped": 1169,
+          "above": 171,
+          "touch_only": 68,
+          "intraday_order_unknown": 145,
+          "queue": 8,
+          "open_invalid": 17,
+          "unavailable": 22
+        },
+        "portfolio_outcomes": {
+          "budget": 2741,
+          "open": 900,
+          "intraday_skipped": 350,
+          "above": 55,
+          "already_held": 540,
+          "intraday_order_unknown": 46,
+          "open_invalid": 4,
+          "touch_only": 23,
+          "unavailable": 5,
+          "queue": 4
+        },
+        "fills": 900,
+        "closed": 896,
+        "open": 4,
+        "open_mark": 192303.0,
+        "net": -0.257135016354229,
+        "max_dd": -0.2911117974952986,
+        "trough": "2023-12-28",
+        "fees": 69632.23030163541,
+        "slip_cost": 126008.35822847525,
+        "exposure": 0.43807466732692013,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.20633870858351488,
+        "win": 0.24553571428571427,
+        "mean": -0.010502844654062688,
+        "median": -0.026267095059747836,
+        "delays": 5,
+        "held_actions": 33,
+        "week_four": 104,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1397,
+            "fills": 299,
+            "closed": 298,
+            "avg": -0.001856693345437236,
+            "win": 0.27181208053691275
+          },
+          "standard": {
+            "signals": 3271,
+            "fills": 601,
+            "closed": 598,
+            "avg": -0.014811461861371025,
+            "win": 0.23244147157190637
+          }
+        },
+        "yearly": {
+          "2020": -0.19317890106127522,
+          "2021": 0.25698266216609333,
+          "2022": -0.2193586551641995,
+          "2023": -0.06167820433081739
+        }
+      },
+      "risk6": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 797,
+        "signals": 4066,
+        "price_outcomes": {
+          "open": 2653,
+          "intraday_skipped": 1018,
+          "above": 154,
+          "touch_only": 65,
+          "intraday_order_unknown": 137,
+          "queue": 5,
+          "open_invalid": 16,
+          "unavailable": 18
+        },
+        "portfolio_outcomes": {
+          "budget": 2349,
+          "open": 819,
+          "intraday_skipped": 331,
+          "above": 53,
+          "already_held": 438,
+          "intraday_order_unknown": 42,
+          "open_invalid": 3,
+          "touch_only": 23,
+          "unavailable": 5,
+          "queue": 3
+        },
+        "fills": 819,
+        "closed": 815,
+        "open": 4,
+        "open_mark": 201351.0,
+        "net": -0.2563020299746016,
+        "max_dd": -0.2791135404305548,
+        "trough": "2023-12-28",
+        "fees": 67500.02429278387,
+        "slip_cost": 103796.65340909145,
+        "exposure": 0.42266996369298854,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.22931049744833876,
+        "win": 0.24294478527607363,
+        "mean": -0.008741047659450905,
+        "median": -0.024499018311527565,
+        "delays": 6,
+        "held_actions": 34,
+        "week_four": 95,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1238,
+            "fills": 264,
+            "closed": 263,
+            "avg": 0.00021787645346922567,
+            "win": 0.26996197718631176
+          },
+          "standard": {
+            "signals": 2828,
+            "fills": 555,
+            "closed": 552,
+            "avg": -0.013009520561077709,
+            "win": 0.23007246376811594
+          }
+        },
+        "yearly": {
+          "2020": -0.19642668703000066,
+          "2021": 0.25442339291950966,
+          "2022": -0.21780762108840357,
+          "2023": -0.05677920637894307
+        }
+      },
+      "risk10": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 865,
+        "signals": 4961,
+        "price_outcomes": {
+          "open": 3237,
+          "intraday_skipped": 1251,
+          "above": 200,
+          "touch_only": 71,
+          "intraday_order_unknown": 148,
+          "queue": 14,
+          "open_invalid": 17,
+          "unavailable": 23
+        },
+        "portfolio_outcomes": {
+          "budget": 2960,
+          "open": 922,
+          "intraday_skipped": 350,
+          "above": 68,
+          "already_held": 575,
+          "intraday_order_unknown": 45,
+          "queue": 5,
+          "open_invalid": 4,
+          "touch_only": 28,
+          "unavailable": 4
+        },
+        "fills": 922,
+        "closed": 918,
+        "open": 4,
+        "open_mark": 177771.0,
+        "net": -0.31460001389899483,
+        "max_dd": -0.3203648892330746,
+        "trough": "2023-12-28",
+        "fees": 66740.93051127245,
+        "slip_cost": 104688.70811288523,
+        "exposure": 0.4436584576736482,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.2071960345389371,
+        "win": 0.24836601307189543,
+        "mean": -0.01009538313441459,
+        "median": -0.02665652855169337,
+        "delays": 6,
+        "held_actions": 31,
+        "week_four": 110,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1460,
+            "fills": 305,
+            "closed": 304,
+            "avg": -0.01432567468051048,
+            "win": 0.24671052631578946
+          },
+          "standard": {
+            "signals": 3501,
+            "fills": 617,
+            "closed": 614,
+            "avg": -0.008000906538301968,
+            "win": 0.249185667752443
+          }
+        },
+        "yearly": {
+          "2020": -0.17707364093895883,
+          "2021": 0.11162123476255315,
+          "2022": -0.195961319781065,
+          "2023": -0.06814285058041591
+        }
+      },
+      "standard": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 753,
+        "signals": 3271,
+        "price_outcomes": {
+          "open": 2136,
+          "intraday_skipped": 829,
+          "above": 124,
+          "touch_only": 51,
+          "intraday_order_unknown": 101,
+          "queue": 5,
+          "open_invalid": 11,
+          "unavailable": 14
+        },
+        "portfolio_outcomes": {
+          "budget": 1759,
+          "open": 790,
+          "intraday_skipped": 299,
+          "above": 45,
+          "already_held": 308,
+          "touch_only": 24,
+          "queue": 3,
+          "intraday_order_unknown": 36,
+          "open_invalid": 3,
+          "unavailable": 4
+        },
+        "fills": 790,
+        "closed": 787,
+        "open": 3,
+        "open_mark": 133936.0,
+        "net": -0.3833557886402409,
+        "max_dd": -0.3929843696031394,
+        "trough": "2023-12-28",
+        "fees": 58637.86981308954,
+        "slip_cost": 88488.48628582283,
+        "exposure": 0.4070908653947686,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.22762632952660844,
+        "win": 0.23761118170266837,
+        "mean": -0.013316363276105104,
+        "median": -0.02602071827634478,
+        "delays": 7,
+        "held_actions": 29,
+        "week_four": 97,
+        "by_kind": {
+          "standard": {
+            "signals": 3271,
+            "fills": 790,
+            "closed": 787,
+            "avg": -0.013316363276105104,
+            "win": 0.23761118170266837
+          }
+        },
+        "yearly": {
+          "2020": -0.1548758366309958,
+          "2021": -0.05663394005733413,
+          "2022": -0.19718481670489496,
+          "2023": -0.03657410493756896
+        }
+      },
+      "premium_standard": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 734,
+        "signals": 3112,
+        "price_outcomes": {
+          "open": 2852,
+          "intraday_skipped": 177,
+          "above": 32,
+          "queue": 5,
+          "intraday_order_unknown": 19,
+          "open_invalid": 10,
+          "unavailable": 13,
+          "touch_only": 4
+        },
+        "portfolio_outcomes": {
+          "budget": 1777,
+          "open": 892,
+          "above": 10,
+          "already_held": 361,
+          "queue": 3,
+          "intraday_skipped": 52,
+          "intraday_order_unknown": 8,
+          "unavailable": 5,
+          "open_invalid": 2,
+          "touch_only": 2
+        },
+        "fills": 892,
+        "closed": 887,
+        "open": 5,
+        "open_mark": 272708.0,
+        "net": -0.2322403053354407,
+        "max_dd": -0.2996264446381598,
+        "trough": "2022-10-28",
+        "fees": 67467.37762077668,
+        "slip_cost": 112437.23659402799,
+        "exposure": 0.43578990166270715,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.19272905951560182,
+        "win": 0.24351747463359638,
+        "mean": -0.00714350978280132,
+        "median": -0.02554889592336107,
+        "delays": 5,
+        "held_actions": 39,
+        "week_four": 119,
+        "by_kind": {
+          "standard": {
+            "signals": 3112,
+            "fills": 892,
+            "closed": 887,
+            "avg": -0.00714350978280132,
+            "win": 0.24351747463359638
+          }
+        },
+        "yearly": {
+          "2020": -0.10339926529284216,
+          "2021": 0.041890732284702414,
+          "2022": -0.19258485129634384,
+          "2023": 0.017904771934284858
+        }
+      },
+      "hash_order": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 849,
+        "signals": 4668,
+        "price_outcomes": {
+          "open": 3068,
+          "intraday_skipped": 1169,
+          "above": 171,
+          "touch_only": 68,
+          "intraday_order_unknown": 145,
+          "queue": 8,
+          "open_invalid": 17,
+          "unavailable": 22
+        },
+        "portfolio_outcomes": {
+          "budget": 2754,
+          "open": 891,
+          "intraday_skipped": 351,
+          "above": 52,
+          "intraday_order_unknown": 45,
+          "already_held": 536,
+          "queue": 3,
+          "open_invalid": 6,
+          "touch_only": 23,
+          "unavailable": 7
+        },
+        "fills": 891,
+        "closed": 888,
+        "open": 3,
+        "open_mark": 151668.99999999994,
+        "net": -0.40073550055127594,
+        "max_dd": -0.4101593570945733,
+        "trough": "2023-12-28",
+        "fees": 62341.172654696325,
+        "slip_cost": 94666.1660769835,
+        "exposure": 0.43471652543005057,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.22332083231906585,
+        "win": 0.24774774774774774,
+        "mean": -0.011868448076342063,
+        "median": -0.025856801516939587,
+        "delays": 6,
+        "held_actions": 46,
+        "week_four": 103,
+        "by_kind": {
+          "reclaim": {
+            "signals": 1397,
+            "fills": 299,
+            "closed": 298,
+            "avg": -0.010954303174347434,
+            "win": 0.2684563758389262
+          },
+          "standard": {
+            "signals": 3271,
+            "fills": 592,
+            "closed": 590,
+            "avg": -0.0123301687217563,
+            "win": 0.23728813559322035
+          }
+        },
+        "yearly": {
+          "2020": -0.14816995802302468,
+          "2021": -0.11688840863010075,
+          "2022": -0.1227869436530038,
+          "2023": -0.09187647548117417
+        }
+      }
+    },
+    "late": {
+      "base": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 557,
+        "signals": 3188,
+        "price_outcomes": {
+          "open": 2016,
+          "intraday_skipped": 804,
+          "intraday_order_unknown": 98,
+          "above": 190,
+          "touch_only": 45,
+          "open_invalid": 14,
+          "unavailable": 16,
+          "queue": 5
+        },
+        "portfolio_outcomes": {
+          "open": 574,
+          "intraday_skipped": 182,
+          "already_held": 350,
+          "budget": 1999,
+          "touch_only": 9,
+          "intraday_order_unknown": 22,
+          "above": 43,
+          "open_invalid": 2,
+          "unavailable": 5,
+          "queue": 2
+        },
+        "fills": 574,
+        "closed": 571,
+        "open": 3,
+        "open_mark": 147353.0,
+        "net": -0.1399596611877879,
+        "max_dd": -0.20557048794197819,
+        "trough": "2026-11-23",
+        "fees": 36121.388424481316,
+        "slip_cost": 80696.548041587,
+        "exposure": 0.42284511827147825,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.06073237335940207,
+        "win": 0.25569176882662,
+        "mean": -0.007289098079311766,
+        "median": -0.024340121079919785,
+        "delays": 1,
+        "held_actions": 26,
+        "week_four": 81,
+        "by_kind": {
+          "reclaim": {
+            "signals": 787,
+            "fills": 167,
+            "closed": 164,
+            "avg": -0.012400296462377098,
+            "win": 0.2621951219512195
+          },
+          "standard": {
+            "signals": 2401,
+            "fills": 407,
+            "closed": 407,
+            "avg": -0.00522954885370313,
+            "win": 0.25307125307125306
+          }
+        },
+        "yearly": {
+          "2024": -0.008082077883874716,
+          "2025": -0.08908727386584636,
+          "2026": -0.048154820444052615
+        },
+        "trade_mean_month_ci95": [
+          -0.0166107617023735,
+          0.00283889110375457
+        ]
+      },
+      "intraday": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 557,
+        "signals": 3188,
+        "price_outcomes": {
+          "open": 2016,
+          "intraday": 804,
+          "intraday_order_unknown": 98,
+          "above": 190,
+          "touch_only": 45,
+          "open_invalid": 14,
+          "unavailable": 16,
+          "queue": 5
+        },
+        "portfolio_outcomes": {
+          "open": 516,
+          "intraday": 154,
+          "already_held": 375,
+          "budget": 2060,
+          "intraday_order_unknown": 24,
+          "above": 42,
+          "touch_only": 8,
+          "open_invalid": 2,
+          "unavailable": 5,
+          "queue": 2
+        },
+        "fills": 670,
+        "closed": 667,
+        "open": 3,
+        "open_mark": 151237.0,
+        "net": -0.11558354775707658,
+        "max_dd": -0.24191637981021186,
+        "trough": "2026-11-23",
+        "fees": 40617.46224638957,
+        "slip_cost": 82619.98812351565,
+        "exposure": 0.4462266536130804,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.0829356878790859,
+        "win": 0.2563718140929535,
+        "mean": -0.007108020282166904,
+        "median": -0.025029068492292028,
+        "delays": 1,
+        "held_actions": 27,
+        "week_four": 86,
+        "by_kind": {
+          "reclaim": {
+            "signals": 787,
+            "fills": 198,
+            "closed": 195,
+            "avg": -0.010318772648282567,
+            "win": 0.2717948717948718
+          },
+          "standard": {
+            "signals": 2401,
+            "fills": 472,
+            "closed": 472,
+            "avg": -0.005781544198708104,
+            "win": 0.25
+          }
+        },
+        "yearly": {
+          "2024": 0.10795657869292197,
+          "2025": -0.12849813952813594,
+          "2026": -0.08406268208671774
+        }
+      },
+      "old": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 487,
+        "signals": 2141,
+        "price_outcomes": {
+          "open": 1344,
+          "intraday_skipped": 542,
+          "intraday_order_unknown": 58,
+          "touch_only": 35,
+          "above": 140,
+          "open_invalid": 8,
+          "queue": 5,
+          "unavailable": 9
+        },
+        "portfolio_outcomes": {
+          "open": 479,
+          "intraday_skipped": 158,
+          "already_held": 197,
+          "budget": 1235,
+          "intraday_order_unknown": 16,
+          "above": 38,
+          "touch_only": 10,
+          "open_invalid": 2,
+          "unavailable": 4,
+          "queue": 2
+        },
+        "fills": 479,
+        "closed": 477,
+        "open": 2,
+        "open_mark": 158680.0,
+        "net": -0.07126439965465436,
+        "max_dd": -0.187800912785844,
+        "trough": "2025-12-31",
+        "fees": 32471.196232264814,
+        "slip_cost": 71459.4599443692,
+        "exposure": 0.3861286419628913,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.0865319529750126,
+        "win": 0.25366876310272535,
+        "mean": -0.005504958540645566,
+        "median": -0.025253757473191696,
+        "delays": 3,
+        "held_actions": 24,
+        "week_four": 72,
+        "by_kind": {
+          "standard": {
+            "signals": 2141,
+            "fills": 479,
+            "closed": 477,
+            "avg": -0.005504958540645566,
+            "win": 0.25366876310272535
+          }
+        },
+        "yearly": {
+          "2024": 0.049779107718695315,
+          "2025": -0.12472740986867292,
+          "2026": 0.010766499796870166
+        }
+      },
+      "free": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 557,
+        "signals": 3188,
+        "price_outcomes": {
+          "open": 2016,
+          "intraday_skipped": 804,
+          "intraday_order_unknown": 98,
+          "above": 190,
+          "touch_only": 45,
+          "open_invalid": 14,
+          "unavailable": 16,
+          "queue": 5
+        },
+        "portfolio_outcomes": {
+          "open": 584,
+          "intraday_skipped": 179,
+          "already_held": 365,
+          "budget": 1967,
+          "touch_only": 9,
+          "above": 49,
+          "intraday_order_unknown": 26,
+          "open_invalid": 2,
+          "unavailable": 5,
+          "queue": 2
+        },
+        "fills": 584,
+        "closed": 581,
+        "open": 3,
+        "open_mark": 164602.0,
+        "net": -0.02207653290586331,
+        "max_dd": -0.1770431656233944,
+        "trough": "2026-11-23",
+        "fees": 0.0,
+        "slip_cost": -3.1039615322470127e-10,
+        "exposure": 0.4240862888820058,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.058384175601473576,
+        "win": 0.2977624784853701,
+        "mean": -0.0010162870390472414,
+        "median": -0.018571428571428572,
+        "delays": 1,
+        "held_actions": 27,
+        "week_four": 84,
+        "by_kind": {
+          "reclaim": {
+            "signals": 787,
+            "fills": 174,
+            "closed": 171,
+            "avg": -0.005459657718737595,
+            "win": 0.29239766081871343
+          },
+          "standard": {
+            "signals": 2401,
+            "fills": 410,
+            "closed": 410,
+            "avg": 0.0008369236590675165,
+            "win": 0.3
+          }
+        },
+        "yearly": {
+          "2024": 0.040640144843496984,
+          "2025": -0.053931227118323766,
+          "2026": -0.006697372192953077
+        }
+      },
+      "double_slip": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 557,
+        "signals": 3188,
+        "price_outcomes": {
+          "open": 2016,
+          "intraday_skipped": 804,
+          "intraday_order_unknown": 98,
+          "above": 190,
+          "touch_only": 45,
+          "open_invalid": 14,
+          "unavailable": 16,
+          "queue": 5
+        },
+        "portfolio_outcomes": {
+          "open": 579,
+          "intraday_skipped": 182,
+          "already_held": 347,
+          "budget": 1990,
+          "touch_only": 10,
+          "above": 45,
+          "intraday_order_unknown": 24,
+          "open_invalid": 3,
+          "unavailable": 6,
+          "queue": 2
+        },
+        "fills": 579,
+        "closed": 576,
+        "open": 3,
+        "open_mark": 142369.0,
+        "net": -0.16501962169181872,
+        "max_dd": -0.2109560244704548,
+        "trough": "2026-11-23",
+        "fees": 35687.21656388423,
+        "slip_cost": 96020.68040621428,
+        "exposure": 0.42205886694263733,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.059415223137768036,
+        "win": 0.2552083333333333,
+        "mean": -0.007949202058656192,
+        "median": -0.0251298235644129,
+        "delays": 0,
+        "held_actions": 26,
+        "week_four": 83,
+        "by_kind": {
+          "reclaim": {
+            "signals": 787,
+            "fills": 169,
+            "closed": 166,
+            "avg": -0.010412074813780576,
+            "win": 0.26506024096385544
+          },
+          "standard": {
+            "signals": 2401,
+            "fills": 410,
+            "closed": 410,
+            "avg": -0.006952038943166808,
+            "win": 0.25121951219512195
+          }
+        },
+        "yearly": {
+          "2024": -0.011836865248339934,
+          "2025": -0.10275389695196269,
+          "2026": -0.058249105458622275
+        }
+      },
+      "risk6": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 525,
+        "signals": 2793,
+        "price_outcomes": {
+          "open": 1752,
+          "intraday_skipped": 710,
+          "intraday_order_unknown": 96,
+          "above": 160,
+          "touch_only": 42,
+          "open_invalid": 14,
+          "unavailable": 15,
+          "queue": 4
+        },
+        "portfolio_outcomes": {
+          "open": 511,
+          "intraday_skipped": 170,
+          "budget": 1738,
+          "already_held": 288,
+          "intraday_order_unknown": 26,
+          "above": 43,
+          "touch_only": 8,
+          "unavailable": 6,
+          "queue": 1,
+          "open_invalid": 2
+        },
+        "fills": 511,
+        "closed": 508,
+        "open": 3,
+        "open_mark": 159425.0,
+        "net": -0.06176111811985818,
+        "max_dd": -0.15968284677747147,
+        "trough": "2026-11-23",
+        "fees": 36111.945884309534,
+        "slip_cost": 82295.57338109046,
+        "exposure": 0.4090277556803626,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.08517843238859024,
+        "win": 0.2559055118110236,
+        "mean": -0.00444874284876345,
+        "median": -0.022915225195667188,
+        "delays": 0,
+        "held_actions": 26,
+        "week_four": 77,
+        "by_kind": {
+          "reclaim": {
+            "signals": 715,
+            "fills": 153,
+            "closed": 150,
+            "avg": -0.005833021044169689,
+            "win": 0.26666666666666666
+          },
+          "standard": {
+            "signals": 2078,
+            "fills": 358,
+            "closed": 358,
+            "avg": -0.0038687380182859748,
+            "win": 0.25139664804469275
+          }
+        },
+        "yearly": {
+          "2024": 0.06585992271119023,
+          "2025": -0.10370374338575272,
+          "2026": -0.017886430696976152
+        }
+      },
+      "risk10": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 571,
+        "signals": 3386,
+        "price_outcomes": {
+          "open": 2142,
+          "intraday_skipped": 851,
+          "intraday_order_unknown": 99,
+          "above": 208,
+          "touch_only": 45,
+          "open_invalid": 15,
+          "unavailable": 17,
+          "queue": 9
+        },
+        "portfolio_outcomes": {
+          "open": 597,
+          "intraday_skipped": 186,
+          "already_held": 393,
+          "budget": 2119,
+          "touch_only": 10,
+          "intraday_order_unknown": 27,
+          "above": 43,
+          "open_invalid": 3,
+          "unavailable": 6,
+          "queue": 2
+        },
+        "fills": 597,
+        "closed": 594,
+        "open": 3,
+        "open_mark": 142271.0,
+        "net": -0.15390289374491317,
+        "max_dd": -0.22478633038974938,
+        "trough": "2026-11-23",
+        "fees": 35731.315592385516,
+        "slip_cost": 80581.69175416187,
+        "exposure": 0.43064337052512686,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.06100606920042817,
+        "win": 0.2542087542087542,
+        "mean": -0.007639562057635159,
+        "median": -0.024848197505690006,
+        "delays": 0,
+        "held_actions": 27,
+        "week_four": 86,
+        "by_kind": {
+          "reclaim": {
+            "signals": 825,
+            "fills": 175,
+            "closed": 172,
+            "avg": -0.011906559944543703,
+            "win": 0.2558139534883721
+          },
+          "standard": {
+            "signals": 2561,
+            "fills": 422,
+            "closed": 422,
+            "avg": -0.005900406520790919,
+            "win": 0.25355450236966826
+          }
+        },
+        "yearly": {
+          "2024": -0.040065063651000266,
+          "2025": -0.0882857082922005,
+          "2026": -0.033237827169924405
+        }
+      },
+      "standard": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 503,
+        "signals": 2401,
+        "price_outcomes": {
+          "open": 1490,
+          "intraday_skipped": 628,
+          "intraday_order_unknown": 64,
+          "touch_only": 38,
+          "above": 157,
+          "open_invalid": 9,
+          "queue": 5,
+          "unavailable": 10
+        },
+        "portfolio_outcomes": {
+          "open": 506,
+          "intraday_skipped": 174,
+          "budget": 1402,
+          "already_held": 237,
+          "intraday_order_unknown": 21,
+          "open_invalid": 3,
+          "above": 42,
+          "touch_only": 10,
+          "unavailable": 4,
+          "queue": 2
+        },
+        "fills": 506,
+        "closed": 504,
+        "open": 2,
+        "open_mark": 148617.0,
+        "net": -0.13002966952148443,
+        "max_dd": -0.23283528693392785,
+        "trough": "2026-11-25",
+        "fees": 33164.95552864482,
+        "slip_cost": 74194.92153916247,
+        "exposure": 0.3926532686292839,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.07885817422781671,
+        "win": 0.24404761904761904,
+        "mean": -0.007144072056183066,
+        "median": -0.02460961486878055,
+        "delays": 3,
+        "held_actions": 23,
+        "week_four": 77,
+        "by_kind": {
+          "standard": {
+            "signals": 2401,
+            "fills": 506,
+            "closed": 504,
+            "avg": -0.007144072056183066,
+            "win": 0.24404761904761904
+          }
+        },
+        "yearly": {
+          "2024": 0.03848783767634045,
+          "2025": -0.13146605714274084,
+          "2026": -0.03546890894338006
+        }
+      },
+      "premium_standard": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 493,
+        "signals": 2301,
+        "price_outcomes": {
+          "open": 2082,
+          "intraday_skipped": 136,
+          "above": 41,
+          "intraday_order_unknown": 16,
+          "open_invalid": 9,
+          "touch_only": 4,
+          "queue": 4,
+          "unavailable": 9
+        },
+        "portfolio_outcomes": {
+          "open": 601,
+          "budget": 1388,
+          "already_held": 266,
+          "intraday_skipped": 24,
+          "above": 13,
+          "open_invalid": 2,
+          "unavailable": 4,
+          "queue": 1,
+          "intraday_order_unknown": 1,
+          "touch_only": 1
+        },
+        "fills": 601,
+        "closed": 599,
+        "open": 2,
+        "open_mark": 144543.0,
+        "net": -0.10656216457565681,
+        "max_dd": -0.27616340643108084,
+        "trough": "2026-11-25",
+        "fees": 37493.39339390189,
+        "slip_cost": 91757.38713694763,
+        "exposure": 0.4167244882623245,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.09196341842972289,
+        "win": 0.24874791318864775,
+        "mean": -0.007462323421888449,
+        "median": -0.026565663586956,
+        "delays": 5,
+        "held_actions": 31,
+        "week_four": 83,
+        "by_kind": {
+          "standard": {
+            "signals": 2301,
+            "fills": 601,
+            "closed": 599,
+            "avg": -0.007462323421888449,
+            "win": 0.24874791318864775
+          }
+        },
+        "yearly": {
+          "2024": 0.14076804751007077,
+          "2025": -0.1802960950641318,
+          "2026": -0.04454554922254084
+        }
+      },
+      "hash_order": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 557,
+        "signals": 3188,
+        "price_outcomes": {
+          "intraday_skipped": 804,
+          "open": 2016,
+          "intraday_order_unknown": 98,
+          "above": 190,
+          "touch_only": 45,
+          "open_invalid": 14,
+          "unavailable": 16,
+          "queue": 5
+        },
+        "portfolio_outcomes": {
+          "intraday_skipped": 192,
+          "open": 584,
+          "already_held": 317,
+          "budget": 1996,
+          "intraday_order_unknown": 31,
+          "above": 48,
+          "open_invalid": 4,
+          "touch_only": 9,
+          "unavailable": 5,
+          "queue": 2
+        },
+        "fills": 584,
+        "closed": 582,
+        "open": 2,
+        "open_mark": 106511.0,
+        "net": -0.0333825448043813,
+        "max_dd": -0.20895223249460781,
+        "trough": "2026-11-23",
+        "fees": 39977.2991001839,
+        "slip_cost": 87427.30632354211,
+        "exposure": 0.4261560696872886,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": 0.06189261730352191,
+        "win": 0.25945017182130586,
+        "mean": -0.006828789268600896,
+        "median": -0.02424772893757382,
+        "delays": 4,
+        "held_actions": 30,
+        "week_four": 74,
+        "by_kind": {
+          "reclaim": {
+            "signals": 787,
+            "fills": 182,
+            "closed": 180,
+            "avg": -0.012448680889678293,
+            "win": 0.25555555555555554
+          },
+          "standard": {
+            "signals": 2401,
+            "fills": 402,
+            "closed": 402,
+            "avg": -0.004312419886028925,
+            "win": 0.26119402985074625
+          }
+        },
+        "yearly": {
+          "2024": 0.09176937245687267,
+          "2025": -0.03272615618406294,
+          "2026": -0.08467719581046795
+        }
+      }
+    }
+  },
+  "etf": {
+    "full": {
+      "base": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 167,
+        "signals": 191,
+        "price_outcomes": {
+          "open": 116,
+          "intraday_skipped": 45,
+          "open_invalid": 9,
+          "above": 12,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 78,
+          "intraday_skipped": 26,
+          "already_held": 63,
+          "open_invalid": 6,
+          "above": 9,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 78,
+        "closed": 77,
+        "open": 1,
+        "open_mark": 50264.5,
+        "net": -0.031006567500000304,
+        "max_dd": -0.051644720751858775,
+        "trough": "2025-08-01",
+        "fees": 3725.9675000000007,
+        "slip_cost": 10964.399999999872,
+        "exposure": 0.032915522113920154,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.002544075461776485,
+        "win": 0.23376623376623376,
+        "mean": -0.004610477579497897,
+        "median": -0.013063424088112119,
+        "delays": 0,
+        "held_actions": 2,
+        "week_four": 10,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 95,
+            "fills": 38,
+            "closed": 38,
+            "avg": -0.0058584109099441735,
+            "win": 0.2631578947368421
+          },
+          "standard": {
+            "signals": 96,
+            "fills": 40,
+            "closed": 39,
+            "avg": -0.003394542539575883,
+            "win": 0.20512820512820512
+          }
+        },
+        "yearly": {
+          "2020": -0.007064679925000261,
+          "2021": -0.01247436643110289,
+          "2022": -0.008700271067374366,
+          "2023": 0.003474340693388811,
+          "2024": -0.015034102433799545,
+          "2025": 0.0027166373140166122,
+          "2026": 0.005867606593900954
+        },
+        "trade_mean_month_ci95": [
+          -0.012869979130063009,
+          0.005281481790531356
+        ]
+      },
+      "intraday": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 167,
+        "signals": 191,
+        "price_outcomes": {
+          "open": 116,
+          "intraday": 45,
+          "open_invalid": 9,
+          "above": 12,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 67,
+          "intraday": 24,
+          "already_held": 80,
+          "above": 8,
+          "touch_only": 2,
+          "open_invalid": 4,
+          "intraday_order_unknown": 5,
+          "unavailable": 1
+        },
+        "fills": 91,
+        "closed": 90,
+        "open": 1,
+        "open_mark": 50405.09999999998,
+        "net": -0.02842530949999955,
+        "max_dd": -0.06491978269999943,
+        "trough": "2025-08-01",
+        "fees": 4312.209499999999,
+        "slip_cost": 11134.299999999848,
+        "exposure": 0.03979088463447493,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.011560807256124184,
+        "win": 0.2111111111111111,
+        "mean": -0.003679084992492576,
+        "median": -0.013148516290662104,
+        "delays": 0,
+        "held_actions": 2,
+        "week_four": 12,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 95,
+            "fills": 41,
+            "closed": 41,
+            "avg": -0.009422786411524704,
+            "win": 0.17073170731707318
+          },
+          "standard": {
+            "signals": 96,
+            "fills": 50,
+            "closed": 49,
+            "avg": 0.001126869256085326,
+            "win": 0.24489795918367346
+          }
+        },
+        "yearly": {
+          "2020": -0.015456370675000053,
+          "2021": -0.01597511116473649,
+          "2022": -0.008758025486553689,
+          "2023": 0.0012535867792429212,
+          "2024": -0.015403458696146788,
+          "2025": 0.001879332044695925,
+          "2026": 0.024324713860918834
+        }
+      },
+      "old": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 77,
+        "signals": 84,
+        "price_outcomes": {
+          "intraday_skipped": 23,
+          "above": 6,
+          "open": 52,
+          "touch_only": 1,
+          "unavailable": 1,
+          "intraday_order_unknown": 1
+        },
+        "portfolio_outcomes": {
+          "intraday_skipped": 19,
+          "above": 5,
+          "open": 42,
+          "already_held": 15,
+          "touch_only": 1,
+          "unavailable": 1,
+          "intraday_order_unknown": 1
+        },
+        "fills": 42,
+        "closed": 42,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.024060318599999908,
+        "max_dd": -0.04302480629999983,
+        "trough": "2025-08-01",
+        "fees": 2009.5185999999999,
+        "slip_cost": 5440.699999999868,
+        "exposure": 0.019971641021900962,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.007057388981162482,
+        "win": 0.19047619047619047,
+        "mean": -0.00615555072799321,
+        "median": -0.0180437880063401,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 6,
+        "by_kind": {
+          "standard": {
+            "signals": 84,
+            "fills": 42,
+            "closed": 42,
+            "avg": -0.00615555072799321,
+            "win": 0.19047619047619047
+          }
+        },
+        "yearly": {
+          "2020": -0.0076147360500000705,
+          "2021": -0.014317571956323882,
+          "2022": -0.002381697484352685,
+          "2023": 0.003996571099756929,
+          "2024": -0.01379961853304379,
+          "2025": 0.0014596249049205756,
+          "2026": 0.008580127200657817
+        }
+      },
+      "free": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 167,
+        "signals": 191,
+        "price_outcomes": {
+          "open": 116,
+          "intraday_skipped": 45,
+          "open_invalid": 9,
+          "above": 12,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 78,
+          "intraday_skipped": 26,
+          "already_held": 63,
+          "open_invalid": 6,
+          "above": 9,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 78,
+        "closed": 77,
+        "open": 1,
+        "open_mark": 51037.80000000005,
+        "net": -0.016311900000000712,
+        "max_dd": -0.041244831323630105,
+        "trough": "2025-08-01",
+        "fees": 0.0,
+        "slip_cost": -8.619771563189715e-11,
+        "exposure": 0.03291445734883529,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.0025399131940827546,
+        "win": 0.2857142857142857,
+        "mean": -0.0026366165782986967,
+        "median": -0.011086474501108667,
+        "delays": 0,
+        "held_actions": 2,
+        "week_four": 10,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 95,
+            "fills": 38,
+            "closed": 38,
+            "avg": -0.00379640058983957,
+            "win": 0.3157894736842105
+          },
+          "standard": {
+            "signals": 96,
+            "fills": 40,
+            "closed": 39,
+            "avg": -0.0015065706183357947,
+            "win": 0.2564102564102564
+          }
+        },
+        "yearly": {
+          "2020": -0.006202399999999941,
+          "2021": -0.00985019484852856,
+          "2022": -0.006028911335623999,
+          "2023": 0.004903708914235638,
+          "2024": -0.012781926276885236,
+          "2025": 0.0058429828347501545,
+          "2026": 0.007899147799024231
+        }
+      },
+      "double_slip": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 167,
+        "signals": 191,
+        "price_outcomes": {
+          "open": 116,
+          "intraday_skipped": 45,
+          "open_invalid": 9,
+          "above": 12,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 78,
+          "intraday_skipped": 26,
+          "already_held": 63,
+          "open_invalid": 6,
+          "above": 9,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 78,
+        "closed": 77,
+        "open": 1,
+        "open_mark": 49983.30000000005,
+        "net": -0.03581978374999972,
+        "max_dd": -0.055207328275708734,
+        "trough": "2025-08-01",
+        "fees": 3716.983749999998,
+        "slip_cost": 15802.099999999913,
+        "exposure": 0.032917017860396434,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.0025445467787225118,
+        "win": 0.23376623376623376,
+        "mean": -0.005282283952990522,
+        "median": -0.013063424088112008,
+        "delays": 0,
+        "held_actions": 2,
+        "week_four": 10,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 95,
+            "fills": 38,
+            "closed": 38,
+            "avg": -0.006562055258604915,
+            "win": 0.2631578947368421
+          },
+          "standard": {
+            "signals": 96,
+            "fills": 40,
+            "closed": 39,
+            "avg": -0.004035327296238038,
+            "win": 0.20512820512820512
+          }
+        },
+        "yearly": {
+          "2020": -0.007457687274999958,
+          "2021": -0.013617500107267255,
+          "2022": -0.009612007639128062,
+          "2023": 0.0029668092805612556,
+          "2024": -0.01537113575499549,
+          "2025": 0.0015385869221353765,
+          "2026": 0.005383262015555612
+        }
+      },
+      "risk6": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 161,
+        "signals": 184,
+        "price_outcomes": {
+          "open": 112,
+          "intraday_skipped": 42,
+          "open_invalid": 9,
+          "above": 12,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 75,
+          "intraday_skipped": 24,
+          "already_held": 59,
+          "open_invalid": 7,
+          "above": 10,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 75,
+        "closed": 74,
+        "open": 1,
+        "open_mark": 50475.40000000002,
+        "net": -0.026903282300000053,
+        "max_dd": -0.05164378930293556,
+        "trough": "2025-08-01",
+        "fees": 3624.6823,
+        "slip_cost": 10608.39999999986,
+        "exposure": 0.0316973708886823,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.0013916341122269804,
+        "win": 0.24324324324324326,
+        "mean": -0.003935803600791738,
+        "median": -0.013148516290662049,
+        "delays": 0,
+        "held_actions": 2,
+        "week_four": 10,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 94,
+            "fills": 37,
+            "closed": 37,
+            "avg": -0.005721228406273204,
+            "win": 0.2702702702702703
+          },
+          "standard": {
+            "signals": 90,
+            "fills": 38,
+            "closed": 37,
+            "avg": -0.0021503787953102717,
+            "win": 0.21621621621621623
+          }
+        },
+        "yearly": {
+          "2020": -0.007064679925000261,
+          "2021": -0.01247436643110289,
+          "2022": -0.008700271067374366,
+          "2023": 0.0034752993947333444,
+          "2024": -0.015034088070502105,
+          "2025": 0.006093474769274909,
+          "2026": 0.006735686475891178
+        }
+      },
+      "risk10": {
+        "start": "2020-01-02",
+        "end": "2026-11-25",
+        "sessions": 1671,
+        "signal_days": 169,
+        "signals": 193,
+        "price_outcomes": {
+          "open": 116,
+          "intraday_skipped": 46,
+          "open_invalid": 9,
+          "above": 13,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 78,
+          "intraday_skipped": 26,
+          "already_held": 64,
+          "open_invalid": 6,
+          "above": 10,
+          "intraday_order_unknown": 6,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 78,
+        "closed": 77,
+        "open": 1,
+        "open_mark": 50264.5,
+        "net": -0.031006567500000304,
+        "max_dd": -0.051644720751858775,
+        "trough": "2025-08-01",
+        "fees": 3725.9675000000007,
+        "slip_cost": 10964.399999999872,
+        "exposure": 0.032915522113920154,
+        "benchmark": -0.06117286091362728,
+        "exposure_benchmark": -0.002544075461776485,
+        "win": 0.23376623376623376,
+        "mean": -0.004610477579497897,
+        "median": -0.013063424088112119,
+        "delays": 0,
+        "held_actions": 2,
+        "week_four": 10,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 96,
+            "fills": 38,
+            "closed": 38,
+            "avg": -0.0058584109099441735,
+            "win": 0.2631578947368421
+          },
+          "standard": {
+            "signals": 97,
+            "fills": 40,
+            "closed": 39,
+            "avg": -0.003394542539575883,
+            "win": 0.20512820512820512
+          }
+        },
+        "yearly": {
+          "2020": -0.007064679925000261,
+          "2021": -0.01247436643110289,
+          "2022": -0.008700271067374366,
+          "2023": 0.003474340693388811,
+          "2024": -0.015034102433799545,
+          "2025": 0.0027166373140166122,
+          "2026": 0.005867606593900954
+        }
+      }
+    },
+    "early": {
+      "base": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 89,
+        "signals": 100,
+        "price_outcomes": {
+          "open": 65,
+          "intraday_skipped": 18,
+          "open_invalid": 3,
+          "above": 7,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 42,
+          "intraday_skipped": 11,
+          "already_held": 32,
+          "open_invalid": 2,
+          "above": 6,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 42,
+        "closed": 42,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.024604839925000066,
+        "max_dd": -0.030421435638081307,
+        "trough": "2023-02-07",
+        "fees": 2036.9399249999992,
+        "slip_cost": 5500.099999999929,
+        "exposure": 0.028707197499623065,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": 0.00076775261183748,
+        "win": 0.2619047619047619,
+        "mean": -0.005875324642096745,
+        "median": -0.013054662896301139,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 6,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 52,
+            "fills": 24,
+            "closed": 24,
+            "avg": -0.002775824919590955,
+            "win": 0.375
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 18,
+            "closed": 18,
+            "avg": -0.010007990938771132,
+            "win": 0.1111111111111111
+          }
+        },
+        "yearly": {
+          "2020": -0.007064679925000261,
+          "2021": -0.01247436643110289,
+          "2022": -0.008700271067374366,
+          "2023": 0.003474340693388811
+        },
+        "trade_mean_month_ci95": [
+          -0.015335685972240061,
+          0.0026602397672832127
+        ]
+      },
+      "intraday": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 89,
+        "signals": 100,
+        "price_outcomes": {
+          "open": 65,
+          "intraday": 18,
+          "open_invalid": 3,
+          "above": 7,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 38,
+          "intraday": 11,
+          "already_held": 38,
+          "above": 6,
+          "touch_only": 2,
+          "open_invalid": 1,
+          "intraday_order_unknown": 3,
+          "unavailable": 1
+        },
+        "fills": 49,
+        "closed": 49,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.03846561722499986,
+        "max_dd": -0.04164288714999975,
+        "trough": "2023-02-07",
+        "fees": 2349.717225,
+        "slip_cost": 5631.099999999921,
+        "exposure": 0.032260742829442,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.005947491338328725,
+        "win": 0.20408163265306123,
+        "mean": -0.007794996937117636,
+        "median": -0.013233608493211979,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 7,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 52,
+            "fills": 25,
+            "closed": 25,
+            "avg": -0.00779154739173916,
+            "win": 0.24
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 24,
+            "closed": 24,
+            "avg": -0.007798590213553548,
+            "win": 0.16666666666666666
+          }
+        },
+        "yearly": {
+          "2020": -0.015456370675000053,
+          "2021": -0.01597511116473649,
+          "2022": -0.008758025486553689,
+          "2023": 0.0012535867792429212
+        }
+      },
+      "old": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 39,
+        "signals": 42,
+        "price_outcomes": {
+          "intraday_skipped": 10,
+          "above": 3,
+          "open": 27,
+          "touch_only": 1,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "intraday_skipped": 8,
+          "above": 3,
+          "open": 21,
+          "already_held": 8,
+          "touch_only": 1,
+          "unavailable": 1
+        },
+        "fills": 21,
+        "closed": 21,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.02025296259999987,
+        "max_dd": -0.026157976974999775,
+        "trough": "2023-02-07",
+        "fees": 1012.3626000000003,
+        "slip_cost": 2381.4999999999213,
+        "exposure": 0.016884756321032122,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": -0.0019511861893980464,
+        "win": 0.14285714285714285,
+        "mean": -0.009703204910535172,
+        "median": -0.01589710406905298,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 3,
+        "by_kind": {
+          "standard": {
+            "signals": 42,
+            "fills": 21,
+            "closed": 21,
+            "avg": -0.009703204910535172,
+            "win": 0.14285714285714285
+          }
+        },
+        "yearly": {
+          "2020": -0.0076147360500000705,
+          "2021": -0.014317571956323882,
+          "2022": -0.002381697484352685,
+          "2023": 0.003996571099756929
+        }
+      },
+      "free": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 89,
+        "signals": 100,
+        "price_outcomes": {
+          "open": 65,
+          "intraday_skipped": 18,
+          "open_invalid": 3,
+          "above": 7,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 42,
+          "intraday_skipped": 11,
+          "already_held": 32,
+          "open_invalid": 2,
+          "above": 6,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 42,
+        "closed": 42,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.01712780000000036,
+        "max_dd": -0.024918221618739467,
+        "trough": "2023-02-06",
+        "fees": 0.0,
+        "slip_cost": -5.900835375882707e-11,
+        "exposure": 0.02870472060859535,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": 0.0007739023126247524,
+        "win": 0.3333333333333333,
+        "mean": -0.004030254812863764,
+        "median": -0.011021050221324602,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 6,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 52,
+            "fills": 24,
+            "closed": 24,
+            "avg": -0.0008361139718522139,
+            "win": 0.4166666666666667
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 18,
+            "closed": 18,
+            "avg": -0.008289109267545829,
+            "win": 0.2222222222222222
+          }
+        },
+        "yearly": {
+          "2020": -0.006202399999999941,
+          "2021": -0.00985019484852856,
+          "2022": -0.006028911335623999,
+          "2023": 0.004903708914235638
+        }
+      },
+      "double_slip": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 89,
+        "signals": 100,
+        "price_outcomes": {
+          "open": 65,
+          "intraday_skipped": 18,
+          "open_invalid": 3,
+          "above": 7,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 42,
+          "intraday_skipped": 11,
+          "already_held": 32,
+          "open_invalid": 2,
+          "above": 6,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 42,
+        "closed": 42,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.02750737562499983,
+        "max_dd": -0.032807895979856116,
+        "trough": "2023-03-10",
+        "fees": 2034.2756250000002,
+        "slip_cost": 8425.699999999933,
+        "exposure": 0.028713058697123595,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": 0.0007718558318150492,
+        "win": 0.2619047619047619,
+        "mean": -0.006604357687839798,
+        "median": -0.013054662896301084,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 6,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 52,
+            "fills": 24,
+            "closed": 24,
+            "avg": -0.0035400557938860314,
+            "win": 0.375
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 18,
+            "closed": 18,
+            "avg": -0.010690093546444821,
+            "win": 0.1111111111111111
+          }
+        },
+        "yearly": {
+          "2020": -0.007457687274999958,
+          "2021": -0.013617500107267255,
+          "2022": -0.009612007639128062,
+          "2023": 0.0029668092805612556
+        }
+      },
+      "risk6": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 86,
+        "signals": 97,
+        "price_outcomes": {
+          "open": 63,
+          "intraday_skipped": 17,
+          "open_invalid": 3,
+          "above": 7,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 41,
+          "intraday_skipped": 10,
+          "already_held": 31,
+          "open_invalid": 2,
+          "above": 6,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 41,
+        "closed": 41,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.024603908050000123,
+        "max_dd": -0.030421435638081307,
+        "trough": "2023-02-07",
+        "fees": 2000.5080499999992,
+        "slip_cost": 5358.099999999928,
+        "exposure": 0.027918371882052304,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": 0.001992458876036274,
+        "win": 0.2682926829268293,
+        "mean": -0.006018313311407377,
+        "median": -0.013063424088112119,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 6,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 52,
+            "fills": 24,
+            "closed": 24,
+            "avg": -0.002775824919590955,
+            "win": 0.375
+          },
+          "standard": {
+            "signals": 45,
+            "fills": 17,
+            "closed": 17,
+            "avg": -0.010595943982207031,
+            "win": 0.11764705882352941
+          }
+        },
+        "yearly": {
+          "2020": -0.007064679925000261,
+          "2021": -0.01247436643110289,
+          "2022": -0.008700271067374366,
+          "2023": 0.0034752993947333444
+        }
+      },
+      "risk10": {
+        "start": "2020-01-02",
+        "end": "2023-12-29",
+        "sessions": 970,
+        "signal_days": 89,
+        "signals": 100,
+        "price_outcomes": {
+          "open": 65,
+          "intraday_skipped": 18,
+          "open_invalid": 3,
+          "above": 7,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "portfolio_outcomes": {
+          "open": 42,
+          "intraday_skipped": 11,
+          "already_held": 32,
+          "open_invalid": 2,
+          "above": 6,
+          "intraday_order_unknown": 4,
+          "touch_only": 2,
+          "unavailable": 1
+        },
+        "fills": 42,
+        "closed": 42,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.024604839925000066,
+        "max_dd": -0.030421435638081307,
+        "trough": "2023-02-07",
+        "fees": 2036.9399249999992,
+        "slip_cost": 5500.099999999929,
+        "exposure": 0.028707197499623065,
+        "benchmark": -0.17367254782960517,
+        "exposure_benchmark": 0.00076775261183748,
+        "win": 0.2619047619047619,
+        "mean": -0.005875324642096745,
+        "median": -0.013054662896301139,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 6,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 52,
+            "fills": 24,
+            "closed": 24,
+            "avg": -0.002775824919590955,
+            "win": 0.375
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 18,
+            "closed": 18,
+            "avg": -0.010007990938771132,
+            "win": 0.1111111111111111
+          }
+        },
+        "yearly": {
+          "2020": -0.007064679925000261,
+          "2021": -0.01247436643110289,
+          "2022": -0.008700271067374366,
+          "2023": 0.003474340693388811
+        }
+      }
+    },
+    "late": {
+      "base": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 78,
+        "signals": 91,
+        "price_outcomes": {
+          "open": 51,
+          "intraday_skipped": 27,
+          "open_invalid": 6,
+          "intraday_order_unknown": 2,
+          "above": 5
+        },
+        "portfolio_outcomes": {
+          "open": 36,
+          "intraday_skipped": 15,
+          "already_held": 31,
+          "open_invalid": 4,
+          "intraday_order_unknown": 2,
+          "above": 3
+        },
+        "fills": 36,
+        "closed": 35,
+        "open": 1,
+        "open_mark": 51529.90000000002,
+        "net": -0.006523171175000231,
+        "max_dd": -0.029400769798875626,
+        "trough": "2025-08-01",
+        "fees": 1731.8711749999998,
+        "slip_cost": 5602.99999999995,
+        "exposure": 0.03875064276648131,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": -0.0032887571196862364,
+        "win": 0.2,
+        "mean": -0.0030906129526612042,
+        "median": -0.013233690324286118,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 4,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 43,
+            "fills": 14,
+            "closed": 14,
+            "avg": -0.011138761293446939,
+            "win": 0.07142857142857142
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 22,
+            "closed": 21,
+            "avg": 0.0022748192745292847,
+            "win": 0.2857142857142857
+          }
+        },
+        "yearly": {
+          "2024": -0.01502974992500028,
+          "2025": 0.0027422431030723615,
+          "2026": 0.005878019341668317
+        },
+        "trade_mean_month_ci95": [
+          -0.0169201916493321,
+          0.016527339002025174
+        ]
+      },
+      "intraday": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 78,
+        "signals": 91,
+        "price_outcomes": {
+          "open": 51,
+          "intraday": 27,
+          "open_invalid": 6,
+          "intraday_order_unknown": 2,
+          "above": 5
+        },
+        "portfolio_outcomes": {
+          "open": 29,
+          "intraday": 13,
+          "already_held": 42,
+          "open_invalid": 3,
+          "intraday_order_unknown": 2,
+          "above": 2
+        },
+        "fills": 42,
+        "closed": 41,
+        "open": 1,
+        "open_mark": 52373.5,
+        "net": 0.010453302599999326,
+        "max_dd": -0.030905698931236736,
+        "trough": "2025-08-01",
+        "fees": 2040.7973999999997,
+        "slip_cost": 5722.999999999927,
+        "exposure": 0.05022220379056383,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": -0.005628936505205906,
+        "win": 0.21951219512195122,
+        "mean": 0.0012398646450684468,
+        "median": -0.012977764868981612,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 5,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 43,
+            "fills": 16,
+            "closed": 16,
+            "avg": -0.011974826687254747,
+            "win": 0.0625
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 26,
+            "closed": 25,
+            "avg": 0.00969726709775529,
+            "win": 0.32
+          }
+        },
+        "yearly": {
+          "2024": -0.015403495599999983,
+          "2025": 0.0018886157087594224,
+          "2026": 0.024326754638606563
+        }
+      },
+      "old": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 38,
+        "signals": 42,
+        "price_outcomes": {
+          "intraday_skipped": 13,
+          "open": 25,
+          "intraday_order_unknown": 1,
+          "above": 3
+        },
+        "portfolio_outcomes": {
+          "intraday_skipped": 11,
+          "open": 21,
+          "already_held": 7,
+          "intraday_order_unknown": 1,
+          "above": 2
+        },
+        "fills": 21,
+        "closed": 21,
+        "open": 0,
+        "open_mark": 0.0,
+        "net": -0.0038519908750003218,
+        "max_dd": -0.024611168170745934,
+        "trough": "2025-10-17",
+        "fees": 1017.4908749999997,
+        "slip_cost": 3121.6999999999484,
+        "exposure": 0.0242415905615961,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": -0.00510122758931264,
+        "win": 0.23809523809523808,
+        "mean": -0.0026067531989944943,
+        "median": -0.019668370578588168,
+        "delays": 0,
+        "held_actions": 0,
+        "week_four": 3,
+        "by_kind": {
+          "standard": {
+            "signals": 42,
+            "fills": 21,
+            "closed": 21,
+            "avg": -0.0026067531989944943,
+            "win": 0.23809523809523808
+          }
+        },
+        "yearly": {
+          "2024": -0.013790651475000248,
+          "2025": 0.001472035300791985,
+          "2026": 0.0085929533589848
+        }
+      },
+      "free": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 78,
+        "signals": 91,
+        "price_outcomes": {
+          "open": 51,
+          "intraday_skipped": 27,
+          "open_invalid": 6,
+          "intraday_order_unknown": 2,
+          "above": 5
+        },
+        "portfolio_outcomes": {
+          "open": 36,
+          "intraday_skipped": 15,
+          "already_held": 31,
+          "open_invalid": 4,
+          "intraday_order_unknown": 2,
+          "above": 3
+        },
+        "fills": 36,
+        "closed": 35,
+        "open": 1,
+        "open_mark": 51881.40000000002,
+        "net": 0.000869100000000067,
+        "max_dd": -0.02834865066024128,
+        "trough": "2025-12-17",
+        "fees": 0.0,
+        "slip_cost": -2.7688962234151404e-11,
+        "exposure": 0.03873998740377843,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": -0.0032960702650957074,
+        "win": 0.22857142857142856,
+        "mean": -0.0009618883836690724,
+        "median": -0.011086474501108667,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 4,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 43,
+            "fills": 14,
+            "closed": 14,
+            "avg": -0.008872361338614259,
+            "win": 0.14285714285714285
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 22,
+            "closed": 21,
+            "avg": 0.004311760252961052,
+            "win": 0.2857142857142857
+          }
+        },
+        "yearly": {
+          "2024": -0.012767100000000031,
+          "2025": 0.00585424168906834,
+          "2026": 0.007911985791919873
+        }
+      },
+      "double_slip": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 78,
+        "signals": 91,
+        "price_outcomes": {
+          "open": 51,
+          "intraday_skipped": 27,
+          "open_invalid": 6,
+          "intraday_order_unknown": 2,
+          "above": 5
+        },
+        "portfolio_outcomes": {
+          "open": 36,
+          "intraday_skipped": 15,
+          "already_held": 31,
+          "open_invalid": 4,
+          "intraday_order_unknown": 2,
+          "above": 3
+        },
+        "fills": 36,
+        "closed": 35,
+        "open": 1,
+        "open_mark": 51389.30000000005,
+        "net": -0.008508837424999416,
+        "max_dd": -0.030292247918306425,
+        "trough": "2025-08-01",
+        "fees": 1730.0374250000002,
+        "slip_cost": 7583.499999999984,
+        "exposure": 0.03875026132531373,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": -0.0032698694454598165,
+        "win": 0.2,
+        "mean": -0.0036931183515209395,
+        "median": -0.013782268718534496,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 4,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 43,
+            "fills": 14,
+            "closed": 14,
+            "avg": -0.011744391691137676,
+            "win": 0.07142857142857142
+          },
+          "standard": {
+            "signals": 48,
+            "fills": 22,
+            "closed": 21,
+            "avg": 0.0016743972082235517,
+            "win": 0.2857142857142857
+          }
+        },
+        "yearly": {
+          "2024": -0.015369466424999922,
+          "2025": 0.0015800282156108736,
+          "2026": 0.005379191634981906
+        }
+      },
+      "risk6": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 75,
+        "signals": 87,
+        "price_outcomes": {
+          "open": 49,
+          "intraday_skipped": 25,
+          "open_invalid": 6,
+          "intraday_order_unknown": 2,
+          "above": 5
+        },
+        "portfolio_outcomes": {
+          "open": 34,
+          "intraday_skipped": 14,
+          "already_held": 28,
+          "open_invalid": 5,
+          "intraday_order_unknown": 2,
+          "above": 4
+        },
+        "fills": 34,
+        "closed": 33,
+        "open": 1,
+        "open_mark": 51740.80000000005,
+        "net": -0.002356898775000449,
+        "max_dd": -0.029400769798875626,
+        "trough": "2025-08-01",
+        "fees": 1665.298775,
+        "slip_cost": 5383.2999999999365,
+        "exposure": 0.03693147001504969,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": -0.003368604729630853,
+        "win": 0.21212121212121213,
+        "mean": -0.0013474436742632785,
+        "median": -0.013233690324286007,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 4,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 42,
+            "fills": 13,
+            "closed": 13,
+            "avg": -0.011159237140496133,
+            "win": 0.07692307692307693
+          },
+          "standard": {
+            "signals": 45,
+            "fills": 21,
+            "closed": 20,
+            "avg": 0.005030222078788077,
+            "win": 0.3
+          }
+        },
+        "yearly": {
+          "2024": -0.01502974992500028,
+          "2025": 0.006118511040857477,
+          "2026": 0.006706681384281765
+        }
+      },
+      "risk10": {
+        "start": "2024-01-02",
+        "end": "2026-11-25",
+        "sessions": 701,
+        "signal_days": 80,
+        "signals": 93,
+        "price_outcomes": {
+          "open": 51,
+          "intraday_skipped": 28,
+          "open_invalid": 6,
+          "above": 6,
+          "intraday_order_unknown": 2
+        },
+        "portfolio_outcomes": {
+          "open": 36,
+          "intraday_skipped": 15,
+          "already_held": 32,
+          "above": 4,
+          "open_invalid": 4,
+          "intraday_order_unknown": 2
+        },
+        "fills": 36,
+        "closed": 35,
+        "open": 1,
+        "open_mark": 51529.90000000002,
+        "net": -0.006523171175000231,
+        "max_dd": -0.029400769798875626,
+        "trough": "2025-08-01",
+        "fees": 1731.8711749999998,
+        "slip_cost": 5602.99999999995,
+        "exposure": 0.03875064276648131,
+        "benchmark": 0.1511607091548246,
+        "exposure_benchmark": -0.0032887571196862364,
+        "win": 0.2,
+        "mean": -0.0030906129526612042,
+        "median": -0.013233690324286118,
+        "delays": 0,
+        "held_actions": 1,
+        "week_four": 4,
+        "by_kind": {
+          "etf_retest": {
+            "signals": 44,
+            "fills": 14,
+            "closed": 14,
+            "avg": -0.011138761293446939,
+            "win": 0.07142857142857142
+          },
+          "standard": {
+            "signals": 49,
+            "fills": 22,
+            "closed": 21,
+            "avg": 0.0022748192745292847,
+            "win": 0.2857142857142857
+          }
+        },
+        "yearly": {
+          "2024": -0.01502974992500028,
+          "2025": 0.0027422431030723615,
+          "2026": 0.005878019341668317
+        }
+      }
+    }
+  },
+  "coverage": {
+    "stocks": 240,
+    "from_date": "2019-12-02",
+    "to_date": "2026-11-25",
+    "last_before_end": [
+      "sh.600306",
+      "sh.600978",
+      "sh.600321",
+      "sh.600193",
+      "sh.603388",
+      "sz.002473",
+      "sz.000004",
+      "sh.600696",
+      "sz.000835",
+      "sh.600093",
+      "sh.600890",
+      "sz.000616",
+      "sh.600317",
+      "sz.002618",
+      "sz.000040",
+      "sz.000585",
+      "sz.002781"
+    ],
+    "stock_action_bars": 1193,
+    "common_etf_first": "2021-04-28",
+    "frozen_input_sha256": "980d263938b8a8259be44d664dad0f153a4868625d5c8702bcb781b4c70bb3bf"
+  }
+}

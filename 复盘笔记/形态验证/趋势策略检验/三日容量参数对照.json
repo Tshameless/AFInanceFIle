@@ -1,0 +1,68 @@
+{
+  "行业前5": [
+    {
+      "day": "2026-12-04",
+      "active": 7,
+      "pending": 0,
+      "entries": []
+    },
+    {
+      "day": "2026-12-07",
+      "active": 7,
+      "pending": 3,
+      "entries": [
+        "512480"
+      ]
+    },
+    {
+      "day": "2026-12-08",
+      "active": 8,
+      "pending": 0,
+      "entries": []
+    }
+  ],
+  "行业容量前2": [
+    {
+      "day": "2026-12-04",
+      "active": 5,
+      "pending": 0,
+      "entries": []
+    },
+    {
+      "day": "2026-12-07",
+      "active": 5,
+      "pending": 2,
+      "entries": [
+        "512480"
+      ]
+    },
+    {
+      "day": "2026-12-08",
+      "active": 8,
+      "pending": 0,
+      "entries": []
+    }
+  ],
+  "仅当日有效": [
+    {
+      "day": "2026-12-04",
+      "active": 7,
+      "pending": 0,
+      "entries": []
+    },
+    {
+      "day": "2026-12-07",
+      "active": 3,
+      "pending": 0,
+      "entries": [
+        "512480"
+      ]
+    },
+    {
+      "day": "2026-12-08",
+      "active": 10,
+      "pending": 0,
+      "entries": []
+    }
+  ]
+}
