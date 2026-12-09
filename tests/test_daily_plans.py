@@ -218,3 +218,22 @@ class DailyPlanTests(unittest.TestCase):
         rows[-1][0] = rows[-2][0]
         with self.assertRaises(ValueError):
             read()
+
+    def test_reclaim_and_etf_promote_to_formal_entries_within_eight_percent(self):
+        base = {"return_20": 1, "close": 20, "ma5": 19.9, "ma10": 19.8, "ma20": 19.7,
+                "low": 19.2, "high": 20.1, "open": 19.3, "change_1": 2.0, "ma10_deviation": 1.0,
+                "amount_floor": 6e8, "volume_lots": [100, 80, 110], "confirmed": False, "stop": 19.4}
+        quotes = {c: dict(base) for c in swing.NAMES}
+        quotes["512480"].update(return_20=6, etf_pullback=True, low=19.6)
+        quotes["600171"] = {**base, "reclaimed": True, "low": 19.0, "stop": 19.4}
+        market = {"quotes": quotes, "hot_review": {
+            "rows": [{"code": "600171", "name": "上海贝岭", "close": 20, "rank": 12}], "pending": []}}
+        items = swing.plan_items(market)
+        ids = {i["id"]: i for i in items}
+        self.assertIn("entry_512480", ids)
+        self.assertIn("entry_600171", ids)
+        self.assertEqual(ids["entry_512480"]["variant"], "etf_retest")
+        self.assertEqual(ids["entry_600171"]["variant"], "reclaim")
+        self.assertEqual(ids["entry_600171"]["stop"], 19.0)
+        self.assertIn("限价买入", ids["entry_600171"]["check"])
+        self.assertIn("限价买入", ids["entry_512480"]["check"])

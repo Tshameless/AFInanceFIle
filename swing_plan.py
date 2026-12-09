@@ -54,7 +54,7 @@ def metrics(bars):
     ma5, ma10, ma20 = (sum(closes[-n:]) / n for n in (5, 10, 20))
     p5, p10, p20 = (sum(closes[-n-1:-1]) / n for n in (5, 10, 20))
     retest = (any(prev_low <= line <= prev_high for line in (p5, p10, p20))
-              and prev >= max(p10, p20) and prev_vol < bars[-3][4])
+              and prev >= p20 and prev_vol < bars[-3][4])
     confirmation = retest and close > ma5 > ma10 > ma20 and close > opening and close > prev and volume > prev_vol
     return {
         "open": float(opening), "high": float(high), "low": float(low), "close": float(close),
@@ -161,7 +161,7 @@ def amount_text(q):
             ("已确认达到 5 亿元。" if q["amount_floor"] >= 500_000_000 else "是否达到 5 亿元待核实。"))
 
 
-def entry_item(code, q, sector, stock=None, variant="baseline"):
+def entry_item(code, q, sector, stock=None, variant="baseline", executable=None):
     cap, stop = q["close"], q["stop"]
     labels = {"baseline": "回踩确认", "premium": "收盘价加 1%", "reclaim": "破底收回", "etf_retest": "ETF 回踩 MA10"}
     if variant == "premium":
@@ -190,17 +190,17 @@ def entry_item(code, q, sector, stock=None, variant="baseline"):
         shape += f"基准上限 {q['close']:g} 元。"
     if "change_1" in q:
         shape += f"确认日涨跌 {q['change_1']:+.2f}%，相对 MA10 乖离 {q['ma10_deviation']:+.2f}%。"
-    if variant == "baseline" and distance > 8:
+    if variant in ("baseline", "reclaim", "etf_retest") and executable is not False and distance > 8:
         return {
             "id": "wide_stop_" + code, "code": code, "variant": "wide_stop",
             **({"capacity_basis": capacity_basis} if capacity_basis else {}),
-            "title": f"{stock['name'] if stock else NAMES[code]}（{code}）回踩确认，仅观察",
+            "title": f"{stock['name'] if stock else NAMES[code]}（{code}）{labels[variant]}，仅观察",
             "cap": cap, "stop": stop, "signal_close": q["close"], "risk_pct": float(distance), "wide_stop": True,
             "planned_quantity": 0,
-            "expectation": origin + shape + f"确认收盘 {cap:g} 元，回踩低点 {stop:g} 元，止损距离 {distance:.2f}%，超过 8% 上限。",
+            "expectation": origin + shape + f"确认收盘 {cap:g} 元，失效价 {stop:g} 元，止损距离 {distance:.2f}%，超过 8% 上限。",
             "check": "下一交易日记录形态表现。本次计划开仓数量为零，后续按新的收盘信号重新筛选。",
         }
-    watch = variant != "baseline"
+    watch = (variant != "baseline") if executable is None else (not executable)
     return {
         "id": ("entry" if not watch else variant) + "_" + code, "code": code,
         **({"capacity_basis": capacity_basis} if capacity_basis else {}),
@@ -261,13 +261,25 @@ def plan_items(market, comparisons=False):
                 studies.append(baseline)
             else:
                 items.append(baseline)
+        elif stock and q.get("reclaimed"):
+            reclaim_item = entry_item(code, q, sector, stock, "reclaim", executable=not comparisons)
+            if reclaim_item["wide_stop"]:
+                studies.append(reclaim_item)
+            elif not comparisons:
+                items.append(reclaim_item)
+        elif not stock and q.get("etf_pullback"):
+            etf_item = entry_item(code, q, sector, variant="etf_retest", executable=not comparisons)
+            if etf_item["wide_stop"]:
+                studies.append(etf_item)
+            elif not comparisons:
+                items.append(etf_item)
         if comparisons:
             if stock and q["confirmed"]:
                 studies.append(entry_item(code, q, sector, stock, "premium"))
             elif stock and q.get("reclaimed"):
-                studies.append(entry_item(code, q, sector, stock, "reclaim"))
+                studies.append(entry_item(code, q, sector, stock, "reclaim", executable=False))
             elif not stock and q.get("etf_pullback"):
-                studies.append(entry_item(code, q, sector, variant="etf_retest"))
+                studies.append(entry_item(code, q, sector, variant="etf_retest", executable=False))
     if comparisons:
         return studies
     if not any(i.get("code") for i in items):
