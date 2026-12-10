@@ -2422,7 +2422,7 @@
   },
   "hot_review": {
     "date": "2026-12-09",
-    "captured": "2026-12-09T18:30:13+08:00",
+    "captured": "2026-12-09T21:30:12+08:00",
     "rank_time": "2026-12-09 18:28:00",
     "previous": "2026-12-08",
     "rows": [
@@ -2470,14 +2470,14 @@
           {
             "type": "行业",
             "name": "电网设备",
-            "rank": 18,
+            "rank": 10,
             "change": -0.1599,
             "breadth": "1家涨停"
           },
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           }
@@ -2626,21 +2626,21 @@
           {
             "type": "行业",
             "name": "软件开发",
-            "rank": 16,
+            "rank": 15,
             "change": -0.2931,
             "breadth": "1家涨停"
           },
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -2697,14 +2697,14 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           }
@@ -2754,14 +2754,14 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -2826,17 +2826,17 @@
         "heat": [
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
+            "name": "华为概念",
+            "rank": 8,
+            "change": -1.0836,
+            "breadth": "15家涨停"
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 11,
-            "change": -1.0836,
-            "breadth": "15家涨停"
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
           }
         ],
         "notices": []
@@ -2887,7 +2887,7 @@
             "url": "https://data.eastmoney.com/notices/detail/603122/AN202612091832525741.html"
           },
           {
-            "time": "2026-12-02 15:33:34",
+            "time": "2026-12-02 15:33:33",
             "title": "合富中国:投资者关系活动记录表(2026年12月1日)",
             "url": "https://data.eastmoney.com/notices/detail/603122/AN202612021832296094.html"
           }
@@ -2934,7 +2934,7 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           }
@@ -2994,7 +2994,7 @@
           {
             "type": "概念",
             "name": "海峡两岸",
-            "rank": 20,
+            "rank": 19,
             "change": -0.9492,
             "breadth": "6家涨停"
           }
@@ -3105,14 +3105,14 @@
           {
             "type": "概念",
             "name": "光刻机",
-            "rank": 2,
+            "rank": 4,
             "change": 1.2306,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           }
@@ -3161,7 +3161,7 @@
           {
             "type": "行业",
             "name": "软件开发",
-            "rank": 16,
+            "rank": 15,
             "change": -0.2931,
             "breadth": "1家涨停"
           },
@@ -3174,24 +3174,17 @@
           },
           {
             "type": "概念",
-            "name": "华为昇腾",
-            "rank": 3,
-            "change": -1.3981,
-            "breadth": "1家涨停"
-          },
-          {
-            "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
+            "name": "华为昇腾",
+            "rank": 3,
+            "change": -1.3981,
+            "breadth": "1家涨停"
           },
           {
             "type": "概念",
@@ -3203,14 +3196,21 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
+          },
+          {
+            "type": "概念",
             "name": "商业航天",
-            "rank": 12,
+            "rank": 14,
             "change": -1.0537,
             "breadth": "4家涨停"
           }
@@ -3355,23 +3355,16 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 9,
+            "rank": 17,
             "change": -0.8663,
             "breadth": "1家涨停"
           },
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
           },
           {
             "type": "概念",
@@ -3379,6 +3372,13 @@
             "rank": 7,
             "change": 1.5657,
             "breadth": "2家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
           }
         ],
         "notices": [
@@ -3602,30 +3602,30 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 9,
+            "rank": 17,
             "change": -0.8663,
             "breadth": "1家涨停"
           },
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
-            "name": "商业航天",
+            "name": "芯片概念",
             "rank": 12,
-            "change": -1.0537,
-            "breadth": "4家涨停"
+            "change": -0.6478,
+            "breadth": "15家涨停"
           },
           {
             "type": "概念",
-            "name": "芯片概念",
+            "name": "商业航天",
             "rank": 14,
-            "change": -0.6478,
-            "breadth": "15家涨停"
+            "change": -1.0537,
+            "breadth": "4家涨停"
           }
         ],
         "notices": [
@@ -3692,7 +3692,7 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 9,
+            "rank": 17,
             "change": -0.8663,
             "breadth": "1家涨停"
           },
@@ -3705,13 +3705,6 @@
           },
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
-          },
-          {
-            "type": "概念",
             "name": "电子身份证",
             "rank": 7,
             "change": 1.5657,
@@ -3720,9 +3713,16 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
           }
         ],
         "notices": [
@@ -3778,7 +3778,7 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           }
@@ -3892,7 +3892,7 @@
           {
             "type": "行业",
             "name": "软件开发",
-            "rank": 16,
+            "rank": 15,
             "change": -0.2931,
             "breadth": "1家涨停"
           },
@@ -3906,16 +3906,9 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
           },
           {
             "type": "概念",
@@ -3927,14 +3920,21 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
+          },
+          {
+            "type": "概念",
             "name": "商业航天",
-            "rank": 12,
+            "rank": 14,
             "change": -1.0537,
             "breadth": "4家涨停"
           }
@@ -3990,7 +3990,7 @@
           {
             "type": "行业",
             "name": "房地产",
-            "rank": 15,
+            "rank": 20,
             "change": -2.2272,
             "breadth": null
           }
@@ -4065,35 +4065,35 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
-            "name": "商业航天",
-            "rank": 12,
-            "change": -1.0537,
-            "breadth": "4家涨停"
-          },
-          {
-            "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
+            "name": "商业航天",
+            "rank": 14,
+            "change": -1.0537,
+            "breadth": "4家涨停"
+          },
+          {
+            "type": "概念",
             "name": "东数西算(算力)",
-            "rank": 15,
+            "rank": 18,
             "change": -1.1323,
             "breadth": "7家涨停"
           }
@@ -4162,33 +4162,38 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
-          },
-          {
-            "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
+          },
+          {
+            "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           }
         ],
         "notices": [
+          {
+            "time": "2026-12-09 18:51:09",
+            "title": "电科网安:股票交易异常波动公告",
+            "url": "https://data.eastmoney.com/notices/detail/002268/AN202612091832530701.html"
+          },
           {
             "time": "2026-12-04 19:15:08",
             "title": "电科网安:股票交易异常波动公告",
@@ -4198,11 +4203,6 @@
             "time": "2026-12-04 18:43:18",
             "title": "电科网安:中电科网络安全科技股份有限公司2026年第四次临时股东会决议公告",
             "url": "https://data.eastmoney.com/notices/detail/002268/AN202612041832389340.html"
-          },
-          {
-            "time": "2026-12-04 18:43:18",
-            "title": "电科网安:中电科网络安全科技股份有限公司2026年第四次临时股东会法律意见书",
-            "url": "https://data.eastmoney.com/notices/detail/002268/AN202612041832389351.html"
           }
         ]
       },
@@ -4250,6 +4250,13 @@
         "heat": [
           {
             "type": "概念",
+            "name": "网络安全",
+            "rank": 2,
+            "change": 0.5204,
+            "breadth": "12家涨停"
+          },
+          {
+            "type": "概念",
             "name": "华为昇腾",
             "rank": 3,
             "change": -1.3981,
@@ -4257,22 +4264,15 @@
           },
           {
             "type": "概念",
-            "name": "网络安全",
-            "rank": 4,
-            "change": 0.5204,
-            "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 16,
+            "rank": 17,
             "change": -1.7682,
             "breadth": "2家涨停"
           }
@@ -4344,19 +4344,25 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
         ],
-        "notices": []
+        "notices": [
+          {
+            "time": "2026-12-09 18:44:08",
+            "title": "欧菲光:关于股票交易异常波动的公告",
+            "url": "https://data.eastmoney.com/notices/detail/002456/AN202612091832530439.html"
+          }
+        ]
       },
       {
         "rank": 5,
@@ -4403,14 +4409,14 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           }
@@ -4478,7 +4484,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -4545,6 +4551,13 @@
         "heat": [
           {
             "type": "概念",
+            "name": "网络安全",
+            "rank": 2,
+            "change": 0.5204,
+            "breadth": "12家涨停"
+          },
+          {
+            "type": "概念",
             "name": "华为昇腾",
             "rank": 3,
             "change": -1.3981,
@@ -4552,22 +4565,15 @@
           },
           {
             "type": "概念",
-            "name": "网络安全",
-            "rank": 4,
-            "change": 0.5204,
-            "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           }
@@ -4699,20 +4705,25 @@
           },
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
+            "name": "华为概念",
+            "rank": 8,
+            "change": -1.0836,
+            "breadth": "15家涨停"
           },
           {
             "type": "概念",
-            "name": "华为概念",
-            "rank": 11,
-            "change": -1.0836,
-            "breadth": "15家涨停"
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
           }
         ],
         "notices": [
+          {
+            "time": "2026-12-09 19:43:09",
+            "title": "神州信息:股票交易异常波动公告",
+            "url": "https://data.eastmoney.com/notices/detail/000555/AN202612091832532148.html"
+          },
           {
             "time": "2026-12-09 17:46:07",
             "title": "神州信息:关于公司控股股东进行股票补充质押的公告",
@@ -4722,11 +4733,6 @@
             "time": "2026-12-09 17:46:07",
             "title": "神州信息:关于神州数码信息服务集团股份有限公司申请向特定对象发行股票的审核问询函之回复(修订稿)",
             "url": "https://data.eastmoney.com/notices/detail/000555/AN202612091832527408.html"
-          },
-          {
-            "time": "2026-12-09 17:44:07",
-            "title": "神州信息:关于向特定对象发行股票的审核问询函回复等文件更新的提示性公告",
-            "url": "https://data.eastmoney.com/notices/detail/000555/AN202612091832527320.html"
           }
         ]
       },
@@ -4777,7 +4783,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -4844,6 +4850,13 @@
         "heat": [
           {
             "type": "概念",
+            "name": "网络安全",
+            "rank": 2,
+            "change": 0.5204,
+            "breadth": "12家涨停"
+          },
+          {
+            "type": "概念",
             "name": "华为昇腾",
             "rank": 3,
             "change": -1.3981,
@@ -4851,15 +4864,8 @@
           },
           {
             "type": "概念",
-            "name": "网络安全",
-            "rank": 4,
-            "change": 0.5204,
-            "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -4927,6 +4933,11 @@
         "heat": [],
         "notices": [
           {
+            "time": "2026-12-09 18:36:06",
+            "title": "西安饮食:关于公司股票交易异常波动的公告",
+            "url": "https://data.eastmoney.com/notices/detail/000721/AN202612091832530208.html"
+          },
+          {
             "time": "2026-12-02 19:18:13",
             "title": "西安饮食:西安家和置业有限公司审计报告(希会审字(2026)4690号)",
             "url": "https://data.eastmoney.com/notices/detail/000721/AN202612021832307854.html"
@@ -4935,11 +4946,6 @@
             "time": "2026-12-02 19:18:13",
             "title": "西安饮食:西安饮食股份有限公司拟股权转让事宜涉及的西安家和置业有限公司股东全部权益资产评估报告(中铭评报字［2026］第19151号)",
             "url": "https://data.eastmoney.com/notices/detail/000721/AN202612021832307857.html"
-          },
-          {
-            "time": "2026-12-02 19:18:13",
-            "title": "西安饮食:西安泰晤士酒店管理有限公司审计报告(希会审字(2026)4689号)",
-            "url": "https://data.eastmoney.com/notices/detail/000721/AN202612021832307850.html"
           }
         ]
       },
@@ -4996,42 +5002,42 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
-          },
-          {
-            "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
+          },
+          {
+            "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 16,
+            "rank": 17,
             "change": -1.7682,
             "breadth": "2家涨停"
           }
@@ -5101,7 +5107,7 @@
           {
             "type": "行业",
             "name": "白酒",
-            "rank": 5,
+            "rank": 4,
             "change": -1.4481,
             "breadth": null
           }
@@ -5173,7 +5179,7 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           }
@@ -5225,7 +5231,7 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
@@ -5239,14 +5245,14 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -5315,7 +5321,7 @@
           {
             "type": "行业",
             "name": "软件开发",
-            "rank": 16,
+            "rank": 15,
             "change": -0.2931,
             "breadth": "1家涨停"
           },
@@ -5329,16 +5335,9 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
           },
           {
             "type": "概念",
@@ -5350,9 +5349,16 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
           }
         ],
         "notices": [
@@ -5421,14 +5427,14 @@
           {
             "type": "行业",
             "name": "白酒",
-            "rank": 5,
+            "rank": 4,
             "change": -1.4481,
             "breadth": null
           },
           {
             "type": "概念",
             "name": "白酒概念",
-            "rank": 10,
+            "rank": 11,
             "change": -1.6538,
             "breadth": "2家涨停"
           }
@@ -5486,12 +5492,17 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
         ],
         "notices": [
+          {
+            "time": "2026-12-09 20:20:13",
+            "title": "华映科技:关于持股5%以上股东部分股份被司法处置的预披露公告",
+            "url": "https://data.eastmoney.com/notices/detail/000536/AN202612091832532889.html"
+          },
           {
             "time": "2026-12-07 18:01:12",
             "title": "华映科技:股票交易异常波动公告",
@@ -5556,7 +5567,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -5591,6 +5602,7 @@
         "sources": {
           "腾讯日线": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002467%2Cday%2C2026-10-05%2C2026-12-09%2C64%2C",
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ002467",
+          "同花顺个股热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal",
           "同花顺涨停归因": "https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool?page=1&limit=200&field=199112%2C10%2C9001%2C9002%2C330329%2C133971%2C133970%2C1968584%2C3475914%2C9003%2C9004&filter=HS%2CGEM2STAR&date=20261209&order_field=199112&order_type=0",
           "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.002467&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1",
           "同花顺概念热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept"
@@ -5601,8 +5613,11 @@
         "focus": false,
         "new": false,
         "rank_basis": "上一交易日历史日榜补值",
-        "tags": [],
-        "analysis": "",
+        "tags": [
+          "Web3.0",
+          "云办公"
+        ],
+        "analysis": "1、据2026年11月24日公告，公司已完成向香港全资子公司出资2.91亿元投资款项支付，剩余款项尚需完成后续审核程序后支付，该子公司拟开展海缆业务。 2、据2026年10月9日互动易，公司国际海缆业务正常开展中，自2024年起持续加大海外海底光缆资源采购投入，已建成连接欧洲-亚洲-美洲的数条百G至T级骨干网络。 3、据2026年11月18日互动易，263企业邮箱已自主研发并上线AI反钓鱼系统，反垃圾邮件系统具备URL安全识别能力可主动阻拦恶意URL。 4、据2026年8月29日半年报，公司构建国际海缆+虚拟专网+数据中心+移动网络四位一体的全球智能网络架构。 （免责声明：本内容由AI技术搜集公开信息总结生成，仅供参考，不构成投资建议，以上市公司公告为准）",
         "limit_reason": "海缆+数据中心+网络安全",
         "boards": [
           {
@@ -5622,7 +5637,7 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           }
@@ -5643,6 +5658,7 @@
           "东方财富人气": "https://guba.eastmoney.com/rank/stock?code=SZ000678",
           "同花顺个股热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal",
           "东方财富所属板块": "https://push2.eastmoney.com/api/qt/slist/get?spt=3&secid=0.000678&fields=f12,f14,f3&pn=1&pz=150&fltt=2&np=1",
+          "同花顺行业热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=industry",
           "同花顺概念热榜": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept"
         },
         "issues": [],
@@ -5672,9 +5688,16 @@
         ],
         "heat": [
           {
+            "type": "行业",
+            "name": "汽车零部件",
+            "rank": 19,
+            "change": -0.3795,
+            "breadth": "4家涨停"
+          },
+          {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           }
@@ -5888,23 +5911,33 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
         ],
         "notices": [
           {
-            "time": "2026-12-02 16:37:07",
-            "title": "银宝山新:关于注销合伙企业的进展公告",
-            "url": "https://data.eastmoney.com/notices/detail/002786/AN202612021832301593.html"
+            "time": "2026-12-09 20:30:11",
+            "title": "银宝山新:第五届董事会第三十三次会议决议公告",
+            "url": "https://data.eastmoney.com/notices/detail/002786/AN202612091832533023.html"
+          },
+          {
+            "time": "2026-12-09 20:30:11",
+            "title": "银宝山新:关于公开挂牌转让控股子公司部分股权的进展公告",
+            "url": "https://data.eastmoney.com/notices/detail/002786/AN202612091832533028.html"
+          },
+          {
+            "time": "2026-12-09 20:30:11",
+            "title": "银宝山新:独立董事提名人声明与承诺(兰培珍)",
+            "url": "https://data.eastmoney.com/notices/detail/002786/AN202612091832533030.html"
           }
         ]
       },
@@ -5954,7 +5987,7 @@
           {
             "type": "行业",
             "name": "通信设备",
-            "rank": 9,
+            "rank": 17,
             "change": -0.8663,
             "breadth": "1家涨停"
           },
@@ -5967,13 +6000,6 @@
           },
           {
             "type": "概念",
-            "name": "数字货币",
-            "rank": 6,
-            "change": 0.9094,
-            "breadth": "6家涨停"
-          },
-          {
-            "type": "概念",
             "name": "电子身份证",
             "rank": 7,
             "change": 1.5657,
@@ -5982,9 +6008,16 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
+          },
+          {
+            "type": "概念",
+            "name": "数字货币",
+            "rank": 10,
+            "change": 0.9094,
+            "breadth": "6家涨停"
           }
         ],
         "notices": [
@@ -6046,7 +6079,7 @@
           {
             "type": "行业",
             "name": "元件",
-            "rank": 8,
+            "rank": 9,
             "change": -2.7882,
             "breadth": null
           },
@@ -6059,45 +6092,38 @@
           },
           {
             "type": "概念",
-            "name": "共封装光学(CPO)",
-            "rank": 8,
-            "change": -1.3405,
-            "breadth": "4家涨停"
-          },
-          {
-            "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
+            "name": "共封装光学(CPO)",
+            "rank": 13,
+            "change": -1.3405,
+            "breadth": "4家涨停"
+          },
+          {
+            "type": "概念",
             "name": "商业航天",
-            "rank": 12,
+            "rank": 14,
             "change": -1.0537,
             "breadth": "4家涨停"
           },
           {
             "type": "概念",
             "name": "存储芯片",
-            "rank": 13,
+            "rank": 16,
             "change": -0.5042,
             "breadth": "3家涨停"
-          },
-          {
-            "type": "概念",
-            "name": "PCB概念",
-            "rank": 17,
-            "change": -1.5647,
-            "breadth": "1家涨停"
           }
         ],
         "notices": [
@@ -6205,23 +6231,23 @@
           {
             "type": "行业",
             "name": "半导体",
-            "rank": 3,
+            "rank": 2,
             "change": -0.3195,
             "breadth": "2家涨停"
           },
           {
             "type": "概念",
-            "name": "存储芯片",
-            "rank": 13,
-            "change": -0.5042,
-            "breadth": "3家涨停"
+            "name": "芯片概念",
+            "rank": 12,
+            "change": -0.6478,
+            "breadth": "15家涨停"
           },
           {
             "type": "概念",
-            "name": "芯片概念",
-            "rank": 14,
-            "change": -0.6478,
-            "breadth": "15家涨停"
+            "name": "存储芯片",
+            "rank": 16,
+            "change": -0.5042,
+            "breadth": "3家涨停"
           }
         ],
         "notices": [
@@ -6339,7 +6365,7 @@
           {
             "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           }
@@ -6390,6 +6416,13 @@
         "heat": [
           {
             "type": "概念",
+            "name": "网络安全",
+            "rank": 2,
+            "change": 0.5204,
+            "breadth": "12家涨停"
+          },
+          {
+            "type": "概念",
             "name": "华为昇腾",
             "rank": 3,
             "change": -1.3981,
@@ -6397,36 +6430,29 @@
           },
           {
             "type": "概念",
-            "name": "网络安全",
-            "rank": 4,
-            "change": 0.5204,
-            "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
             "name": "存储芯片",
-            "rank": 13,
+            "rank": 16,
             "change": -0.5042,
             "breadth": "3家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 16,
+            "rank": 17,
             "change": -1.7682,
             "breadth": "2家涨停"
           }
@@ -6494,14 +6520,14 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "东数西算(算力)",
-            "rank": 15,
+            "rank": 18,
             "change": -1.1323,
             "breadth": "7家涨停"
           }
@@ -6628,7 +6654,7 @@
           {
             "type": "概念",
             "name": "商业航天",
-            "rank": 12,
+            "rank": 14,
             "change": -1.0537,
             "breadth": "4家涨停"
           }
@@ -6680,14 +6706,14 @@
           {
             "type": "概念",
             "name": "机器人概念",
-            "rank": 9,
+            "rank": 6,
             "change": -0.6853,
             "breadth": "19家涨停"
           },
           {
             "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           }
@@ -6739,7 +6765,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -6807,7 +6833,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -6870,23 +6896,23 @@
           {
             "type": "概念",
             "name": "网络安全",
-            "rank": 4,
+            "rank": 2,
             "change": 0.5204,
             "breadth": "12家涨停"
           },
           {
             "type": "概念",
-            "name": "商业航天",
+            "name": "芯片概念",
             "rank": 12,
-            "change": -1.0537,
-            "breadth": "4家涨停"
+            "change": -0.6478,
+            "breadth": "15家涨停"
           },
           {
             "type": "概念",
-            "name": "芯片概念",
+            "name": "商业航天",
             "rank": 14,
-            "change": -0.6478,
-            "breadth": "15家涨停"
+            "change": -1.0537,
+            "breadth": "4家涨停"
           }
         ],
         "notices": [
@@ -6948,7 +6974,7 @@
           {
             "type": "行业",
             "name": "半导体",
-            "rank": 3,
+            "rank": 2,
             "change": -0.3195,
             "breadth": "2家涨停"
           },
@@ -6962,7 +6988,7 @@
           {
             "type": "概念",
             "name": "芯片概念",
-            "rank": 14,
+            "rank": 12,
             "change": -0.6478,
             "breadth": "15家涨停"
           }
@@ -7033,7 +7059,7 @@
           {
             "type": "概念",
             "name": "商业航天",
-            "rank": 12,
+            "rank": 14,
             "change": -1.0537,
             "breadth": "4家涨停"
           }
@@ -7098,7 +7124,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -7155,6 +7181,13 @@
         "heat": [
           {
             "type": "概念",
+            "name": "网络安全",
+            "rank": 2,
+            "change": 0.5204,
+            "breadth": "12家涨停"
+          },
+          {
+            "type": "概念",
             "name": "华为昇腾",
             "rank": 3,
             "change": -1.3981,
@@ -7162,22 +7195,15 @@
           },
           {
             "type": "概念",
-            "name": "网络安全",
-            "rank": 4,
-            "change": 0.5204,
-            "breadth": "12家涨停"
-          },
-          {
-            "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           },
           {
             "type": "概念",
             "name": "算力租赁",
-            "rank": 16,
+            "rank": 17,
             "change": -1.7682,
             "breadth": "2家涨停"
           }
@@ -7252,7 +7278,7 @@
           {
             "type": "概念",
             "name": "华为概念",
-            "rank": 11,
+            "rank": 8,
             "change": -1.0836,
             "breadth": "15家涨停"
           }
@@ -7500,7 +7526,7 @@
         "excess5": 3.14936442573428,
         "rank20": 6,
         "excess20": 5.319190511566385,
-        "valid": 42,
+        "valid": 45,
         "above": 17,
         "amount_missing": [],
         "leaders5": [
@@ -7570,13 +7596,28 @@
             "median_amount": 36427100.0
           },
           "000937": {
-            "name": "冀中能源"
+            "name": "冀中能源",
+            "close": 4.08,
+            "ma20": 4.1265,
+            "r5": 0.7407407407407529,
+            "r20": -5.116279069767438,
+            "median_amount": 118283400.0
           },
           "000968": {
-            "name": "蓝焰控股"
+            "name": "蓝焰控股",
+            "close": 5.91,
+            "ma20": 5.978,
+            "r5": -0.8389261744966459,
+            "r20": -9.770992366412212,
+            "median_amount": 76521200.0
           },
           "000983": {
-            "name": "山西焦煤"
+            "name": "山西焦煤",
+            "close": 6.17,
+            "ma20": 6.213,
+            "r5": -0.3231017770597866,
+            "r20": -3.1397174254317095,
+            "median_amount": 308167600.0
           },
           "002278": {
             "name": "神开股份",
@@ -8050,8 +8091,8 @@
         "excess5": 2.5295576564602795,
         "rank20": 7,
         "excess20": 5.214898374082077,
-        "valid": 104,
-        "above": 46,
+        "valid": 113,
+        "above": 49,
         "amount_missing": [],
         "leaders5": [
           {
@@ -8107,31 +8148,76 @@
             "median_amount": 1803038550.0
           },
           "000921": {
-            "name": "海信家电"
+            "name": "海信家电",
+            "close": 23.84,
+            "ma20": 24.182,
+            "r5": 1.3605442176870763,
+            "r20": 6.428571428571428,
+            "median_amount": 321507950.0
           },
           "001216": {
-            "name": "华瓷股份"
+            "name": "华瓷股份",
+            "close": 14.62,
+            "ma20": 15.318000000000001,
+            "r5": -11.608222490931075,
+            "r20": -18.186905428091784,
+            "median_amount": 201591550.0
           },
           "001221": {
-            "name": "悍高集团"
+            "name": "悍高集团",
+            "close": 37.52,
+            "ma20": 33.95,
+            "r5": 8.816705336426933,
+            "r20": 11.368358563371928,
+            "median_amount": 107183750.0
           },
           "001300": {
-            "name": "三柏硕"
+            "name": "三柏硕",
+            "close": 9.32,
+            "ma20": 9.506499999999999,
+            "r5": -0.3208556149732589,
+            "r20": -14.101382488479253,
+            "median_amount": 47787450.0
           },
           "001356": {
-            "name": "富岭股份"
+            "name": "富岭股份",
+            "close": 7.57,
+            "ma20": 7.7315,
+            "r5": -0.5256241787122251,
+            "r20": -11.565420560747663,
+            "median_amount": 18022900.0
           },
           "001368": {
-            "name": "通达创智"
+            "name": "通达创智",
+            "close": 22.65,
+            "ma20": 22.555,
+            "r5": -2.8314028314028294,
+            "r20": -9.40000000000001,
+            "median_amount": 49892600.0
           },
           "002032": {
-            "name": "苏泊尔"
+            "name": "苏泊尔",
+            "close": 53.13,
+            "ma20": 49.134,
+            "r5": 5.62624254473163,
+            "r20": 18.67321867321867,
+            "median_amount": 198802400.0
           },
           "002035": {
-            "name": "华帝股份"
+            "name": "华帝股份",
+            "close": 4.12,
+            "ma20": 4.2115,
+            "r5": -0.9615384615384581,
+            "r20": -5.720823798627006,
+            "median_amount": 130704550.0
           },
           "002045": {
-            "name": "国光电器"
+            "name": "国光电器",
+            "close": 8.76,
+            "ma20": 9.272499999999999,
+            "r5": -3.736263736263734,
+            "r20": -17.97752808988764,
+            "median_amount": 390666400.0
           },
           "002050": {
             "name": "三花智控",
@@ -8973,8 +9059,8 @@
         "excess5": 5.44785855046106,
         "rank20": 18,
         "excess20": 0.43228893618510966,
-        "valid": 35,
-        "above": 25,
+        "valid": 38,
+        "above": 28,
         "amount_missing": [],
         "leaders5": [
           {
@@ -9035,13 +9121,28 @@
             "median_amount": 50551650.0
           },
           "000888": {
-            "name": "峨眉山A"
+            "name": "峨眉山A",
+            "close": 11.92,
+            "ma20": 10.507,
+            "r5": 9.760589318600378,
+            "r20": 12.771996215704817,
+            "median_amount": 243124400.0
           },
           "000978": {
-            "name": "桂林旅游"
+            "name": "桂林旅游",
+            "close": 6.17,
+            "ma20": 5.767,
+            "r5": 5.110732538330498,
+            "r20": -1.7515923566879033,
+            "median_amount": 71949500.0
           },
           "002033": {
-            "name": "丽江股份"
+            "name": "丽江股份",
+            "close": 8.55,
+            "ma20": 8.225,
+            "r5": 3.762135922330101,
+            "r20": 2.6410564225690436,
+            "median_amount": 76163700.0
           },
           "002059": {
             "name": "云南旅游",
@@ -9346,8 +9447,8 @@
         "excess5": 6.1424106294644565,
         "rank20": 1,
         "excess20": 11.502355856580603,
-        "valid": 80,
-        "above": 58,
+        "valid": 85,
+        "above": 62,
         "amount_missing": [],
         "leaders5": [
           {
@@ -9424,19 +9525,44 @@
             "median_amount": 166591350.0
           },
           "000858": {
-            "name": "五 粮 液"
+            "name": "五 粮 液",
+            "close": 77.0,
+            "ma20": 73.47200000000001,
+            "r5": 3.8855909336211525,
+            "r20": 6.368282912004419,
+            "median_amount": 1521123500.0
           },
           "000860": {
-            "name": "顺鑫农业"
+            "name": "顺鑫农业",
+            "close": 11.88,
+            "ma20": 11.6915,
+            "r5": -1.655629139072845,
+            "r20": 0.8488964346349936,
+            "median_amount": 202761600.0
           },
           "000895": {
-            "name": "双汇发展"
+            "name": "双汇发展",
+            "close": 27.04,
+            "ma20": 25.8265,
+            "r5": 1.2354923249719096,
+            "r20": 11.551155115511547,
+            "median_amount": 365345200.0
           },
           "001318": {
-            "name": "阳光乳业"
+            "name": "阳光乳业",
+            "close": 12.62,
+            "ma20": 12.6615,
+            "r5": -5.468164794007491,
+            "r20": -10.432931156848834,
+            "median_amount": 421937100.0
           },
           "001338": {
-            "name": "永顺泰"
+            "name": "永顺泰",
+            "close": 8.05,
+            "ma20": 8.001000000000001,
+            "r5": -0.8620689655172264,
+            "r20": -4.1666666666666625,
+            "median_amount": 36166950.0
           },
           "002216": {
             "name": "三全食品",
@@ -10068,8 +10194,8 @@
         "excess5": 3.938850472155031,
         "rank20": 10,
         "excess20": 4.134269646114419,
-        "valid": 56,
-        "above": 27,
+        "valid": 62,
+        "above": 31,
         "amount_missing": [],
         "leaders5": [
           {
@@ -10106,22 +10232,52 @@
             "median_amount": 225699500.0
           },
           "000876": {
-            "name": "新 希 望"
+            "name": "新 希 望",
+            "close": 6.83,
+            "ma20": 6.839,
+            "r5": 0.886262924667669,
+            "r20": -2.4285714285714244,
+            "median_amount": 155897750.0
           },
           "000930": {
-            "name": "中粮科技"
+            "name": "中粮科技",
+            "close": 4.48,
+            "ma20": 4.5115,
+            "r5": -1.538461538461522,
+            "r20": -5.6842105263157805,
+            "median_amount": 76106250.0
           },
           "000998": {
-            "name": "隆平高科"
+            "name": "隆平高科",
+            "close": 7.82,
+            "ma20": 7.793000000000001,
+            "r5": -0.761421319796951,
+            "r20": -1.387137452711218,
+            "median_amount": 118149650.0
           },
           "001201": {
-            "name": "东瑞股份"
+            "name": "东瑞股份",
+            "close": 18.93,
+            "ma20": 17.7345,
+            "r5": 1.3383297644539605,
+            "r20": 11.945594322885867,
+            "median_amount": 181563350.0
           },
           "001313": {
-            "name": "粤海饲料"
+            "name": "粤海饲料",
+            "close": 6.19,
+            "ma20": 6.103,
+            "r5": -1.5898251192368762,
+            "r20": -3.732503888024874,
+            "median_amount": 44963800.0
           },
           "002041": {
-            "name": "登海种业"
+            "name": "登海种业",
+            "close": 8.63,
+            "ma20": 8.394499999999999,
+            "r5": 0.8177570093457875,
+            "r20": -2.154195011337867,
+            "median_amount": 120734000.0
           },
           "002069": {
             "name": "獐子岛",
@@ -10642,7 +10798,7 @@
         "excess5": 5.516276962261113,
         "rank20": 11,
         "excess20": 3.996088048661583,
-        "valid": 9,
+        "valid": 10,
         "above": 6,
         "amount_missing": [],
         "leaders5": [
@@ -10672,7 +10828,12 @@
             "median_amount": 276026250.0
           },
           "000987": {
-            "name": "越秀资本"
+            "name": "越秀资本",
+            "close": 6.43,
+            "ma20": 6.520999999999999,
+            "r5": 0.0,
+            "r20": -6.268221574344035,
+            "median_amount": 102151700.0
           },
           "002423": {
             "name": "中粮资本",
@@ -10848,8 +11009,8 @@
         "excess5": 2.42651111806953,
         "rank20": 4,
         "excess20": 6.6481186960928635,
-        "valid": 178,
-        "above": 128,
+        "valid": 179,
+        "above": 129,
         "amount_missing": [],
         "leaders5": [
           {
@@ -10902,7 +11063,12 @@
             "median_amount": 139300200.0
           },
           "000948": {
-            "name": "南天信息"
+            "name": "南天信息",
+            "close": 13.93,
+            "ma20": 12.923499999999999,
+            "r5": 3.032544378698221,
+            "r20": 3.18518518518518,
+            "median_amount": 80468750.0
           },
           "002063": {
             "name": "远光软件",
@@ -12342,8 +12508,8 @@
         "excess5": -0.8587723708498918,
         "rank20": 3,
         "excess20": 7.039177590948908,
-        "valid": 78,
-        "above": 56,
+        "valid": 79,
+        "above": 57,
         "amount_missing": [],
         "leaders5": [
           {
@@ -12367,7 +12533,12 @@
             "name": "德明利"
           },
           "002049": {
-            "name": "紫光国微"
+            "name": "紫光国微",
+            "close": 53.0,
+            "ma20": 50.361000000000004,
+            "r5": 2.6733824099186343,
+            "r20": 1.260985861673669,
+            "median_amount": 592170400.0
           },
           "002156": {
             "name": "通富微电",
@@ -13104,36 +13275,7 @@
     "errors": {},
     "missing": {
       "000333": "涨跌额与前收不连续",
-      "000858": "HTTP Error 503: Service Temporarily Unavailable",
-      "000860": "HTTP Error 503: Service Temporarily Unavailable",
-      "000876": "HTTP Error 503: Service Temporarily Unavailable",
-      "000888": "HTTP Error 503: Service Temporarily Unavailable",
-      "000895": "HTTP Error 503: Service Temporarily Unavailable",
-      "000921": "HTTP Error 503: Service Temporarily Unavailable",
-      "000930": "HTTP Error 503: Service Temporarily Unavailable",
-      "000937": "HTTP Error 503: Service Temporarily Unavailable",
-      "000948": "HTTP Error 503: Service Temporarily Unavailable",
-      "000968": "HTTP Error 503: Service Temporarily Unavailable",
-      "000978": "HTTP Error 503: Service Temporarily Unavailable",
-      "000983": "HTTP Error 503: Service Temporarily Unavailable",
-      "000987": "HTTP Error 503: Service Temporarily Unavailable",
-      "000998": "HTTP Error 503: Service Temporarily Unavailable",
-      "001201": "HTTP Error 503: Service Temporarily Unavailable",
-      "001216": "HTTP Error 503: Service Temporarily Unavailable",
-      "001221": "HTTP Error 503: Service Temporarily Unavailable",
-      "001300": "HTTP Error 503: Service Temporarily Unavailable",
-      "001309": "HTTP Error 503: Service Temporarily Unavailable",
-      "001313": "HTTP Error 503: Service Temporarily Unavailable",
-      "001318": "HTTP Error 503: Service Temporarily Unavailable",
-      "001338": "HTTP Error 503: Service Temporarily Unavailable",
-      "001356": "HTTP Error 503: Service Temporarily Unavailable",
-      "001368": "HTTP Error 503: Service Temporarily Unavailable",
-      "002032": "HTTP Error 503: Service Temporarily Unavailable",
-      "002033": "HTTP Error 503: Service Temporarily Unavailable",
-      "002035": "HTTP Error 503: Service Temporarily Unavailable",
-      "002041": "HTTP Error 503: Service Temporarily Unavailable",
-      "002045": "HTTP Error 503: Service Temporarily Unavailable",
-      "002049": "HTTP Error 503: Service Temporarily Unavailable",
+      "001309": "涨跌额与前收不连续",
       "002299": "涨跌额与前收不连续",
       "300236": "涨跌额与前收不连续",
       "300373": "涨跌额与前收不连续",
@@ -13185,7 +13327,7 @@
     "index_source": "https://www.csindex.com.cn/csindex-home/exportExcel/downloadindex-perf?language=CH",
     "constituents_source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/{}cons.xls",
     "stock_source": "https://q.stock.sohu.com/hisHq?",
-    "checked_at": "2026-12-09T18:30:13+08:00"
+    "checked_at": "2026-12-09T21:30:12+08:00"
   },
   "screening_incomplete": true,
   "comparison_review": [
