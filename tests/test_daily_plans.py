@@ -237,3 +237,40 @@ class DailyPlanTests(unittest.TestCase):
         self.assertEqual(ids["entry_600171"]["stop"], 19.0)
         self.assertIn("限价买入", ids["entry_600171"]["check"])
         self.assertIn("限价买入", ids["entry_512480"]["check"])
+
+    def test_capacity_falls_back_to_strong_sectors_when_industry_pool_incomplete(self):
+        base = {"return_20": 1, "close": 20, "ma5": 19.9, "ma10": 19.8, "ma20": 19.7,
+                "low": 19.2, "high": 20.1, "open": 19.3, "change_1": 2.0, "ma10_deviation": 1.0,
+                "amount_floor": 6e8, "volume_lots": [100, 80, 110], "confirmed": False, "stop": 19.0}
+        quotes = {c: dict(base) for c in swing.NAMES}
+        quotes["512480"]["return_20"] = 6
+        quotes["600171"] = {**base, "confirmed": True, "close": 20.0, "stop": 19.0}
+        record = {"name": "上海贝岭", "code": "600171", "capacity_sector": "512480", "capacity_reason": "半导体设备",
+                  "rank": None, "close": 20.0}
+        market = {
+            "quotes": quotes,
+            "hot_review": {"rows": [], "capacity_rows": [record], "pending": []},
+            "industry_pool": {"strong": [], "active": set(), "strength_complete": False, "summary": "待核实"},
+        }
+        items = swing.plan_items(market)
+        ids = {i["id"]: i for i in items}
+        self.assertIn("entry_600171", ids)
+
+    def test_wide_stop_stock_within_13pct_emits_pullback_limit_entry(self):
+        base = {"return_20": 1, "close": 20, "ma5": 19.9, "ma10": 19.8, "ma20": 19.7,
+                "low": 19.2, "high": 20.1, "open": 19.3, "change_1": 2.0, "ma10_deviation": 1.0,
+                "amount_floor": 6e8, "volume_lots": [100, 80, 110], "confirmed": False, "stop": 19.0}
+        quotes = {c: dict(base) for c in swing.NAMES}
+        quotes["600877"] = {**base, "confirmed": True, "close": 11.32, "stop": 10.14, "change_1": 10.01}
+        market = {"quotes": quotes, "hot_review": {
+            "rows": [{"code": "600877", "name": "电科芯片", "close": 11.32, "rank": 25}], "pending": []}}
+        items = swing.plan_items(market)
+        ids = {i["id"]: i for i in items}
+        self.assertIn("entry_600877", ids)
+        entry = ids["entry_600877"]
+        self.assertEqual(entry["variant"], "pullback_limit")
+        self.assertEqual(entry["cap"], 11.02)
+        self.assertEqual(entry["stop"], 10.14)
+        self.assertLessEqual(entry["risk_pct"], 8.0)
+        studies = swing.plan_items(market, comparisons=True)
+        self.assertTrue(any(s["variant"] == "wide_stop" and s["code"] == "600877" for s in studies))

@@ -163,13 +163,18 @@ def amount_text(q):
 
 def entry_item(code, q, sector, stock=None, variant="baseline", executable=None):
     cap, stop = q["close"], q["stop"]
-    labels = {"baseline": "回踩确认", "premium": "收盘价加 1%", "reclaim": "破底收回", "etf_retest": "ETF 回踩 MA10"}
+    labels = {"baseline": "回踩确认", "premium": "收盘价加 1%", "reclaim": "破底收回",
+              "etf_retest": "ETF 回踩 MA10", "pullback_limit": "回踩低吸"}
     if variant == "premium":
         cap = float(min(Decimal("30"), (Decimal(str(cap)) * Decimal("1.01")).quantize(Decimal(".01"), rounding=ROUND_DOWN)))
     elif variant == "reclaim":
         stop = min(stop, q["low"])
     elif variant == "etf_retest":
         stop = q["low"]
+    elif variant == "pullback_limit":
+        if q.get("reclaimed") and not q.get("confirmed"):
+            stop = min(stop, q["low"])
+        cap = float(min(Decimal("30"), (Decimal(str(stop)) / Decimal("0.92")).quantize(Decimal(".01"), rounding=ROUND_DOWN)))
     risk = Decimal(str(cap)) - Decimal(str(stop))
     distance = risk / Decimal(str(cap)) * 100
     origin = f"入选行业为{NAMES[sector]}。" if sector else "宽基 ETF 独立筛选。"
@@ -184,8 +189,10 @@ def entry_item(code, q, sector, stock=None, variant="baseline", executable=None)
     prior, pullback, confirm = q["volume_lots"]
     shape = (f"回踩日量为前一日的 {pullback/prior:.2%}，确认日量为回踩日的 {confirm/pullback:.2%}。"
              if variant != "etf_retest" else "近三日收盘守住 MA10/20，MA20 上升，前日离开 MA10 后今日触线收回。")
-    if variant == "reclaim":
+    if variant == "reclaim" or (variant == "pullback_limit" and q.get("reclaimed") and not q.get("confirmed")):
         shape += "确认日下探回踩低点，收回该价并收于日内上半区，失效价取两日最低。"
+    if variant == "pullback_limit":
+        shape += f"确认日收 {q['close']:g} 元振幅偏大，次日不追高，仅限回踩至 {cap:g} 元及以下低吸。"
     if variant == "premium":
         shape += f"基准上限 {q['close']:g} 元。"
     if "change_1" in q:
@@ -244,8 +251,9 @@ def plan_items(market, comparisons=False):
     hot = market.get("hot_review", {})
     stocks = {row["code"]: row for row in hot.get("rows", [])}
     extras = hot.get("capacity_rows", [])
+    use_rotation = rotation is not None and rotation.get("strength_complete")
     stocks.update({r["code"]: r for r in extras if not (r.get("excluded") or r.get("pending"))
-                   and (r["code"] in rotation["active"] if rotation is not None else r["capacity_sector"] in strong)})
+                   and (r["code"] in rotation["active"] if use_rotation else r["capacity_sector"] in strong)})
     universe.update(dict.fromkeys(stocks))
     studies = []
     for code, sector in universe.items():
@@ -259,27 +267,36 @@ def plan_items(market, comparisons=False):
             baseline = entry_item(code, q, sector, stock)
             if baseline["wide_stop"]:
                 studies.append(baseline)
+                if stock and baseline["risk_pct"] <= 13 and not comparisons:
+                    pb = entry_item(code, q, sector, stock, "pullback_limit", executable=True)
+                    if not pb["wide_stop"] and pb["cap"] > pb["stop"]:
+                        items.append(pb)
             else:
                 items.append(baseline)
         elif stock and q.get("reclaimed"):
-            reclaim_item = entry_item(code, q, sector, stock, "reclaim", executable=not comparisons)
-            if reclaim_item["wide_stop"]:
-                studies.append(reclaim_item)
-            elif not comparisons:
-                items.append(reclaim_item)
-        elif not stock and q.get("etf_pullback"):
-            etf_item = entry_item(code, q, sector, variant="etf_retest", executable=not comparisons)
-            if etf_item["wide_stop"]:
-                studies.append(etf_item)
-            elif not comparisons:
-                items.append(etf_item)
-        if comparisons:
-            if stock and q["confirmed"]:
-                studies.append(entry_item(code, q, sector, stock, "premium"))
-            elif stock and q.get("reclaimed"):
+            if comparisons:
                 studies.append(entry_item(code, q, sector, stock, "reclaim", executable=False))
-            elif not stock and q.get("etf_pullback"):
+            else:
+                reclaim_item = entry_item(code, q, sector, stock, "reclaim", executable=True)
+                if reclaim_item["wide_stop"]:
+                    studies.append(reclaim_item)
+                    if reclaim_item["risk_pct"] <= 13:
+                        pb = entry_item(code, q, sector, stock, "pullback_limit", executable=True)
+                        if not pb["wide_stop"] and pb["cap"] > pb["stop"]:
+                            items.append(pb)
+                else:
+                    items.append(reclaim_item)
+        elif not stock and q.get("etf_pullback"):
+            if comparisons:
                 studies.append(entry_item(code, q, sector, variant="etf_retest", executable=False))
+            else:
+                etf_item = entry_item(code, q, sector, variant="etf_retest", executable=True)
+                if etf_item["wide_stop"]:
+                    studies.append(etf_item)
+                else:
+                    items.append(etf_item)
+        if comparisons and stock and q["confirmed"]:
+            studies.append(entry_item(code, q, sector, stock, "premium"))
     if comparisons:
         return studies
     if not any(i.get("code") for i in items):
