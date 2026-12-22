@@ -227,6 +227,22 @@ def entry_item(code, q, sector, stock=None, variant="baseline", executable=None)
     }
 
 
+def climax_check(current_zt, prev_zts, threshold=1.5):
+    valid = [int(n) for n in prev_zts if n is not None and n >= 0][-5:]
+    if len(valid) < 3 or current_zt is None:
+        return {"is_climax": False, "current": current_zt, "avg_prev": None, "ratio": None, "summary": "历史涨停样本不足，暂不判定情绪脉冲。"}
+    avg = sum(valid) / len(valid)
+    ratio = (current_zt / avg) if avg > 0 else None
+    is_climax = ratio is not None and ratio >= threshold
+    if is_climax:
+        summary = f"情绪脉冲高潮：昨日涨停 {current_zt} 家，为前 {len(valid)} 日均值 {avg:.1f} 家的 {ratio:.2f} 倍（≥ {threshold:g} 倍），次日优先防守、慎追早盘，开仓延至尾盘 14:30 后确认。"
+    else:
+        ratio_text = f"{ratio:.2f} 倍" if ratio is not None else "待核实"
+        summary = f"情绪温度常态：昨日涨停 {current_zt} 家，前 {len(valid)} 日均值 {avg:.1f} 家（{ratio_text}），未触发脉冲高潮警示。"
+    return {"is_climax": is_climax, "current": int(current_zt), "avg_prev": round(avg, 2),
+            "ratio": round(ratio, 2) if ratio is not None else None, "summary": summary}
+
+
 def plan_items(market, comparisons=False):
     quotes = market["quotes"]
     ranking = sector_ranking(quotes, SECTORS, BENCHMARK[0])
@@ -247,6 +263,11 @@ def plan_items(market, comparisons=False):
                          "leaders": rotation["strong"], "complete": rotation["strength_complete"],
                          "expectation": rotation["summary"],
                          "check": "次日收盘按相同中证行业排名、均线和成分广度逐项核验。"})
+    sentiment = market.get("sentiment")
+    if sentiment and sentiment.get("is_climax"):
+        items.insert(0, {"id": "sentiment_guard", "title": "情绪脉冲高潮防守提示",
+                         "expectation": sentiment["summary"],
+                         "check": "次日早盘避免追高开仓，优先观察持仓承接与 14:30–14:55 尾盘确认。"})
     universe = {**{c: c for c in strong}, BENCHMARK[0]: None}
     hot = market.get("hot_review", {})
     stocks = {row["code"]: row for row in hot.get("rows", [])}
@@ -318,6 +339,8 @@ def review_item(item, market):
     action = "补核当时的报价、可卖数量及账户成交回报。"
     if key == "holdings":
         actual = "持仓、初始失效价、既往减仓及实际退出须用账户记录逐笔核对。"
+    elif key == "sentiment_guard":
+        status, actual, action = "已提示", item["expectation"], "持续用近 5 日相对脉冲口径跟踪情绪温度。"
     elif key == "industry_strength":
         current = market.get("industry_pool", {})
         action = "下一收盘继续按中证全指相对强度与行业广度核验。"
@@ -375,5 +398,6 @@ def review_item(item, market):
                     actual += "两组上限当日都可触及。"
     problem = {"证据不足": "所需证据尚未齐全。", "未触发": "原案没有满足触发条件。",
                "未兑现": "原行业未延续筛选优势。", "部分兑现": "部分行业掉出原筛选条件。",
+               "已提示": "仅作次日早盘防守提示，不直接替代个股止损。",
                "兑现": "只验收行业相对强弱，交易盈亏另计。"}[status]
     return {"status": status, "actual": actual, "problem": problem, "next_time": action}

@@ -402,7 +402,18 @@ def save_daily_plan(snapshot, root=BASE_DIR):
         return
     # 当天行情也用于验收昨日原案，即使今日原案已存在也允许补齐缺失的目标日行情。
     market = hot_market(written, directory, snapshot["stocks"])
+    prev_zts = []
+    days_dir = root / "data" / "limit-up"
+    for p in sorted(days_dir.glob("????-??-??.json")) if days_dir.exists() else []:
+        if p.stem < str(written):
+            try:
+                prev_zts.append(len(json.loads(p.read_text(encoding="utf-8")).get("stocks", [])))
+            except Exception:
+                pass
+    sentiment = swing_plan.climax_check(len(snapshot["stocks"]), prev_zts[-5:])
+    market["sentiment"] = sentiment
     snapshot["swing_market"] = {k: market[k] for k in ("date", "quotes", "missing")}
+    snapshot["swing_market"]["sentiment"] = sentiment
     rotation = market.get("industry_pool")
     if rotation is not None:
         snapshot["swing_market"]["industry_pool"] = {

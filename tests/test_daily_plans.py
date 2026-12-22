@@ -274,3 +274,19 @@ class DailyPlanTests(unittest.TestCase):
         self.assertLessEqual(entry["risk_pct"], 8.0)
         studies = swing.plan_items(market, comparisons=True)
         self.assertTrue(any(s["variant"] == "wide_stop" and s["code"] == "600877" for s in studies))
+
+    def test_sentiment_climax_guard_uses_relative_impulse(self):
+        climax = swing.climax_check(86, [50, 40, 48, 50])
+        self.assertTrue(climax["is_climax"])
+        self.assertAlmostEqual(climax["ratio"], 1.83, places=2)
+        steady = swing.climax_check(86, [82, 85, 80, 88, 84])
+        self.assertFalse(steady["is_climax"])
+        base = {"return_20": 1, "close": 20, "ma5": 19.9, "ma10": 19.8, "ma20": 19.7,
+                "low": 19.2, "high": 20.1, "open": 19.3, "change_1": 2.0, "ma10_deviation": 1.0,
+                "amount_floor": 6e8, "volume_lots": [100, 80, 110], "confirmed": False, "stop": 19.0}
+        quotes = {c: dict(base) for c in swing.NAMES}
+        market = {"quotes": quotes, "hot_review": {"rows": [], "pending": []}, "sentiment": climax}
+        items = swing.plan_items(market)
+        self.assertEqual(items[0]["id"], "sentiment_guard")
+        self.assertIn("1.83 倍", items[0]["expectation"])
+        self.assertEqual(swing.review_item(items[0], {"quotes": {}})["status"], "已提示")
