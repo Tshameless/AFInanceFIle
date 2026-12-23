@@ -3166,6 +3166,37 @@
         "amount_floor": 2046998168.0,
         "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600588%2Cday%2C2026-10-18%2C2026-12-22%2C64%2C",
         "amount": 2186687340.0
+      },
+      "003032": {
+        "open": 10.05,
+        "high": 10.09,
+        "low": 9.67,
+        "close": 9.71,
+        "ma5": 9.72,
+        "ma10": 9.555,
+        "ma20": 9.358,
+        "change_1": -3.7661050545094152,
+        "from_high_20": -8.740601503759398,
+        "return_20": 7.17439293598234,
+        "ma10_deviation": 1.6221873364730508,
+        "confirmed": false,
+        "stop": 9.56,
+        "reclaimed": false,
+        "pullback_close": 10.09,
+        "pullback_high": 10.29,
+        "pullback_mas": [
+          9.758,
+          9.488,
+          9.3255
+        ],
+        "volume_lots": [
+          266308.0,
+          472195.0,
+          260197.0
+        ],
+        "amount_floor": 251610499.0,
+        "source": "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz003032%2Cday%2C2026-10-18%2C2026-12-22%2C64%2C",
+        "amount": 256795554.0
       }
     },
     "missing": {
@@ -3174,15 +3205,15 @@
     },
     "sentiment": {
       "is_climax": false,
-      "current": 32,
+      "current": 31,
       "avg_prev": 54.8,
-      "ratio": 0.58,
-      "summary": "情绪温度常态：昨日涨停 32 家，前 5 日均值 54.8 家（0.58 倍），未触发脉冲高潮警示。"
+      "ratio": 0.57,
+      "summary": "情绪温度常态：昨日涨停 31 家，前 5 日均值 54.8 家（0.57 倍），未触发脉冲高潮警示。"
     },
     "industry_pool": {
       "strength_complete": false,
       "strong": [],
-      "summary": "行业指数覆盖 0/35，中证全指基准待核实。强势行业为待核实。启动观察为待核实。基准和全部行业的返回结果一致：中证日线最新为 2026-12-21，2026-12-22 收盘数据待发布。"
+      "summary": "行业指数覆盖 35/35，中证全指基准已核实。强势行业为待核实。启动观察为能源、保险。"
     }
   }
 }
