@@ -18,6 +18,30 @@ def is_st(name):
     return bool(re.match(r"^(?:XD|XR|DR)?S?\*?ST", name.upper().replace(" ", "")))
 
 
+def low_board_candidates(stocks, max_price=30, streaks=(1, 2)):
+    rows = []
+    seen = set()
+    for s in stocks or []:
+        code = str(s.get("code", ""))
+        name = s.get("name", "")
+        price = s.get("price")
+        streak = s.get("streak")
+        if (not code.startswith(("60", "00")) or is_st(name) or code in seen
+                or price is None or price <= 0 or price > max_price
+                or streak not in streaks):
+            continue
+        seen.add(code)
+        rows.append({
+            "code": code,
+            "name": name,
+            "close": float(price),
+            "rank": None,
+            "low_board_streak": int(streak),
+            "industry": s.get("industry", ""),
+        })
+    return rows
+
+
 def bars_url(day, code):
     symbol = ("sh" if code.startswith(("5", "6")) else "sz") + code
     start = day - timedelta(days=65)
@@ -181,6 +205,9 @@ def entry_item(code, q, sector, stock=None, variant="baseline", executable=None)
     capacity_basis = ""
     if stock:
         origin = f"东方财富人气第 {stock['rank']} 名。" if stock.get("rank") else ""
+        if not stock.get("rank") and stock.get("low_board_streak"):
+            industry = stock.get("industry") or "主板"
+            origin += f"涨停池低位 {stock['low_board_streak']} 板（{industry}）。"
         if stock.get("capacity_sector"):
             name = stock.get("capacity_name") or NAMES.get(stock["capacity_sector"], stock["capacity_sector"])
             capacity_basis = f"{name}容量观察池，{stock['capacity_reason']}。"
@@ -275,6 +302,8 @@ def plan_items(market, comparisons=False):
     use_rotation = rotation is not None and rotation.get("strength_complete")
     stocks.update({r["code"]: r for r in extras if not (r.get("excluded") or r.get("pending"))
                    and (r["code"] in rotation["active"] if use_rotation else r["capacity_sector"] in strong)})
+    for row in market.get("low_board_rows", []):
+        stocks.setdefault(row["code"], row)
     universe.update(dict.fromkeys(stocks))
     studies = []
     for code, sector in universe.items():

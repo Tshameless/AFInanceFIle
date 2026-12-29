@@ -290,3 +290,30 @@ class DailyPlanTests(unittest.TestCase):
         self.assertEqual(items[0]["id"], "sentiment_guard")
         self.assertIn("1.83 倍", items[0]["expectation"])
         self.assertEqual(swing.review_item(items[0], {"quotes": {}})["status"], "已提示")
+
+    def test_low_board_candidates_feed_plan_without_duplicating_hot_rank(self):
+        raw = [
+            {"code": "002101", "name": "广东鸿图", "price": 8.01, "streak": 1, "industry": "汽车零部"},
+            {"code": "300123", "name": "创业板", "price": 10.0, "streak": 1, "industry": "软件"},
+            {"code": "600001", "name": "ST样本", "price": 5.0, "streak": 1, "industry": "化工"},
+            {"code": "600002", "name": "高价样本", "price": 35.0, "streak": 1, "industry": "半导体"},
+            {"code": "000573", "name": "粤宏远", "price": 6.14, "streak": 4, "industry": "地产"},
+        ]
+        low_rows = swing.low_board_candidates(raw)
+        self.assertEqual([r["code"] for r in low_rows], ["002101"])
+        base = {"return_20": 1, "close": 20, "ma5": 19.9, "ma10": 19.8, "ma20": 19.7,
+                "low": 19.2, "high": 20.1, "open": 19.3, "change_1": 2.0, "ma10_deviation": 1.0,
+                "amount_floor": 6e8, "volume_lots": [100, 80, 110], "confirmed": False, "stop": 19.0}
+        quotes = {c: dict(base) for c in swing.NAMES}
+        quotes["002101"] = {**base, "confirmed": True, "close": 8.01, "stop": 7.12, "change_1": 10.03}
+        market = {"quotes": quotes, "hot_review": {"rows": [], "pending": []}, "low_board_rows": low_rows}
+        items = swing.plan_items(market)
+        ids = [i["id"] for i in items if i.get("code") == "002101"]
+        self.assertEqual(ids, ["entry_002101"])
+        entry = next(i for i in items if i["id"] == "entry_002101")
+        self.assertEqual((entry["variant"], entry["cap"], entry["stop"]), ("pullback_limit", 7.73, 7.12))
+        self.assertIn("涨停池低位 1 板", entry["expectation"])
+        # Deduplicated when also present in Eastmoney top-100
+        market["hot_review"]["rows"] = [{"code": "002101", "name": "广东鸿图", "close": 8.01, "rank": 40}]
+        ids2 = [i["id"] for i in swing.plan_items(market) if i.get("code") == "002101"]
+        self.assertEqual(ids2, ["entry_002101"])

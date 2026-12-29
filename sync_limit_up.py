@@ -356,6 +356,9 @@ def hot_market(written, directory, stocks):
             report["warnings"].append(rank_error)
         report["rank_captured"] = rank_snapshot["captured"]
         codes = [r["code"] for r in report["rows"] + report["capacity_rows"] if not (r.get("excluded") or r.get("pending"))]
+        low_boards = swing_plan.low_board_candidates(stocks)
+        base_codes = set(codes)
+        codes = list(dict.fromkeys(codes + [r["code"] for r in low_boards]))
         prior_plan = directory / "预案" / f"{previous}.json"
         prior = {}
         if prior_plan.exists():
@@ -369,9 +372,11 @@ def hot_market(written, directory, stocks):
             market["missing"] = {c: why for c, why in market["missing"].items() if c not in market["quotes"]}
         market["hot_review"] = report
         market["industry_pool"] = rotation
+        market["low_board_rows"] = low_boards
         # 这些窗口有确定的排除原因，重复请求无法补回停牌日或消除除权附注。
+        low_board_only = {r["code"] for r in low_boards} - base_codes
         retry_quotes = any(why not in swing_plan.INCOMPARABLE_WINDOWS
-                           for why in market["missing"].values())
+                           for c, why in market["missing"].items() if c not in low_board_only)
         market["screening_incomplete"] = bool(
             report["rank_count"] != 100 or retry_quotes or not rotation["complete"] or report["pending"]
             or any(r.get("pending") for r in report["capacity_rows"]))
